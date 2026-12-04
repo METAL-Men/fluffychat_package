@@ -36,7 +36,8 @@ check_has "CFG-3 pusher format from setting" "$BP" "AppSettings.pushNotification
 # CFG-4: Firebase push switched on
 check_has "CFG-4 FcmSharedIsolate imported" "$BP" "import 'package:fcm_shared_isolate/fcm_shared_isolate.dart';"
 check_has "CFG-4 firebaseEnabled = true" "$BP" "firebaseEnabled = true;"
-if [ -f "$BP" ] && tr -d '\r' < "$BP" | grep -qF "<GOOGLE_SERVICES>"; then
+if [ ! -f "$BP" ]; then fail "CFG-4 no GOOGLE_SERVICES markers" "missing file $BP"
+elif tr -d '\r' < "$BP" | grep -qF "<GOOGLE_SERVICES>"; then
   fail "CFG-4 no GOOGLE_SERVICES markers" "marker found in $BP"
 else ok "CFG-4 no GOOGLE_SERVICES markers"; fi
 
@@ -46,7 +47,9 @@ if [ -f "$SK" ] && code "$SK" | grep -E "enableMatrixNativeOIDC<bool>\(.*, *fals
 else fail "enableMatrixNativeOIDC default false" "enableMatrixNativeOIDC<bool>(..., false) not found in $SK"; fi
 
 # CFG-22: fallbackLiveKitInstance defaults to '' (skipped while absent)
-if [ -f "$SK" ] && code "$SK" | grep -qF "fallbackLiveKitInstance"; then
+if [ ! -f "$SK" ]; then
+  fail "CFG-22 fallbackLiveKitInstance empty" "missing file $SK"
+elif code "$SK" | grep -qF "fallbackLiveKitInstance"; then
   if code "$SK" | tr '\n' ' ' | grep -Eq "fallbackLiveKitInstance<String>\([^)]*, *'' *,? *\)"; then
     ok "CFG-22 fallbackLiveKitInstance empty"
   else fail "CFG-22 fallbackLiveKitInstance empty" "default is not '' in $SK"; fi
