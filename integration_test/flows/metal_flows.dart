@@ -13,8 +13,12 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:collection/collection.dart';
+import 'package:cross_file/cross_file.dart';
 import 'package:fluffychat/pages/chat/events/image_bubble.dart';
+import 'package:fluffychat/pages/chat/send_file_dialog.dart';
+import 'package:fluffychat/pages/chat_list/chat_list.dart';
 import 'package:fluffychat/utils/client_manager.dart';
+import 'package:fluffychat/widgets/fluffy_chat_app.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -98,8 +102,19 @@ extension on FluffyChatTester {
     }
   }
 
-  /// Logs in user 2 on a headless client, runs [body], and logs it out again.
+  /// Shows the chat list. The app router is static, so a flow that ended in a
+  /// chat would otherwise leave the next flow (and the final logout) there.
+  Future<void> _goToChatList() async {
+    FluffyChatApp.router.go('/rooms');
+    await tester.pumpAndSettle();
+    await waitFor(ChatList);
+  }
+
+  /// Logs in user 1 in the app and user 2 on a headless client, runs [body],
+  /// then returns the app to the chat list and logs user 2 out again.
   Future<void> _withUser2(Future<void> Function(Client user2) body) async {
+    await ensureLoggedIn();
+    await _goToChatList();
     final store = await SharedPreferences.getInstance();
     final user2 = await ClientManager.createClient(
       'metal_it_user2_${DateTime.now().microsecondsSinceEpoch}',
@@ -116,7 +131,12 @@ extension on FluffyChatTester {
       expect(user2.userID, isNotNull, reason: 'user 2 must be logged in');
       await body(user2);
     } finally {
-      // Cleanup only: a failed logout must not hide the real test result.
+      // Cleanup only: failures here must not hide the real test result.
+      try {
+        await _goToChatList();
+      } catch (e) {
+        debugPrint('[INTEGRATION TEST] return to chat list failed: $e');
+      }
       try {
         if (user2.isLogged()) await user2.logout();
         await user2.dispose();
@@ -147,8 +167,9 @@ extension on FluffyChatTester {
     // Invite page: search for user 2 by Matrix ID and invite.
     await waitFor('Invite contact');
     await enterText(TextField, user2Id, index: 0);
-    await waitFor(user2Id);
-    await tapOn('Invite');
+    final inviteTile = find.widgetWithText(ListTile, user2Id);
+    await waitFor(inviteTile);
+    await tapOn(find.descendant(of: inviteTile, matching: find.text('Invite')));
 
     final room = await _eventually<Room>(
       () async => _appClient.rooms.firstWhereOrNull((r) => r.name == groupName),
@@ -173,11 +194,12 @@ extension on FluffyChatTester {
       return r != null && r.membership == Membership.invite ? r : null;
     }, 'invite to "$groupName" on user 2');
     await invited.join();
-    expect(
-      user2.getRoomById(room.id)?.membership,
-      Membership.join,
-      reason: 'user 2 must have joined after accepting',
-    );
+    // join() returns before sync delivers the new membership.
+    await _eventually<Room>(() async {
+      final r = user2.getRoomById(room.id);
+      return r != null && r.membership == Membership.join ? r : null;
+    }, 'user 2 joined "$groupName" in its own client');
+    expect(room.encrypted, isFalse, reason: 'METAL groups are unencrypted');
 
     // User 1's client sees user 2 as joined.
     await _eventually<bool>(
@@ -200,24 +222,30 @@ extension on FluffyChatTester {
   }
 
   Future<void> _directMessage() async {
-    await ensureLoggedIn();
     await _withUser2((user2) async {
       final user2Id = user2.userID!;
-      // Let the app's own client share room keys with user 2's device, in
-      // case the DM ends up encrypted (the SDK encrypts a DM when the other
-      // user has encryption keys).
-      _appClient.shareKeysWith = ShareKeysWith.all;
-
       // Start the DM through the real UI.
       await tapOn(FloatingActionButton);
       await enterText(TextField, user2Id, index: 0);
-      await waitFor(user2Id);
-      await tapOn(user2Id);
-      if (await isVisible('Create new chat')) {
-        await tapOn('Create new chat');
-      } else {
-        await tapOn('Send a message');
-      }
+      final resultTile = find.widgetWithText(ListTile, user2Id);
+      await waitFor(resultTile);
+      await tapOn(resultTile);
+      // The dialog offers "Create new chat" or, if a DM exists, "Send a
+      // message".
+      await waitFor(
+        find.byWidgetPredicate(
+          (w) =>
+              w is Text &&
+              (w.data == 'Create new chat' || w.data == 'Send a message'),
+        ),
+      );
+      await tapOn(
+        find.byWidgetPredicate(
+          (w) =>
+              w is Text &&
+              (w.data == 'Create new chat' || w.data == 'Send a message'),
+        ),
+      );
       await waitFor(Key('chat_input_field'));
 
       final dmRoomId = await _eventually<String>(
@@ -231,6 +259,10 @@ extension on FluffyChatTester {
         return r != null && r.membership == Membership.invite ? r : null;
       }, 'DM invite on user 2');
       await invited.join();
+      await _eventually<Room>(() async {
+        final r = user2.getRoomById(dmRoomId);
+        return r != null && r.membership == Membership.join ? r : null;
+      }, 'user 2 joined the DM in its own client');
 
       final text = 'METAL DM ${DateTime.now().microsecondsSinceEpoch}';
       await _sendTextInOpenChat(text);
@@ -239,14 +271,14 @@ extension on FluffyChatTester {
           e.type == EventTypes.Message &&
           e.messageType == MessageTypes.Text &&
           e.body == text;
+      bool isSyncedText(Event e) => isText(e) && e.status.isSynced;
 
       // User 1's own timeline holds the sent event.
       final sent = await _eventually<Event>(
-        () => _findEvent(_appClient, dmRoomId, isText),
-        'sent DM text in the timeline of user 1',
+        () => _findEvent(_appClient, dmRoomId, isSyncedText),
+        'synced DM text in the timeline of user 1',
       );
       expect(sent.senderId, _appClient.userID);
-      expect(sent.status.isSynced, isTrue, reason: 'event must be on server');
 
       // User 2's timeline holds the same message from user 1.
       final received = await _eventually<Event>(
@@ -265,15 +297,20 @@ extension on FluffyChatTester {
   }
 
   Future<void> _groupInvite() async {
-    await ensureLoggedIn();
     await _withUser2((user2) async {
       final groupName = 'METAL Invite ${DateTime.now().millisecondsSinceEpoch}';
       final room = await _createGroupWithUser2(user2, groupName);
 
       // Both clients agree that user 2 is a member of the group.
-      final user2Room = user2.getRoomById(room.id)!;
+      final user2Room = await _eventually<Room>(() async {
+        final r = user2.getRoomById(room.id);
+        return r != null &&
+                r.membership == Membership.join &&
+                r.name == groupName
+            ? r
+            : null;
+      }, 'group "$groupName" joined with its name on user 2');
       expect(user2Room.membership, Membership.join);
-      expect(user2Room.name, groupName);
       expect(
         room
             .getState(EventTypes.RoomMember, user2.userID!)
@@ -284,35 +321,45 @@ extension on FluffyChatTester {
   }
 
   Future<void> _groupImage() async {
-    await ensureLoggedIn();
     await _withUser2((user2) async {
       final groupName = 'METAL Image ${DateTime.now().millisecondsSinceEpoch}';
       final room = await _createGroupWithUser2(user2, groupName);
       final fileName = 'metal_${DateTime.now().microsecondsSinceEpoch}.png';
 
-      // The UI path starts in a native file picker that integration_test
-      // cannot drive. Send through the same call the app's send-file dialog
-      // makes (Room.sendFileEvent) instead.
-      await room.sendFileEvent(
-        MatrixImageFile(
-          bytes: _testPng,
-          name: fileName,
-          mimeType: 'image/png',
-          width: 1,
-          height: 1,
+      // The native file picker cannot be driven by integration_test, so open
+      // the app's own SendFileDialog (the dialog every picker path ends in)
+      // with an in-memory file and press its Send button.
+      final chatContext = tester.element(find.byKey(Key('chat_input_field')));
+      // ignore: unawaited_futures
+      showAdaptiveDialog(
+        context: chatContext,
+        builder: (_) => SendFileDialog(
+          room: _appClient.getRoomById(room.id)!,
+          files: [
+            XFile.fromData(_testPng, name: fileName, mimeType: 'image/png'),
+          ],
+          outerContext: chatContext,
+          threadRootEventId: null,
+          threadLastEventId: null,
         ),
       );
+      await tester.pumpAndSettle();
+      await waitFor('Send image');
+      // Compression would re-encode the PNG; keep the bytes for the check.
+      await tapOn(find.byType(Switch));
+      await tapOn('Send');
 
       bool isImage(Event e) =>
           e.type == EventTypes.Message &&
           e.messageType == MessageTypes.Image &&
-          e.body == fileName;
+          e.body == fileName &&
+          e.status.isSynced;
 
       final sent = await _eventually<Event>(
         () => _findEvent(_appClient, room.id, isImage),
-        'sent image in the timeline of user 1',
+        'synced image in the timeline of user 1',
       );
-      expect(sent.status.isSynced, isTrue, reason: 'event must be on server');
+      expect(sent.senderId, _appClient.userID);
 
       final received = await _eventually<Event>(
         () => _findEvent(user2, room.id, isImage),
@@ -336,7 +383,6 @@ extension on FluffyChatTester {
   }
 
   Future<void> _reaction() async {
-    await ensureLoggedIn();
     await _withUser2((user2) async {
       final groupName = 'METAL React ${DateTime.now().millisecondsSinceEpoch}';
       final room = await _createGroupWithUser2(user2, groupName);
