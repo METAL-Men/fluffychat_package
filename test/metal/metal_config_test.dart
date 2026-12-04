@@ -207,6 +207,21 @@ void main() {
       expect(keys.toSet().length, keys.length);
     });
 
+    test('applicationName setting default, which names stored data', () {
+      // Feeds the session-backup secure-storage key (init_with_restore.dart)
+      // and, through PlatformInfos.appDisplayName, the first client's name,
+      // the device name and the pusher name: changing it would orphan
+      // existing installs' data.
+      expect(AppSettings.applicationName.defaultValue, 'FluffyChat');
+    });
+
+    test('defaultHomeserver setting default', () {
+      // AppConfig.defaultHomeserver (CFG-1) is the METAL one. This setting is
+      // read only by the fork's own sign-in page; the pin exists so that a
+      // change is noticed.
+      expect(AppSettings.defaultHomeserver.defaultValue, 'matrix.org');
+    });
+
     test('CFG-16 account-data key and member cache box name', () {
       expect(
         ApplicationAccountConfigExtension.accountDataKey,
