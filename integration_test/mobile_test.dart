@@ -10,6 +10,7 @@ import 'flows/auth_flows.dart';
 import 'flows/basic_messaging.dart';
 import 'flows/chat_flows.dart';
 import 'flows/login_and_chat_backup.dart';
+import 'flows/metal_flows.dart';
 import 'flows/multi_account.dart';
 
 void main() {
@@ -20,6 +21,11 @@ void main() {
     testWidgets('Basic Messaging', basicMessaging);
     testWidgets('Multi-Account', multiAccount);
     testWidgets('Archive chats', archiveChats);
+    // METAL: flows against the local Synapse (test map CHAT-15 .. CHAT-18).
+    testWidgets('METAL: start a DM and send text', metalDirectMessage);
+    testWidgets('METAL: create a group, invite, accept', metalGroupInvite);
+    testWidgets('METAL: send an image in a group', metalGroupImage);
+    testWidgets('METAL: react to a message', metalReaction);
     testWidgets('Final logout', finalLogout);
   });
 }
