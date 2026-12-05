@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026-Present METAL Men LLC
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
 # METAL FluffyChat fork L1 invariant checks (fast source greps).
 #
 # Usage (from the fork repo root):  bash scripts/metal_invariants.sh

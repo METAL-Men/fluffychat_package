@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026-Present METAL Men LLC
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 // METAL: L3 integration flows (test map rows CHAT-15 .. CHAT-18).
 //
 // Every flow drives the real app UI as user 1 (the first user from

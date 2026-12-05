@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026-Present METAL Men LLC
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 // Characterization tests for METAL's configuration of the FluffyChat fork.
 //
 // These pin today's values (fork tag v1.9.0-rc1) so that an upstream merge

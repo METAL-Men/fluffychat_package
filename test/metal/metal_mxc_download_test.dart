@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026-Present METAL Men LLC
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 // Characterization test for the download guard in downloadMxcCached (CFG-20
 // in docs/testing/metal-test-map.md in the app repo).
 

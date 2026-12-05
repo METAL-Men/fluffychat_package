@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2025-Present METAL Men LLC
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import 'bootstrap_config.dart';
 
 class GlobalConfig {
