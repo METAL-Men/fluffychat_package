@@ -127,12 +127,9 @@
 /// ### Dependency Conflicts
 /// If you encounter dependency conflicts, make sure your Flutter and Dart
 /// versions are compatible with FluffyChat's requirements.
-library fluffychat;
+library;
 
 // Export the L10n localization system
 export 'l10n/l10n.dart';
 
 // Future exports can be added here as needed:
-// export 'config/themes.dart';
-// export 'widgets/avatar.dart';
-// export 'utils/platform_infos.dart';

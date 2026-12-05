@@ -111,9 +111,9 @@ class BackgroundPush {
       firebase.setListeners(
         onMessage: (message) => pushHelper(
           PushNotification.fromJson(
-            Map<String, Object?>.from(message).tryGetMap<String, Object>(
-                  'data',
-                ) ??
+            Map<String, Object?>.from(
+                  message,
+                ).tryGetMap<String, Object>('data') ??
                 Map<String, Object?>.from(message),
           ),
           clients: clients,

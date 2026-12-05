@@ -34,8 +34,3 @@ class GlobalConfig {
 
   // You can add more configuration getters and setters here as needed
 }
-
-// Extension method for easy asset path resolution
-extension AssetPathResolution on String {
-  String get resolveAssetPath => GlobalConfig.resolveAssetPath(this);
-}
