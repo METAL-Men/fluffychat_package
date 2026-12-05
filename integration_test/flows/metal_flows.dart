@@ -13,7 +13,6 @@
 // The homeserver and both users come from environment_constants.dart, so the
 // flows hold no hard-coded server and can later run against a staging server.
 
-import 'dart:async';
 import 'dart:convert';
 import 'dart:math' show min;
 import 'dart:typed_data';
@@ -102,64 +101,18 @@ Future<void> _loginUser2(Client client) async {
   }
 }
 
-/// Runs [client]'s customImageResizer once on [_testPng], the way
-/// Room.sendFileEvent asks for a thumbnail, bounded by [timeout]. Returns
-/// false only if it did not finish in time. Uses a plain timeout, not
-/// tester.pump, so a hang here leaves no pump pending.
-Future<bool> _probeImageResizer(
-  Client client, {
-  Duration timeout = const Duration(seconds: 15),
-}) async {
-  final resizer = client.customImageResizer;
-  if (resizer == null) {
-    debugPrint(
-      '[INTEGRATION TEST] customImageResizer probe: the client has none, '
-      'the SDK resizer is in use',
-    );
-    return true;
-  }
-  final stopwatch = Stopwatch()..start();
-  try {
-    final result = await resizer(
-      MatrixImageFileResizeArguments(
-        bytes: _testPng,
-        maxDimension: Client.defaultThumbnailSize,
-        fileName: 'metal_resizer_probe.png',
-        calcBlurhash: true,
-      ),
-    ).timeout(timeout);
-    debugPrint(
-      '[INTEGRATION TEST] customImageResizer probe finished in '
-      '${stopwatch.elapsedMilliseconds} ms: '
-      '${result == null ? 'null result' : '${result.width}x${result.height}, '
-                'blurhash ${result.blurhash == null ? 'none' : 'set'}'}',
-    );
-    return true;
-  } on TimeoutException {
-    debugPrint(
-      '[INTEGRATION TEST] customImageResizer probe did not finish within '
-      '${timeout.inSeconds} s',
-    );
-    return false;
-  } catch (e) {
-    // It finished, with an error; sendFileEvent would see the same.
-    debugPrint(
-      '[INTEGRATION TEST] customImageResizer probe threw after '
-      '${stopwatch.elapsedMilliseconds} ms: $e',
-    );
-    return true;
-  }
-}
-
-/// One-line summary of [event] for send diagnostics.
+/// One-line summary of [event] for send diagnostics. Shows the raw
+/// content body: Event.body substitutes a fallback text for an empty one.
 String _describeEvent(Event event) =>
     'eventId ${event.eventId}, type ${event.type}, '
-    'body ${event.body}, status ${event.status.name}, '
+    'msgtype ${event.messageType}, '
+    'content.body ${jsonEncode(event.content['body'])}, '
+    'status ${event.status.name}, '
     'fileSendingStatus ${event.fileSendingStatus?.name ?? 'none'}';
 
-/// Describes how far the send of [fileName] in [roomId] got on [client]:
-/// the newest timeline event with that body, its status and its
-/// file-sending stage (generatingThumbnail / encrypting / uploading).
+/// Looks up the newest event in [client]'s timeline of [roomId] whose body
+/// is [fileName] and describes its status and file-sending stage
+/// (generatingThumbnail / encrypting / uploading).
 Future<String> _describeFileSend(
   Client client,
   String roomId,
@@ -178,11 +131,10 @@ Future<String> _describeFileSend(
     // Timeline events are ordered newest first.
     final event = timeline.events.firstWhereOrNull((e) => e.body == fileName);
     if (event == null) {
-      return 'no user 1 timeline event with body "$fileName" (the send never '
-          "reached Room.sendFileEvent's local echo)";
+      return 'no event with body "$fileName" in the user 1 timeline';
     }
     return 'newest user 1 timeline event with body "$fileName": '
-        '${_describeEvent(event)}, msgtype ${event.messageType}';
+        '${_describeEvent(event)}';
   } finally {
     timeline.cancelSubscriptions();
   }
@@ -492,29 +444,23 @@ extension on FluffyChatTester {
       final chatContext = tester.element(find.byKey(Key('chat_input_field')));
       final appClient = _appClient;
       final appRoom = appClient.getRoomById(room.id)!;
+      // On IO platforms XFile.fromData ignores `name` and derives it from
+      // `path` (cross_file io.dart), so without a path the body was ''.
       final files = [
-        XFile.fromData(_testPng, name: fileName, mimeType: 'image/png'),
+        XFile.fromData(
+          _testPng,
+          path: fileName,
+          name: fileName,
+          mimeType: 'image/png',
+        ),
       ];
+      expect(files.single.name, fileName);
 
       bool isImage(Event e) =>
           e.type == EventTypes.Message &&
           e.messageType == MessageTypes.Image &&
           e.body == fileName &&
           e.status.isSynced;
-
-      // Room.sendFileEvent always asks client.customImageResizer for a
-      // thumbnail, even with compression off. Probe it first; if it hangs on
-      // this device (suspected on the SwiftShader CI emulator), fall back to
-      // the SDK resizer for this flow only. If it finishes, the production
-      // resizer path stays covered.
-      final originalResizer = appClient.customImageResizer;
-      if (!await _probeImageResizer(appClient)) {
-        debugPrint(
-          '[INTEGRATION TEST] WARNING: customImageResizer did not finish on '
-          'this device; using the SDK isolate resizer for this flow',
-        );
-        appClient.customImageResizer = null;
-      }
 
       // Log every app-client timeline event for this room, local echoes and
       // their status / file-sending-stage updates included (Room.sendFileEvent
@@ -545,19 +491,6 @@ extension on FluffyChatTester {
         await tapOn(find.byType(Switch));
         await tapOn('Send');
 
-        // SendFileDialog._send pops the dialog before getConfig/readAsBytes,
-        // so an open dialog ~5 s after the tap means _send never got there.
-        bool dialogOpen() => find.byType(SendFileDialog).evaluate().isNotEmpty;
-        for (var i = 0; i < 10; i++) {
-          await tester.pump(const Duration(milliseconds: 500));
-        }
-        final dialogOpenAfterSend = dialogOpen();
-        debugPrint(
-          '[INTEGRATION TEST] ${DateTime.now().toIso8601String()} | '
-          'SendFileDialog ${dialogOpenAfterSend ? 'still open' : 'closed'} '
-          '~5 s after Send',
-        );
-
         final Event sent;
         try {
           sent = await _eventually<Event>(
@@ -565,13 +498,15 @@ extension on FluffyChatTester {
             'synced image in the timeline of user 1',
           );
         } on TestFailure catch (e) {
-          // Name the stage the send stalled in.
+          // Name the stage the send stalled in. SendFileDialog._send pops
+          // the dialog before getConfig/readAsBytes, so an open dialog means
+          // _send never got that far.
           final lastEvent = appRoom.lastEvent;
+          final dialogOpen = find.byType(SendFileDialog).evaluate().isNotEmpty;
           throw TestFailure(
             '${e.message}; '
             '${await _describeFileSend(appClient, room.id, fileName)}; '
-            'SendFileDialog open ~5 s after Send: $dialogOpenAfterSend, '
-            'at timeout: ${dialogOpen()}; '
+            'SendFileDialog open at timeout: $dialogOpen; '
             'room.lastEvent: '
             '${lastEvent == null ? 'none' : _describeEvent(lastEvent)}',
           );
@@ -579,7 +514,6 @@ extension on FluffyChatTester {
         expect(sent.senderId, appClient.userID);
       } finally {
         await roomEvents.cancel();
-        appClient.customImageResizer = originalResizer;
       }
 
       final received = await _eventually<Event>(
