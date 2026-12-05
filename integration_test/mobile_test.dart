@@ -26,7 +26,11 @@ void main() {
   setUp(() async {
     await AppSettings.init();
     await AppSettings.showNoGoogle.setItem(true);
-    expect(AppSettings.showNoGoogle.value, isTrue);
+    // Not expect(): it is a guarded test API and conflicts with a pump left
+    // pending by a failed earlier test, failing every later test.
+    if (!AppSettings.showNoGoogle.value) {
+      throw StateError('AppSettings.showNoGoogle did not read back true');
+    }
   });
 
   group('FluffyChat Integration Tests', () {
