@@ -2,10 +2,11 @@ name: METAL CI
 
 on:
   pull_request:
+  # Only dev on push: a push to a PR branch already runs via pull_request.
   push:
     branches:
       - dev
-      - 'metal/**'
+  workflow_dispatch:
 
 permissions:
   contents: read
