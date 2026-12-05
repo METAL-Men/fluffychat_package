@@ -190,7 +190,36 @@ extension on FluffyChatTester {
   /// Types [text] in the open chat and sends it through the real UI.
   Future<void> _sendTextInOpenChat(String text) async {
     await enterText(Key('chat_input_field'), text);
-    await tapOn(Key('send_button'));
+
+    // A floating SnackBar can cover the send button: the invite page shows
+    // "Contact has been invited to the group" for about 4 s, and a tap in
+    // that time lands on the SnackBar, so nothing is sent. Wait until the
+    // button is enabled and hit-testable at its center.
+    final sendButton = find.byKey(Key('send_button'));
+    await _eventually<bool>(
+      () async =>
+          sendButton.hitTestable().evaluate().isNotEmpty &&
+              tester.widget<IconButton>(sendButton).onPressed != null
+          ? true
+          : null,
+      'the send button to be enabled and hit-testable',
+      timeout: const Duration(seconds: 30),
+    );
+    await tapOn(sendButton.hitTestable());
+
+    // find.text also matches the input field itself, so first check that
+    // the app took the message: send() clears the input.
+    final inputText = find.descendant(
+      of: find.byKey(Key('chat_input_field')),
+      matching: find.byType(EditableText),
+    );
+    await _eventually<bool>(
+      () async => tester.widget<EditableText>(inputText).controller.text.isEmpty
+          ? true
+          : null,
+      'the chat input to clear after tapping send',
+      timeout: const Duration(seconds: 30),
+    );
     await waitFor(text);
   }
 
@@ -370,15 +399,20 @@ extension on FluffyChatTester {
       // The native file picker cannot be driven by integration_test, so open
       // the app's own SendFileDialog (the dialog every picker path ends in)
       // with an in-memory file and press its Send button.
+      // Resolve everything before showing the dialog: the builder runs during
+      // tester.pumpAndSettle, and a guarded tester API (such as the
+      // tester.state behind _appClient) called there conflicts with it.
       final chatContext = tester.element(find.byKey(Key('chat_input_field')));
+      final appRoom = _appClient.getRoomById(room.id)!;
+      final files = [
+        XFile.fromData(_testPng, name: fileName, mimeType: 'image/png'),
+      ];
       // ignore: unawaited_futures
       showAdaptiveDialog(
         context: chatContext,
         builder: (_) => SendFileDialog(
-          room: _appClient.getRoomById(room.id)!,
-          files: [
-            XFile.fromData(_testPng, name: fileName, mimeType: 'image/png'),
-          ],
+          room: appRoom,
+          files: files,
           outerContext: chatContext,
           threadRootEventId: null,
           threadLastEventId: null,
