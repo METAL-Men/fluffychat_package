@@ -59,6 +59,40 @@ final Uint8List _testPng = base64Decode(
 
 const Duration _syncTimeout = Duration(seconds: 60);
 
+/// Logs [client] in as user 2. The local Synapse keeps Synapse's default
+/// login rate limits, which the run exceeds by the 3rd METAL flow, so
+/// M_LIMIT_EXCEEDED is retried after the server's retry_after_ms. A plain
+/// delay, not tester.pump, so a failure here leaves no pump pending.
+Future<void> _loginUser2(Client client) async {
+  const maxAttempts = 5;
+  const margin = Duration(seconds: 2);
+  for (var attempt = 1; ; attempt++) {
+    try {
+      await client.login(
+        AuthenticationTypes.password,
+        identifier: AuthenticationUserIdentifier(user: user2Name),
+        password: user2Pw,
+        initialDeviceDisplayName: 'metal-integration-user2',
+      );
+      return;
+    } on MatrixException catch (e) {
+      if (e.error != MatrixError.M_LIMIT_EXCEEDED) rethrow;
+      if (attempt >= maxAttempts) {
+        throw TestFailure(
+          'User 2 login still rate limited (M_LIMIT_EXCEEDED) after '
+          '$maxAttempts attempts',
+        );
+      }
+      final wait = Duration(milliseconds: e.retryAfterMs ?? 10000) + margin;
+      debugPrint(
+        '[INTEGRATION TEST] user 2 login rate limited, attempt '
+        '$attempt/$maxAttempts, retrying in ${wait.inSeconds}s',
+      );
+      await Future<void>.delayed(wait);
+    }
+  }
+}
+
 extension on FluffyChatTester {
   /// The Matrix client the app itself uses, logged in as user 1.
   Client get _appClient =>
@@ -126,12 +160,7 @@ extension on FluffyChatTester {
     );
     try {
       await user2.checkHomeserver(Uri.parse('http://$homeserver'));
-      await user2.login(
-        AuthenticationTypes.password,
-        identifier: AuthenticationUserIdentifier(user: user2Name),
-        password: user2Pw,
-        initialDeviceDisplayName: 'metal-integration-user2',
-      );
+      await _loginUser2(user2);
       expect(user2.userID, isNotNull, reason: 'user 2 must be logged in');
       await body(user2);
     } finally {
