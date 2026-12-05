@@ -14,6 +14,7 @@
 // flows hold no hard-coded server and can later run against a staging server.
 
 import 'dart:convert';
+import 'dart:math' show min;
 import 'dart:typed_data';
 
 import 'package:collection/collection.dart';
@@ -59,12 +60,15 @@ final Uint8List _testPng = base64Decode(
 
 const Duration _syncTimeout = Duration(seconds: 60);
 
-/// Logs [client] in as user 2. The local Synapse keeps Synapse's default
-/// login rate limits, which the run exceeds by the 3rd METAL flow, so
-/// M_LIMIT_EXCEEDED is retried after the server's retry_after_ms. A plain
-/// delay, not tester.pump, so a failure here leaves no pump pending.
+/// Logs [client] in as user 2. CI lifts Synapse's rc_* limits (metal_ci.yaml),
+/// so the retry on M_LIMIT_EXCEEDED is only a safety net for runs against a
+/// Synapse with default limits: each wait is the server's retry_after_ms,
+/// capped at 30 s, plus a margin. A plain delay, not tester.pump, so a
+/// failure here leaves no pump pending.
 Future<void> _loginUser2(Client client) async {
-  const maxAttempts = 5;
+  const maxAttempts = 3;
+  const fallbackWaitMs = 10000;
+  const maxWaitMs = 30000;
   const margin = Duration(seconds: 2);
   for (var attempt = 1; ; attempt++) {
     try {
@@ -83,7 +87,11 @@ Future<void> _loginUser2(Client client) async {
           '$maxAttempts attempts',
         );
       }
-      final wait = Duration(milliseconds: e.retryAfterMs ?? 10000) + margin;
+      final wait =
+          Duration(
+            milliseconds: min(e.retryAfterMs ?? fallbackWaitMs, maxWaitMs),
+          ) +
+          margin;
       debugPrint(
         '[INTEGRATION TEST] user 2 login rate limited, attempt '
         '$attempt/$maxAttempts, retrying in ${wait.inSeconds}s',

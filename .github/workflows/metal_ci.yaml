@@ -106,6 +106,39 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: gradle-${{ runner.os }}-
+      # METAL: Synapse's default rc_* limits rate-limit the per-flow user-2
+      # logins (M_LIMIT_EXCEEDED by the 3rd METAL flow). Lift them in this CI
+      # checkout only; homeserver.yaml in git stays as upstream has it, and
+      # prepare_integration_test.sh mounts the appended copy into Synapse.
+      - name: METAL relax Synapse rate limits
+        run: |
+          cat >> integration_test/synapse/data/homeserver.yaml <<'EOF'
+
+          # METAL CI: generous rate limits for the integration run.
+          rc_login:
+            address:
+              per_second: 1000
+              burst_count: 1000
+            account:
+              per_second: 1000
+              burst_count: 1000
+            failed_attempts:
+              per_second: 1000
+              burst_count: 1000
+          rc_message:
+            per_second: 1000
+            burst_count: 1000
+          rc_registration:
+            per_second: 1000
+            burst_count: 1000
+          rc_joins:
+            local:
+              per_second: 1000
+              burst_count: 1000
+            remote:
+              per_second: 1000
+              burst_count: 1000
+          EOF
       - name: Prepare Homeserver
         run: ./scripts/prepare_integration_test.sh
       - name: METAL integration tests
