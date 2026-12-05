@@ -67,8 +67,8 @@ class SettingsChatView extends StatelessWidget {
               ),
               if (PlatformInfos.isMobile)
                 const SettingsSwitchListTile.adaptive(
-                  title: "Spell check",
-                  subtitle: "(Experimental feature)",
+                  title: 'Spell check',
+                  subtitle: '(Experimental feature)',
                   setting: AppSettings.spellCheck,
                 ),
               SettingsSwitchListTile.adaptive(

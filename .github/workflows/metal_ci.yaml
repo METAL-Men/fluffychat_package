@@ -1,0 +1,164 @@
+name: METAL CI
+
+on:
+  pull_request:
+  # Only dev on push: a push to a PR branch already runs via pull_request.
+  push:
+    branches:
+      - dev
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: metal-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: .tool_versions.yaml
+          cache: true
+      - run: flutter pub get
+      # TODO: tighten to fatal infos/warnings after the P1 consolidation removes the copied files.
+      # Errors still fail the job.
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: METAL invariants
+        run: bash scripts/metal_invariants.sh
+      - name: METAL unit and widget tests
+        run: flutter test test/metal
+
+  metal-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    needs: [ checks ]
+    strategy:
+      matrix:
+        api-level: [34]
+    env:
+      ANDROID_USER_HOME: /home/runner/.android
+      ANDROID_EMULATOR_HOME: /home/runner/.android
+      ANDROID_AVD_HOME: /home/runner/.android/avd
+      AVD_CONFIG_PATH: "~/.android/avd/test.avd/config.ini"
+    steps:
+      - uses: actions/checkout@v7
+      # The runner's default JDK is now 25, which Gradle 8.11.1 cannot run on.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: ./.github/actions/free_up_space
+      # https://github.blog/changelog/2023-02-23-hardware-accelerated-android-virtualization-on-actions-windows-and-linux-larger-hosted-runners/
+      - name: Enable KVM group perms
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: AVD cache
+        uses: actions/cache@v6
+        id: avd-cache
+        with:
+          path: ~/.android/*
+          key: avd-${{ matrix.api-level }}-integration_docker
+      - name: create AVD and generate snapshot for caching
+        if: steps.avd-cache.outputs.cache-hit != 'true'
+        uses: reactivecircus/android-emulator-runner@d94c3fbe4fe6a29e4a5ba47c12fb47677c73656b
+        with:
+          api-level: ${{ matrix.api-level }}
+          target: google_apis
+          arch: x86_64
+          cores: 16
+          ndk: 28.2.13676358
+          force-avd-creation: false
+          disk-size: 4096M
+          ram-size: 4096M
+          sdcard-path-or-size: 4096M
+          emulator-options: -no-window -wipe-data -accel on -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            cat ${{ env.AVD_CONFIG_PATH }}
+
+            sed -i.bak 's/hw.lcd.density = .*/hw.lcd.density=420/' ${{ env.AVD_CONFIG_PATH }}
+            sed -i.bak 's/hw.lcd.height = .*/hw.lcd.height=1920/' ${{ env.AVD_CONFIG_PATH }}
+            sed -i.bak 's/hw.lcd.width = .*/hw.lcd.width=1080/' ${{ env.AVD_CONFIG_PATH }}
+
+            if ! grep -q "hw.lcd.density"  ${{ env.AVD_CONFIG_PATH }} && echo "hw.lcd.density = 420" >>  ${{ env.AVD_CONFIG_PATH }}; then :; fi
+            if ! grep -q "hw.lcd.height"  ${{ env.AVD_CONFIG_PATH }} && echo "hw.lcd.height = 1920" >>  ${{ env.AVD_CONFIG_PATH }}; then :; fi
+            if ! grep -q "hw.lcd.width"  ${{ env.AVD_CONFIG_PATH }} && echo "hw.lcd.width = 1080" >>  ${{ env.AVD_CONFIG_PATH }}; then :; fi
+
+            echo "Emulator settings (${{ env.AVD_CONFIG_PATH }})"
+            cat ${{ env.AVD_CONFIG_PATH }}
+            echo "Generated AVD snapshot for caching."
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: .tool_versions.yaml
+          cache: true
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Cache Gradle
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
+      # METAL: Synapse's default rc_* limits rate-limit the per-flow user-2
+      # logins (M_LIMIT_EXCEEDED by the 3rd METAL flow). Lift them in this CI
+      # checkout only; homeserver.yaml in git stays as upstream has it, and
+      # prepare_integration_test.sh mounts the appended copy into Synapse.
+      - name: METAL relax Synapse rate limits
+        run: |
+          cat >> integration_test/synapse/data/homeserver.yaml <<'EOF'
+
+          # METAL CI: generous rate limits for the integration run.
+          rc_login:
+            address:
+              per_second: 1000
+              burst_count: 1000
+            account:
+              per_second: 1000
+              burst_count: 1000
+            failed_attempts:
+              per_second: 1000
+              burst_count: 1000
+          rc_message:
+            per_second: 1000
+            burst_count: 1000
+          rc_registration:
+            per_second: 1000
+            burst_count: 1000
+          rc_joins:
+            local:
+              per_second: 1000
+              burst_count: 1000
+            remote:
+              per_second: 1000
+              burst_count: 1000
+          EOF
+      - name: Prepare Homeserver
+        run: ./scripts/prepare_integration_test.sh
+      - name: METAL integration tests
+        id: integration_tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api-level }}
+          target: google_apis
+          arch: x86_64
+          cores: 16
+          ndk: 28.2.13676358
+          force-avd-creation: false
+          disk-size: 4096M
+          ram-size: 4096M
+          sdcard-path-or-size: 4096M
+          emulator-options: -no-snapshot-save -no-window -wipe-data -accel on -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: flutter test integration_test/mobile_test.dart
+      # METAL: on failure, show whether the app's requests (e.g. media config
+      # and upload) reached the local Synapse started by
+      # prepare_integration_test.sh. Its log config logs requests at INFO.
+      - name: METAL Synapse log tail
+        if: failure()
+        run: docker logs synapse 2>&1 | tail -n 400 || true

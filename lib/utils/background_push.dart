@@ -111,9 +111,9 @@ class BackgroundPush {
       firebase.setListeners(
         onMessage: (message) => pushHelper(
           PushNotification.fromJson(
-            Map<String, Object?>.from(message).tryGetMap<String, Object>(
-                  'data',
-                ) ??
+            Map<String, Object?>.from(
+                  message,
+                ).tryGetMap<String, Object>('data') ??
                 Map<String, Object?>.from(message),
           ),
           clients: clients,
@@ -281,7 +281,9 @@ class BackgroundPush {
         onNoDistribDialogDismissed: () {}, // TODO: Implement me
       ).registerAppWithDialog();
     } else {
-      for (final client in clients) {
+      // METAL: snapshot; a logout during the awaited FCM setup changes the
+      // live clients list (upstream bug: ConcurrentModificationError).
+      for (final client in clients.toList()) {
         Logs().d('SetupPush for Client ${client.clientName}');
         if (client.onLoginStateChanged.value != LoginState.loggedIn ||
             !PlatformInfos.isMobile ||
@@ -405,7 +407,9 @@ class BackgroundPush {
     }
     Logs().i('[Push] UnifiedPush using endpoint $endpoint');
 
-    for (final client in clients) {
+    // METAL: snapshot; a logout during the awaited pusher setup changes the
+    // live clients list (upstream bug: ConcurrentModificationError).
+    for (final client in clients.toList()) {
       await setupPusher(
         client: client,
         gatewayUrl: endpoint,

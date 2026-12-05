@@ -5,15 +5,12 @@
 
 import 'package:async/async.dart';
 import 'package:fluffychat/config/app_config.dart';
-import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart' hide Result;
-import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../utils/fluffy_share.dart';
 import 'chat_list.dart';
@@ -41,7 +38,7 @@ class ClientChooserButton extends StatelessWidget {
             Icon(Icons.connecting_airports_outlined),
             SizedBox(width: 18),
             // Text(L10n.of(context)!.createGroup),
-            Text("METAL Connect"),
+            Text('METAL Connect'),
           ],
         ),
       ),
@@ -230,11 +227,6 @@ class ClientChooserButton extends StatelessWidget {
         case SettingsAction.invite:
           FluffyShare.shareInviteLink(context);
           break;
-        // case SettingsAction.support:
-        //   launchUrlString(
-        //     'https://fluffychat.im/faq/#how_can_i_support_fluffychat',
-        //   );
-        //   break;
         case SettingsAction.settings:
           context.go('/rooms/settings');
           break;
