@@ -151,6 +151,12 @@ Future<bool> _probeImageResizer(
   }
 }
 
+/// One-line summary of [event] for send diagnostics.
+String _describeEvent(Event event) =>
+    'eventId ${event.eventId}, type ${event.type}, '
+    'body ${event.body}, status ${event.status.name}, '
+    'fileSendingStatus ${event.fileSendingStatus?.name ?? 'none'}';
+
 /// Describes how far the send of [fileName] in [roomId] got on [client]:
 /// the newest timeline event with that body, its status and its
 /// file-sending stage (generatingThumbnail / encrypting / uploading).
@@ -176,9 +182,7 @@ Future<String> _describeFileSend(
           "reached Room.sendFileEvent's local echo)";
     }
     return 'newest user 1 timeline event with body "$fileName": '
-        'eventId ${event.eventId}, type ${event.type}, '
-        'msgtype ${event.messageType}, status ${event.status.name}, '
-        'fileSendingStatus ${event.fileSendingStatus?.name ?? 'none'}';
+        '${_describeEvent(event)}, msgtype ${event.messageType}';
   } finally {
     timeline.cancelSubscriptions();
   }
@@ -511,6 +515,18 @@ extension on FluffyChatTester {
         );
         appClient.customImageResizer = null;
       }
+
+      // Log every app-client timeline event for this room, local echoes and
+      // their status / file-sending-stage updates included (Room.sendFileEvent
+      // emits them through handleSync), so a stall shows its last stage.
+      final roomEvents = appClient.onTimelineEvent.stream
+          .where((e) => e.room.id == room.id)
+          .listen(
+            (e) => debugPrint(
+              '[INTEGRATION TEST] ${DateTime.now().toIso8601String()} | '
+              'user 1 room event: ${_describeEvent(e)}',
+            ),
+          );
       try {
         // ignore: unawaited_futures
         showAdaptiveDialog(
@@ -529,6 +545,19 @@ extension on FluffyChatTester {
         await tapOn(find.byType(Switch));
         await tapOn('Send');
 
+        // SendFileDialog._send pops the dialog before getConfig/readAsBytes,
+        // so an open dialog ~5 s after the tap means _send never got there.
+        bool dialogOpen() => find.byType(SendFileDialog).evaluate().isNotEmpty;
+        for (var i = 0; i < 10; i++) {
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+        final dialogOpenAfterSend = dialogOpen();
+        debugPrint(
+          '[INTEGRATION TEST] ${DateTime.now().toIso8601String()} | '
+          'SendFileDialog ${dialogOpenAfterSend ? 'still open' : 'closed'} '
+          '~5 s after Send',
+        );
+
         final Event sent;
         try {
           sent = await _eventually<Event>(
@@ -537,13 +566,19 @@ extension on FluffyChatTester {
           );
         } on TestFailure catch (e) {
           // Name the stage the send stalled in.
+          final lastEvent = appRoom.lastEvent;
           throw TestFailure(
             '${e.message}; '
-            '${await _describeFileSend(appClient, room.id, fileName)}',
+            '${await _describeFileSend(appClient, room.id, fileName)}; '
+            'SendFileDialog open ~5 s after Send: $dialogOpenAfterSend, '
+            'at timeout: ${dialogOpen()}; '
+            'room.lastEvent: '
+            '${lastEvent == null ? 'none' : _describeEvent(lastEvent)}',
           );
         }
         expect(sent.senderId, appClient.userID);
       } finally {
+        await roomEvents.cancel();
         appClient.customImageResizer = originalResizer;
       }
 
