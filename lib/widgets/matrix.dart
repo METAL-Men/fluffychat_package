@@ -281,7 +281,12 @@ class MatrixState extends State<Matrix> {
           FluffyChatApp.router.go('/');
         });
     onUiaRequest[name] ??= c.onUiaRequest.stream.listen(uiaRequestHandler);
-    if (PlatformInfos.isWeb || PlatformInfos.isLinux) {
+    // METAL: also require a Linux *target*. `flutter test` on a Linux host
+    // targets Android, and the plugin then throws on Linux-only settings.
+    // Real Linux builds target Linux, so app behaviour is unchanged.
+    if (PlatformInfos.isWeb ||
+        (PlatformInfos.isLinux &&
+            defaultTargetPlatform == TargetPlatform.linux)) {
       FlutterLocalNotificationsPlugin().initialize(
         settings: InitializationSettings(
           linux: LinuxInitializationSettings(
