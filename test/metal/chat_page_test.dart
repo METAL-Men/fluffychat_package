@@ -9,9 +9,6 @@
 // Covers what the page draws (timeline filter, input hint, app bar) and how
 // it gets hold of its room (alias, join first, one retry).
 
-// These packages come in through the fluffychat dependency.
-// ignore_for_file: depend_on_referenced_packages
-
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/metal/pages/encryption_button.dart';
@@ -207,9 +204,31 @@ void main() {
       );
     });
 
-    // 'the ⋮ menu has no "Encryption" entry' stays in the app until batch D
-    // moves METAL's ChatSettingsPopupMenu here: test/metal/chat_page_test.dart
-    // in the app repo.
+    _testChatPage('the ⋮ menu has no "Encryption" entry', (tester) async {
+      final client = await pumpLoggedInClient(tester);
+      await syncJoinedRoom(tester, client, _roomId, name: 'Forge Group');
+      final context = await _pumpOpenChat(tester, client, _roomId);
+      final l10n = L10n.of(context);
+
+      await tester.tap(find.byType(PopupMenuButton<ChatPopupMenuActions>));
+      await tester.pumpAndSettle();
+
+      final entries = tester
+          .widgetList<PopupMenuItem<ChatPopupMenuActions>>(
+            find.byType(PopupMenuItem<ChatPopupMenuActions>),
+          )
+          .map((item) => item.value)
+          .toList();
+      expect(entries, [
+        ChatPopupMenuActions.details,
+        ChatPopupMenuActions.mute,
+        ChatPopupMenuActions.search,
+        ChatPopupMenuActions.emote,
+        ChatPopupMenuActions.leave,
+      ]);
+      expect(find.text(l10n.encryption), findsNothing);
+      expect(find.text(l10n.chatDetails), findsOneWidget);
+    });
   });
 
   group('CHAT-13 opening a chat', () {

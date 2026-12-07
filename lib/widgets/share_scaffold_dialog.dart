@@ -14,6 +14,7 @@ import 'package:fluffychat/widgets/matrix.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
+import 'package:shared_preferences/shared_preferences.dart'; // METAL
 
 abstract class ShareItem {}
 
@@ -35,7 +36,20 @@ class FileShareItem extends ShareItem {
 class ShareScaffoldDialog extends StatefulWidget {
   final List<ShareItem> items;
 
-  const ShareScaffoldDialog({required this.items, super.key});
+  // METAL: the clients and store to mount a Matrix from when there is none
+  // above the dialog, and a context that has the GoRouter, to go to the
+  // chosen room with.
+  final List<Client>? clients;
+  final SharedPreferences? store;
+  final BuildContext? outerContext;
+
+  const ShareScaffoldDialog({
+    required this.items,
+    this.clients,
+    this.store,
+    this.outerContext,
+    super.key,
+  });
 
   @override
   State<ShareScaffoldDialog> createState() => _ShareScaffoldDialogState();
@@ -69,10 +83,44 @@ class _ShareScaffoldDialogState extends State<ShareScaffoldDialog> {
       if (consent != OkCancelResult.ok) return;
     }
     if (!mounted) return;
-    while (context.canPop()) {
-      context.pop();
+    // METAL: the dialogs are closed through the Navigator, and the room is
+    // opened in the next frame with a router found before the pop, or else
+    // through outerContext. Upstream pops and goes through this context's
+    // GoRouter. From here to the end of the method.
+    final items = widget.items;
+    final navigator = Navigator.of(context);
+
+    // Try to get GoRouter before popping - it might be available in some contexts
+    GoRouter? router;
+    try {
+      router = GoRouter.of(context);
+    } catch (e) {
+      // GoRouter not available in dialog context, will get it after popping
     }
-    context.go('/rooms/$roomId', extra: widget.items);
+
+    // Close all dialogs using Navigator
+    while (navigator.canPop()) {
+      navigator.pop();
+    }
+
+    // Navigate after dialogs are closed using post-frame callback
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      // Try to get GoRouter - prefer outerContext if provided, otherwise try navigator context
+      final routerContext = widget.outerContext ?? navigator.context;
+
+      try {
+        if (router != null) {
+          router.go('/rooms/$roomId', extra: items);
+        } else if (routerContext.mounted) {
+          GoRouter.of(routerContext).go('/rooms/$roomId', extra: items);
+        } else {
+          // Last resort: try navigator context
+          GoRouter.of(navigator.context).go('/rooms/$roomId', extra: items);
+        }
+      } catch (e) {
+        debugPrint('Failed to navigate to room $roomId: $e');
+      }
+    });
   }
 
   @override
@@ -83,6 +131,43 @@ class _ShareScaffoldDialogState extends State<ShareScaffoldDialog> {
 
   @override
   Widget build(BuildContext context) {
+    // METAL: with no Matrix above the dialog, one is mounted from the clients
+    // and store the dialog was given. Upstream's build is _buildContent below.
+    // Try to get Matrix context from parent, or use provided clients/store
+    Widget content;
+    try {
+      final matrix = Matrix.of(context);
+      content = _buildContent(matrix.client);
+    } catch (e) {
+      // If Matrix.of(context) fails, use the provided clients/store
+      if (widget.clients == null || widget.store == null) {
+        return Scaffold(
+          appBar: AppBar(title: const Text('Error')),
+          body: const Center(
+            child: Text(
+              'Matrix context not found. Please provide clients and store parameters.',
+            ),
+          ),
+        );
+      }
+
+      return Matrix(
+        clients: widget.clients!,
+        store: widget.store!,
+        child: Builder(
+          builder: (context) {
+            final matrix = Matrix.of(context);
+            return _buildContent(matrix.client);
+          },
+        ),
+      );
+    }
+
+    return content;
+  }
+
+  // METAL: upstream's build.
+  Widget _buildContent(Client client) {
     final theme = Theme.of(context);
     final rooms = Matrix.of(context).client.rooms
         .where(
@@ -95,7 +180,10 @@ class _ShareScaffoldDialogState extends State<ShareScaffoldDialog> {
     final filter = _filterController.text.trim().toLowerCase();
     return Scaffold(
       appBar: AppBar(
-        leading: Center(child: CloseButton(onPressed: context.pop)),
+        // METAL: closed through the Navigator.
+        leading: Center(
+          child: CloseButton(onPressed: () => Navigator.of(context).pop()),
+        ),
         title: Text(L10n.of(context).share),
       ),
       body: CustomScrollView(

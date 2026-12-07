@@ -6,6 +6,8 @@
 import 'package:collection/collection.dart' show IterableExtension;
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/metal/utils/room_name_resolver.dart'; // METAL
+import 'package:fluffychat/metal/utils/show_matrix_dialog.dart'; // METAL
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/user_dialog.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
@@ -169,7 +171,13 @@ class UrlLauncher {
       }
       servers.addAll(identityParts.via);
       if (!context.mounted) return;
-      if (room != null) {
+
+      // METAL: only a room the member has joined is opened. Upstream opens
+      // any room the client knows, also one the member was only invited to
+      // or has left.
+      final isMember = room?.membership == Membership.join;
+
+      if (room != null && isMember) {
         if (room.isSpace) {
           // TODO: Implement navigate to space
           context.go('/rooms/${room.id}');
@@ -187,19 +195,28 @@ class UrlLauncher {
         return;
       } else {
         if (!context.mounted) return;
-        await showAdaptiveDialog(
+        // METAL: showMatrixDialog keeps Matrix above the join dialog, and a
+        // join from the dialog ends here. Upstream asks "Join room" again.
+        final joinResult = await showMatrixDialog(
           context: context,
-          barrierDismissible: true,
           builder: (c) =>
               PublicRoomDialog(roomAlias: identityParts.primaryIdentifier),
         );
+        if (joinResult == true) return;
       }
       if (roomIdOrAlias.sigil == '!') {
+        if (!context.mounted) return;
+        // METAL: the question names the room, not its id.
+        final roomName = await RoomNameResolver.resolveRoomName(
+          roomIdOrAlias,
+          matrix.client,
+        );
         if (!context.mounted) return;
         if (await showOkCancelAlertDialog(
               useRootNavigator: false,
               context: context,
-              title: 'Join room $roomIdOrAlias',
+              // METAL: the room's name.
+              title: 'Join $roomName',
             ) ==
             OkCancelResult.ok) {
           roomId = roomIdOrAlias;
@@ -227,7 +244,8 @@ class UrlLauncher {
               ).toString(),
             );
           } else {
-            context.go('/rooms/${response.result!}');
+            // METAL: the room id is escaped.
+            context.go('/rooms/${Uri.encodeComponent(response.result!)}');
           }
         }
       }

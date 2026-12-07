@@ -41,14 +41,7 @@ void main() {
     if (AppConfig.canAddAccounts) testWidgets('Multi-Account', multiAccount);
     testWidgets('Archive chats', archiveChats);
     // METAL: flows against the local Synapse (test map CHAT-15 .. CHAT-18).
-    // METAL: skipped until P1 moves METAL's UserDialog (showMatrixDialog) into
-    // the fork; the fork's UserDialog opens above Matrix and throws
-    // ProviderNotFoundException<MatrixState>.
-    testWidgets(
-      'METAL: start a DM and send text',
-      metalDirectMessage,
-      skip: true,
-    );
+    testWidgets('METAL: start a DM and send text', metalDirectMessage);
     testWidgets('METAL: create a group, invite, accept', metalGroupInvite);
     testWidgets('METAL: send an image in a group', metalGroupImage);
     testWidgets('METAL: react to a message', metalReaction);

@@ -11,12 +11,10 @@
 // from the outside: a preview is "wanted" when the widget asks the preview
 // service for the page, and "shown" when the card appears.
 
-// These packages come in through the fluffychat dependency.
-// ignore_for_file: depend_on_referenced_packages
-
 import 'package:fluffychat/pages/chat/events/audio_player.dart';
 import 'package:fluffychat/pages/chat/events/file_send_status_indicator.dart';
 import 'package:fluffychat/pages/chat/events/html_message.dart';
+import 'package:fluffychat/pages/chat/events/image_bubble.dart';
 import 'package:fluffychat/pages/chat/events/message_content.dart';
 import 'package:fluffychat/pages/chat/events/video_player.dart';
 import 'package:flutter/material.dart';
@@ -229,8 +227,64 @@ void main() {
   });
 
   group('CHAT-6 while a file is sending', () {
-    // The two image-bubble tests stay in the app until batch D moves METAL's
-    // MxcImage here: test/metal/message_content_test.dart in the app repo.
+    testWidgets('an image bubble shows the send-status indicator', (
+      tester,
+    ) async {
+      final client = await pumpLoggedInClient(tester);
+      final room = await syncJoinedRoom(tester, client, _roomId);
+
+      for (final (status, icon) in [
+        (FileSendingStatus.generatingThumbnail, Icons.compress_outlined),
+        (FileSendingStatus.encrypting, Icons.lock_outlined),
+        (FileSendingStatus.uploading, Icons.upload_outlined),
+      ]) {
+        await _pumpBubble(
+          tester,
+          client,
+          ImageBubble(
+            _sendingFile(room, MessageTypes.Image, status: status),
+            width: 200,
+            height: 150,
+          ),
+        );
+
+        final indicator = find.byType(FileSendStatusIndicator);
+        expect(indicator, findsOneWidget, reason: status.name);
+        expect(
+          find.descendant(of: indicator, matching: find.byIcon(icon)),
+          findsOneWidget,
+          reason: status.name,
+        );
+        expect(
+          find.descendant(
+            of: indicator,
+            matching: find.byType(CircularProgressIndicator),
+          ),
+          findsOneWidget,
+        );
+      }
+    });
+
+    testWidgets('an image bubble has no indicator once the file is sent', (
+      tester,
+    ) async {
+      final client = await pumpLoggedInClient(tester);
+      final room = await syncJoinedRoom(tester, client, _roomId);
+
+      await _pumpBubble(
+        tester,
+        client,
+        ImageBubble(
+          _sendingFile(room, MessageTypes.Image),
+          width: 200,
+          height: 150,
+        ),
+      );
+
+      expect(find.byType(ImageBubble), findsOneWidget);
+      expect(find.byType(FileSendStatusIndicator), findsNothing);
+    });
+
     testWidgets('a video bubble shows the indicator in place of the play '
         'button', (tester) async {
       final client = await pumpLoggedInClient(tester);

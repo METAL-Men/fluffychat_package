@@ -10,14 +10,24 @@
 // `ChatListController.debugProcessIncomingSharedMedia`.
 //
 // What the share dialog then does with the items (pick a room, go to it) is
-// lib/widgets/share_scaffold_dialog.dart and is tested with that file.
+// lib/widgets/share_scaffold_dialog.dart and is tested with that file. The
+// last group here is the hand-over: the chat list gives the dialog its
+// clients, its store and its own context, and the dialog goes to the chosen
+// room with them.
 
+import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pages/chat_list/chat_list.dart';
+import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/share_scaffold_dialog.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 
+import '../helpers/fake_rooms.dart';
 import '../helpers/pump_matrix.dart';
+
+const _roomId = '!forge:metal.men';
 
 SharedMediaFile _text(String text) =>
     SharedMediaFile(path: text, type: SharedMediaType.text);
@@ -147,6 +157,104 @@ void main() {
         dialogs.single.items.map((item) => (item as TextShareItem).value),
         ['See you at the forge'],
       );
+    });
+  });
+
+  group('the share dialog a share-in opens', () {
+    /// Shares [files] in to a chat list that knows one room, and returns the
+    /// router. `opened` is filled in when the router opens the room.
+    Future<GoRouter> shareInWithRoom(
+      WidgetTester tester,
+      List<SharedMediaFile> files,
+      List<Object?> opened,
+    ) async {
+      final client = await pumpLoggedInClient(tester);
+      await syncJoinedRoom(tester, client, _roomId, name: 'Forge Group');
+      usePhoneScreen(tester);
+      final router = await pumpMatrixRouter(
+        tester,
+        [client],
+        home: const ChatList(activeChat: null),
+        routes: [
+          GoRoute(
+            path: '/rooms/:roomid',
+            builder: (context, state) {
+              opened.add(state.extra);
+              return const Scaffold(body: Text('the room'));
+            },
+          ),
+        ],
+      );
+      await pumpWithRequests(tester);
+
+      tester
+          .state<ChatListController>(find.byType(ChatList))
+          .debugProcessIncomingSharedMedia(files);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      return router;
+    }
+
+    /// Checks that [dialog] holds what the chat list has, then chooses the
+    /// room in it and confirms.
+    Future<void> expectHandOverThenForward(
+      WidgetTester tester,
+      ShareScaffoldDialog dialog, {
+      required bool confirm,
+    }) async {
+      final chatList = tester.state<ChatListController>(find.byType(ChatList));
+      final matrix = Matrix.of(chatList.context);
+      expect(dialog.clients, same(matrix.widget.clients));
+      expect(dialog.store, same(matrix.store));
+      expect(dialog.outerContext, same(chatList.context));
+
+      final inDialog = find.byType(ShareScaffoldDialog);
+      final l10n = L10n.of(tester.element(inDialog));
+      await tester.tap(
+        find.descendant(of: inDialog, matching: find.text('Forge Group')),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ElevatedButton, l10n.forward));
+      await tester.pumpAndSettle();
+      if (confirm) {
+        // Text items need a confirmation first.
+        await tester.tap(find.text(l10n.forward).last);
+        await tester.pumpAndSettle();
+      }
+    }
+
+    _testChatList('for a text gets the chat list\'s clients, store and '
+        'context, and goes to the chosen room with the text', (tester) async {
+      final opened = <Object?>[];
+      final router = await shareInWithRoom(tester, [
+        _text('See you at the forge'),
+      ], opened);
+      final dialog = tester.widget<ShareScaffoldDialog>(
+        find.byType(ShareScaffoldDialog),
+      );
+
+      await expectHandOverThenForward(tester, dialog, confirm: true);
+
+      expect(routerLocation(router).toString(), '/rooms/$_roomId');
+      expect(opened.single, same(dialog.items));
+      expect(find.byType(ShareScaffoldDialog), findsNothing);
+    });
+
+    _testChatList('for a file gets them too, and goes to the chosen room '
+        'with the file', (tester) async {
+      final opened = <Object?>[];
+      final router = await shareInWithRoom(tester, [
+        _image('/tmp/forge.png'),
+      ], opened);
+      final dialog = tester.widget<ShareScaffoldDialog>(
+        find.byType(ShareScaffoldDialog),
+      );
+
+      await expectHandOverThenForward(tester, dialog, confirm: false);
+
+      expect(routerLocation(router).toString(), '/rooms/$_roomId');
+      expect(opened.single, same(dialog.items));
+      expect(find.byType(ShareScaffoldDialog), findsNothing);
     });
   });
 }

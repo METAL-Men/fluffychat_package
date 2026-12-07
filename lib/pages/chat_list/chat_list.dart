@@ -415,9 +415,9 @@ class ChatListController extends State<ChatList>
     }
 
     // Process media files only
-    // METAL (one-layer batch D): METAL's ShareScaffoldDialog also takes
-    // clients, store and outerContext (the context that has the GoRouter).
-    // They are passed here once that file moves into the fork.
+    // METAL: the dialog also gets the clients, the store and this context
+    // (the one that has the GoRouter).
+    final matrixWidget = Matrix.of(context);
     showScaffoldDialog(
       context: context,
       builder: (dialogContext) => ShareScaffoldDialog(
@@ -431,6 +431,9 @@ class ChatListController extends State<ChatList>
               ),
             )
             .toList(),
+        clients: matrixWidget.widget.clients,
+        store: matrixWidget.store,
+        outerContext: context,
       ),
     );
   }
@@ -439,11 +442,16 @@ class ChatListController extends State<ChatList>
   void _processIncomingSharedText(List<String> texts) {
     if (texts.isEmpty) return;
 
-    // METAL (one-layer batch D): clients, store and outerContext, as above.
+    // METAL: clients, store and outerContext, as above.
+    final matrixWidget = Matrix.of(context);
     showScaffoldDialog(
       context: context,
-      builder: (dialogContext) =>
-          ShareScaffoldDialog(items: texts.map(TextShareItem.new).toList()),
+      builder: (dialogContext) => ShareScaffoldDialog(
+        items: texts.map(TextShareItem.new).toList(),
+        clients: matrixWidget.widget.clients,
+        store: matrixWidget.store,
+        outerContext: context,
+      ),
     );
   }
 

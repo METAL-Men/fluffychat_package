@@ -150,4 +150,10 @@ check_absent "LIST-3 UnreadBubble no upstream sizes" "unreadBubbleSize" "$UB"
 # app_config: no encryption
 check_has "canEncrypt = false" "$AC" "canEncrypt = false"
 
+# No way around canEncrypt (one-layer batch D): the chat ⋮ menu offers
+# "Encryption" only if it is on, and a DM started from the member dialog is
+# encrypted only if it is on.
+check_code_has "CHAT-11 Encryption menu entry behind canEncrypt"   lib/widgets/chat_settings_popup_menu.dart "if (AppConfig.canEncrypt)"
+check_code_has "CHAT-25 DM from the member dialog follows canEncrypt"   lib/widgets/adaptive_dialogs/user_dialog.dart "enableEncryption: AppConfig.canEncrypt,"
+
 exit $FAILED

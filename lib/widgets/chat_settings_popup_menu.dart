@@ -5,6 +5,7 @@
 
 import 'dart:async';
 
+import 'package:fluffychat/config/app_config.dart'; // METAL
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
@@ -158,16 +159,20 @@ class ChatSettingsPopupMenuState extends State<ChatSettingsPopupMenu> {
                 ],
               ),
             ),
-            PopupMenuItem<ChatPopupMenuActions>(
-              value: ChatPopupMenuActions.encryption,
-              child: Row(
-                children: [
-                  const Icon(Icons.lock_outlined),
-                  const SizedBox(width: 12),
-                  Text(L10n.of(context).encryption),
-                ],
+            // METAL: only if encryption is on. METAL ships with encryption
+            // off; upstream shows the entry unconditionally, which let a
+            // member turn E2EE on for a room from the ⋮ menu.
+            if (AppConfig.canEncrypt)
+              PopupMenuItem<ChatPopupMenuActions>(
+                value: ChatPopupMenuActions.encryption,
+                child: Row(
+                  children: [
+                    const Icon(Icons.lock_outlined),
+                    const SizedBox(width: 12),
+                    Text(L10n.of(context).encryption),
+                  ],
+                ),
               ),
-            ),
             PopupMenuItem<ChatPopupMenuActions>(
               value: ChatPopupMenuActions.emote,
               child: Row(
