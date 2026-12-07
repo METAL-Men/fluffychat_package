@@ -11,41 +11,46 @@ class UnreadBubble extends StatelessWidget {
   final Room room;
   const UnreadBubble({required this.room, super.key});
 
+  // METAL: every chat list dot uses one diameter, whether or not it carries a
+  // notification count. Upstream shrinks the countless dot to 14.
+  static const double bubbleSize = 20.0;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final unread = room.isUnread;
     final hasNotifications = room.notificationCount > 0;
-    final unreadBubbleSize = unread || room.hasNewMessages
-        ? room.notificationCount > 0
-              ? 20.0
-              : 14.0
-        : 0.0;
+    // METAL: one size (see bubbleSize). A count wider than one digit stretches
+    // the bubble into a pill, but the height stays at bubbleSize so the dots
+    // stay visually aligned.
+    final showBubble = hasNotifications || unread || room.hasNewMessages;
+    final digits = hasNotifications
+        ? room.notificationCount.toString().length
+        : 1;
     return AnimatedContainer(
       duration: FluffyThemes.animationDuration,
       curve: FluffyThemes.animationCurve,
       alignment: Alignment.center,
       padding: const EdgeInsets.symmetric(horizontal: 7),
-      height: unreadBubbleSize,
-      width: !hasNotifications && !unread && !room.hasNewMessages
-          ? 0
-          : (unreadBubbleSize - 9) * room.notificationCount.toString().length +
-                9,
+      // METAL: fixed height, width from the digit count
+      height: showBubble ? bubbleSize : 0,
+      width: showBubble ? (bubbleSize - 9) * digits + 9 : 0,
       decoration: BoxDecoration(
         color: room.highlightCount > 0
             ? theme.colorScheme.error
+            // METAL: neutral onSurface dot instead of primary/primaryContainer
             : theme.colorScheme.onSurface,
-        borderRadius: BorderRadius.circular(unreadBubbleSize),
+        borderRadius: BorderRadius.circular(bubbleSize),
       ),
-      child: hasNotifications || room.markedUnread
+      // METAL: a room that is only marked unread shows a dot with no number
+      child: hasNotifications
           ? Text(
               room.notificationCount.toString(),
               style: TextStyle(
                 color: room.highlightCount > 0
                     ? theme.colorScheme.onError
-                    : hasNotifications
-                    ? theme.colorScheme.surface
-                    : theme.colorScheme.onPrimaryContainer,
+                    // METAL: surface on the onSurface dot
+                    : theme.colorScheme.surface,
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
               ),

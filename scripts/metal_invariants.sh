@@ -11,8 +11,11 @@
 # check fails. CRLF files are handled (\r is stripped before matching).
 # Lines whose first non-space chars are // or /// do not count as code for
 # the CFG-4 and CFG-22 checks.
-# Map rows covered: CFG-3 CFG-4 CFG-22 CHAT-7 (chat part), plus the brief's
-# setting_keys and app_config checks (CFG-6, CFG-5 pinned again at source level).
+# The LIST checks use code_lines, which also ignores /* ... */ blocks and
+# lines starting with *.
+# Map rows covered: CFG-3 CFG-4 CFG-22 CHAT-7 (chat part) LIST-3 LIST-5 LIST-6,
+# plus the brief's setting_keys and app_config checks (CFG-6, CFG-5 pinned
+# again at source level).
 
 FAILED=0
 ok()   { echo "ok $1"; }
@@ -25,6 +28,50 @@ code() { tr -d '\r' < "$1" | grep -vE '^[[:space:]]*//'; }
 check_has() {
   if [ ! -f "$2" ]; then fail "$1" "missing file $2"
   elif code "$2" | grep -qF -- "$3"; then ok "$1"
+  else fail "$1" "'$3' not found in $2"; fi
+}
+
+# code_lines FILE...: print "FILE:LINENO:text" for non-comment lines
+# (/* ... */ blocks and lines starting with //, /// or * are left out).
+code_lines() {
+  local f
+  for f in "$@"; do
+    tr -d '\r' < "$f" | awk -v F="$f" '
+      {
+        line = $0
+        if (inblock) {
+          if (index(line, "*/")) { inblock = 0; line = substr(line, index(line, "*/") + 2) }
+          else next
+        }
+        t = line; sub(/^[ \t]+/, "", t)
+        if (t ~ /^(\/\/|\*)/) next
+        while ((s = index(line, "/*")) > 0) {
+          rest = substr(line, s + 2)
+          e = index(rest, "*/")
+          if (e > 0) line = substr(line, 1, s - 1) substr(rest, e + 2)
+          else { line = substr(line, 1, s - 1); inblock = 1; break }
+        }
+        print F ":" NR ":" line
+      }'
+  done
+}
+
+# check_absent NAME STRING FILE...: string absent from non-comment code
+check_absent() {
+  local name="$1" pat="$2"; shift 2
+  local hits f
+  if [ $# -eq 0 ]; then fail "$name" "no files to search (empty file list)"; return; fi
+  for f in "$@"; do
+    [ -f "$f" ] || { fail "$name" "missing file $f"; return; }
+  done
+  hits=$(code_lines "$@" | grep -F -- "$pat" | head -3)
+  if [ -z "$hits" ]; then ok "$name"; else fail "$name" "found '$pat': $(echo "$hits" | tr '\n' ' ')"; fi
+}
+
+# check_code_has NAME FILE STRING: string present in non-comment code
+check_code_has() {
+  if [ ! -f "$2" ]; then fail "$1" "missing file $2"
+  elif code_lines "$2" | grep -qF -- "$3"; then ok "$1"
   else fail "$1" "'$3' not found in $2"; fi
 }
 
@@ -75,6 +122,30 @@ else fail "CHAT-7 fontSizeFactor allowlist (pages/chat)" "unexpected files:$bad"
 for f in lib/pages/chat/chat_event_list.dart lib/pages/chat/input_bar.dart; do
   check_has "CHAT-7 fontSizeFactor in $(basename "$f")" "$f" "AppSettings.fontSizeFactor.value"
 done
+
+# LIST-5: the chat list never shows upstream's "app has been updated" popup.
+# (lib/utils/show_update_snackbar.dart itself stays, as upstream has it.)
+CHATLIST=lib/pages/chat_list/chat_list.dart
+check_absent "LIST-5 show_update_snackbar import" "show_update_snackbar" "$CHATLIST"
+check_absent "LIST-5 update-popup" "UpdateNotifier" "$CHATLIST"
+check_absent "LIST-5 showUpdateDialog" "showUpdateDialog" "$CHATLIST"
+check_absent "LIST-5 showUpdateSnackBar" "showUpdateSnackBar" "$CHATLIST"
+
+# LIST-6: unverified-devices warning stays disabled (code must not reference it)
+check_absent "LIST-6 unverified-devices-warning" "oneOfYourDevicesIsNotVerified" "$CHATLIST"
+check_absent "LIST-6 unverified-devices-check" "deviceKeys.values" "$CHATLIST"
+
+# LIST-3: the chat list row and the space view use METAL's UnreadBubble. Since
+# one-layer batch B that is the fork file itself, so both import it by package
+# path, and the file must still be METAL's (one size, onSurface dot).
+UB=lib/pages/chat_list/unread_bubble.dart
+for f in lib/pages/chat_list/chat_list_item.dart lib/pages/chat_list/space_view.dart; do
+  check_code_has "LIST-3 unread_bubble import in $(basename "$f")" "$f" \
+    "import 'package:fluffychat/pages/chat_list/unread_bubble.dart';"
+done
+check_code_has "LIST-3 UnreadBubble.bubbleSize" "$UB" "static const double bubbleSize = 20.0;"
+check_code_has "LIST-3 UnreadBubble onSurface" "$UB" "theme.colorScheme.onSurface"
+check_absent "LIST-3 UnreadBubble no upstream sizes" "unreadBubbleSize" "$UB"
 
 # app_config: no encryption
 check_has "canEncrypt = false" "$AC" "canEncrypt = false"

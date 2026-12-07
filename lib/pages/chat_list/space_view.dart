@@ -11,6 +11,7 @@ import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/metal/utils/metal_utils.dart'; // METAL
 import 'package:fluffychat/pages/chat_list/unread_bubble.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/utils/stream_extension.dart';
@@ -87,7 +88,8 @@ class _SpaceViewState extends State<SpaceView> {
 
   Future<void> _loadHierarchy([_]) async {
     final matrix = Matrix.of(context);
-    final room = matrix.client.getRoomById(widget.spaceId);
+    // METAL: the space may be addressed by alias.
+    final room = MetalUtils.getRoomByIdOrAlias(context, widget.spaceId);
     if (room == null) return;
 
     final cacheKey = 'spaces_history_cache${room.id}';
@@ -154,7 +156,8 @@ class _SpaceViewState extends State<SpaceView> {
 
   Future<void> _joinChildRoom(SpaceRoomsChunk$2 item) async {
     final client = Matrix.of(context).client;
-    final space = client.getRoomById(widget.spaceId);
+    // METAL: by id or alias
+    final space = MetalUtils.getRoomByIdOrAlias(context, widget.spaceId);
     final via = space?.spaceChildren
         .firstWhereOrNull((child) => child.roomId == item.roomId)
         ?.via;
@@ -172,23 +175,28 @@ class _SpaceViewState extends State<SpaceView> {
   }
 
   Future<void> _onSpaceAction(SpaceActions action) async {
-    final space = Matrix.of(context).client.getRoomById(widget.spaceId);
+    // METAL: by id or alias
+    final space = MetalUtils.getRoomByIdOrAlias(context, widget.spaceId);
+    // METAL: sub-pages are addressed by id, never by alias: an alias '#' in a
+    // path segment collapses the path on reload. See MetalUtils.roomLocation().
+    final pathId = space?.id ?? widget.spaceId;
 
     switch (action) {
       case SpaceActions.settings:
         await space?.postLoad();
         if (!mounted) return;
-        context.push('/rooms/${widget.spaceId}/details');
+        context.push('/rooms/${Uri.encodeComponent(pathId)}/details'); // METAL
         break;
       case SpaceActions.invite:
         await space?.postLoad();
         if (!mounted) return;
-        context.push('/rooms/${widget.spaceId}/invite');
+        context.push('/rooms/${Uri.encodeComponent(pathId)}/invite'); // METAL
         break;
       case SpaceActions.members:
         await space?.postLoad();
         if (!mounted) return;
-        context.push('/rooms/${widget.spaceId}/details/members');
+        // METAL
+        context.push('/rooms/${Uri.encodeComponent(pathId)}/details/members');
         break;
       case SpaceActions.leave:
         final confirmed = await showOkCancelAlertDialog(
@@ -217,7 +225,8 @@ class _SpaceViewState extends State<SpaceView> {
     String roomId,
   ) async {
     final client = Matrix.of(context).client;
-    final space = client.getRoomById(widget.spaceId);
+    // METAL: by id or alias
+    final space = MetalUtils.getRoomByIdOrAlias(context, widget.spaceId);
     final room = client.getRoomById(roomId);
     if (space == null) return;
     final overlay =
@@ -376,7 +385,8 @@ class _SpaceViewState extends State<SpaceView> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    final room = Matrix.of(context).client.getRoomById(widget.spaceId);
+    // METAL: by id or alias
+    final room = MetalUtils.getRoomByIdOrAlias(context, widget.spaceId);
     final displayname =
         room?.getLocalizedDisplayname() ?? L10n.of(context).nothingFound;
     const avatarSize = Avatar.defaultSize / 1.5;

@@ -120,6 +120,7 @@ class SpacesNavigationRail extends StatelessWidget {
                           icon: Avatar(
                             mxContent: allSpaces[i].avatar,
                             name: displayname,
+                            //size: 36,
                             // METAL: Upstream dropped the explicit size in v2.7.0 so
                             // space avatars use Avatar.defaultSize (48).
                             shapeBorder: RoundedSuperellipseBorder(
