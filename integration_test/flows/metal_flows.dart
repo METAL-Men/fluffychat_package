@@ -135,8 +135,32 @@ Future<String> _describeFileSend(
     }
     return 'newest user 1 timeline event with body "$fileName": '
         '${_describeEvent(event)}';
+  } catch (e) {
+    return 'diagnostic failed: $e';
   } finally {
     timeline.cancelSubscriptions();
+  }
+}
+
+/// Failure-only diagnostics for an image send that did not sync: the
+/// timeline lookup, whether SendFileDialog is still open (its _send pops it
+/// before getConfig/readAsBytes, so open means _send never got that far)
+/// and room.lastEvent. Never throws: an error is returned as text, so the
+/// caller's TestFailure always keeps its original message.
+Future<String> _imageSendDiagnostics(
+  Client client,
+  Room room,
+  String fileName,
+) async {
+  try {
+    final lastEvent = room.lastEvent;
+    final dialogOpen = find.byType(SendFileDialog).evaluate().isNotEmpty;
+    return '${await _describeFileSend(client, room.id, fileName)}; '
+        'SendFileDialog open at timeout: $dialogOpen; '
+        'room.lastEvent: '
+        '${lastEvent == null ? 'none' : _describeEvent(lastEvent)}';
+  } catch (e) {
+    return 'diagnostic failed: $e';
   }
 }
 
@@ -462,59 +486,37 @@ extension on FluffyChatTester {
           e.body == fileName &&
           e.status.isSynced;
 
-      // Log every app-client timeline event for this room, local echoes and
-      // their status / file-sending-stage updates included (Room.sendFileEvent
-      // emits them through handleSync), so a stall shows its last stage.
-      final roomEvents = appClient.onTimelineEvent.stream
-          .where((e) => e.room.id == room.id)
-          .listen(
-            (e) => debugPrint(
-              '[INTEGRATION TEST] ${DateTime.now().toIso8601String()} | '
-              'user 1 room event: ${_describeEvent(e)}',
-            ),
-          );
-      try {
-        // ignore: unawaited_futures
-        showAdaptiveDialog(
-          context: chatContext,
-          builder: (_) => SendFileDialog(
-            room: appRoom,
-            files: files,
-            outerContext: chatContext,
-            threadRootEventId: null,
-            threadLastEventId: null,
-          ),
-        );
-        await tester.pumpAndSettle();
-        await waitFor('Send image');
-        // Compression would re-encode the PNG; keep the bytes for the check.
-        await tapOn(find.byType(Switch));
-        await tapOn('Send');
+      // ignore: unawaited_futures
+      showAdaptiveDialog(
+        context: chatContext,
+        builder: (_) => SendFileDialog(
+          room: appRoom,
+          files: files,
+          outerContext: chatContext,
+          threadRootEventId: null,
+          threadLastEventId: null,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await waitFor('Send image');
+      // Compression would re-encode the PNG; keep the bytes for the check.
+      await tapOn(find.byType(Switch));
+      await tapOn('Send');
 
-        final Event sent;
-        try {
-          sent = await _eventually<Event>(
-            () => _findEvent(appClient, room.id, isImage),
-            'synced image in the timeline of user 1',
-          );
-        } on TestFailure catch (e) {
-          // Name the stage the send stalled in. SendFileDialog._send pops
-          // the dialog before getConfig/readAsBytes, so an open dialog means
-          // _send never got that far.
-          final lastEvent = appRoom.lastEvent;
-          final dialogOpen = find.byType(SendFileDialog).evaluate().isNotEmpty;
-          throw TestFailure(
-            '${e.message}; '
-            '${await _describeFileSend(appClient, room.id, fileName)}; '
-            'SendFileDialog open at timeout: $dialogOpen; '
-            'room.lastEvent: '
-            '${lastEvent == null ? 'none' : _describeEvent(lastEvent)}',
-          );
-        }
-        expect(sent.senderId, appClient.userID);
-      } finally {
-        await roomEvents.cancel();
+      final Event sent;
+      try {
+        sent = await _eventually<Event>(
+          () => _findEvent(appClient, room.id, isImage),
+          'synced image in the timeline of user 1',
+        );
+      } on TestFailure catch (e) {
+        // Name the stage the send stalled in; the original message stays.
+        throw TestFailure(
+          '${e.message}; '
+          '${await _imageSendDiagnostics(appClient, appRoom, fileName)}',
+        );
       }
+      expect(sent.senderId, appClient.userID);
 
       final received = await _eventually<Event>(
         () => _findEvent(user2, room.id, isImage),
