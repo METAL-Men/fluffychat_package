@@ -7,6 +7,7 @@ import 'dart:async';
 
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/metal/utils/metal_utils.dart'; // METAL
 import 'package:fluffychat/pages/new_private_chat/new_private_chat_view.dart';
 import 'package:fluffychat/pages/new_private_chat/qr_scanner_modal.dart';
 import 'package:fluffychat/utils/adaptive_bottom_sheet.dart';
@@ -72,7 +73,8 @@ class NewPrivateChatController extends State<NewPrivateChat> {
     final result = await Matrix.of(
       context,
     ).client.searchUserDirectory(searchTerm);
-    final profiles = result.results;
+    // METAL: one entry per member, sorted.
+    final profiles = MetalUtils.getUniqueSortedMembers(result)!.results;
 
     if (searchTerm.isValidMatrixIdStrict() &&
         searchTerm.sigil == '@' &&

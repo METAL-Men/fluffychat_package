@@ -6,7 +6,7 @@
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/config/app_config.dart'; // METAL
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pages/new_group/new_group_view.dart';
 import 'package:fluffychat/utils/file_selector.dart';
@@ -75,6 +75,8 @@ class NewGroupController extends State<NewGroup> {
     final client = Matrix.of(context).client;
 
     final roomId = await client.createGroupChat(
+      // METAL: never encrypted (AppConfig.canEncrypt is false); without this
+      // the SDK encrypts every private group.
       enableEncryption: AppConfig.canEncrypt,
       visibility: groupCanBeFound
           ? sdk.Visibility.public

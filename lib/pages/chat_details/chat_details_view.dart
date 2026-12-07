@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/metal/utils/show_matrix_dialog.dart'; // METAL
 import 'package:fluffychat/pages/chat_details/chat_details.dart';
 import 'package:fluffychat/pages/chat_details/participant_list_item.dart';
 import 'package:fluffychat/utils/fluffy_share.dart';
@@ -112,7 +113,10 @@ class ChatDetailsView extends StatelessWidget {
                                       name: displayname,
                                       size: Avatar.defaultSize * 2.5,
                                       onTap: roomAvatar != null
-                                          ? () => showDialog(
+                                          // METAL: showMatrixDialog keeps
+                                          // Matrix.of(context) available
+                                          // inside the dialog.
+                                          ? () => showMatrixDialog(
                                               context: context,
                                               builder: (_) =>
                                                   MxcImageViewer(roomAvatar),
@@ -183,7 +187,10 @@ class ChatDetailsView extends StatelessWidget {
                                     onPressed: () => room.isDirectChat
                                         ? null
                                         : context.push(
-                                            '/rooms/${controller.roomId}/details/members',
+                                            // METAL: by the room's id; the
+                                            // page may have been opened by
+                                            // alias.
+                                            '/rooms/${room.id}/details/members',
                                           ),
                                     icon: const Icon(
                                       Icons.group_outlined,
@@ -342,7 +349,9 @@ class ChatDetailsView extends StatelessWidget {
                         ),
                       ),
                       onTap: () => context.push(
-                        '/rooms/${controller.roomId!}/details/members',
+                        // METAL: by the room's id; the page may have been
+                        // opened by alias.
+                        '/rooms/${room.id}/details/members',
                       ),
                       trailing: const Icon(Icons.chevron_right_outlined),
                     ),

@@ -8,7 +8,8 @@ import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pages/new_private_chat/new_private_chat.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
-import 'package:fluffychat/utils/platform_infos.dart';
+// METAL: no import of utils/platform_infos.dart (only the QR scanner entry
+// used it).
 import 'package:fluffychat/utils/url_launcher.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/layouts/max_width_body.dart';
@@ -16,9 +17,8 @@ import 'package:fluffychat/widgets/matrix.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
-import 'package:pretty_qr_code/pretty_qr_code.dart';
-
-import '../../widgets/qr_code_viewer.dart';
+// METAL: no imports of pretty_qr_code and widgets/qr_code_viewer.dart (only
+// the QR code used them).
 
 class NewPrivateChatView extends StatelessWidget {
   final NewPrivateChatController controller;
@@ -30,7 +30,8 @@ class NewPrivateChatView extends StatelessWidget {
     final theme = Theme.of(context);
 
     final searchResponse = controller.searchResponse;
-    final userId = Matrix.of(context).client.userID!;
+    // METAL: only the hidden QR code used the id.
+    // final userId = Matrix.of(context).client.userID!;
     return Scaffold(
       appBar: AppBar(
         scrolledUnderElevation: 0,
@@ -41,7 +42,8 @@ class NewPrivateChatView extends StatelessWidget {
           TextButton(
             onPressed: UrlLauncher(
               context,
-              AppConfig.startChatTutorial,
+              // METAL: the METAL Connect help page.
+              AppConfig.supportUrl,
             ).launchUrl,
             child: Text(L10n.of(context).help),
           ),
@@ -135,6 +137,8 @@ class NewPrivateChatView extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 8),
+                          // METAL: no "share invite link" entry.
+                          /*
                           ListTile(
                             leading: CircleAvatar(
                               backgroundColor:
@@ -146,6 +150,7 @@ class NewPrivateChatView extends StatelessWidget {
                             title: Text(L10n.of(context).shareInviteLink),
                             onTap: controller.inviteAction,
                           ),
+                          */
                           ListTile(
                             leading: CircleAvatar(
                               backgroundColor:
@@ -157,6 +162,9 @@ class NewPrivateChatView extends StatelessWidget {
                             title: Text(L10n.of(context).createGroup),
                             onTap: () => context.go('/rooms/newgroup'),
                           ),
+                          // METAL: no QR scanner and no QR code of the
+                          // member's own id.
+                          /*
                           if (PlatformInfos.isMobile)
                             ListTile(
                               leading: CircleAvatar(
@@ -216,6 +224,7 @@ class NewPrivateChatView extends StatelessWidget {
                               ),
                             ),
                           ),
+                          */
                         ],
                       )
                     : FutureBuilder(

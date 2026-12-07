@@ -6,6 +6,7 @@
 import 'package:collection/collection.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/metal/utils/metal_utils.dart'; // METAL
 import 'package:fluffychat/pages/chat_details/chat_details_view.dart';
 import 'package:fluffychat/pages/settings/settings.dart';
 import 'package:fluffychat/utils/file_selector.dart';
@@ -14,7 +15,8 @@ import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_modal_action_popup.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_text_input_dialog.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
-import 'package:fluffychat/widgets/matrix.dart';
+// METAL: no import of widgets/matrix.dart (rooms are looked up through
+// MetalUtils).
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:matrix/matrix.dart';
@@ -44,7 +46,8 @@ class ChatDetailsController extends State<ChatDetails> {
   Future<void> setDisplaynameAction() async {
     final l10n = L10n.of(context);
     final scaffoldMessenger = ScaffoldMessenger.of(context);
-    final room = Matrix.of(context).client.getRoomById(roomId!)!;
+    // METAL: the room may be addressed by alias.
+    final room = MetalUtils.getRoomByIdOrAlias(context, roomId!)!;
     final input = await showTextInputDialog(
       context: context,
       title: l10n.changeTheNameOfTheGroup,
@@ -69,7 +72,8 @@ class ChatDetailsController extends State<ChatDetails> {
   Future<void> setTopicAction() async {
     final l10n = L10n.of(context);
     final scaffoldMessenger = ScaffoldMessenger.of(context);
-    final room = Matrix.of(context).client.getRoomById(roomId!)!;
+    // METAL: the room may be addressed by alias.
+    final room = MetalUtils.getRoomByIdOrAlias(context, roomId!)!;
     final input = await showTextInputDialog(
       context: context,
       title: l10n.setChatDescription,
@@ -96,7 +100,8 @@ class ChatDetailsController extends State<ChatDetails> {
 
   Future<void> setAvatarAction() async {
     final l10n = L10n.of(context);
-    final room = Matrix.of(context).client.getRoomById(roomId!);
+    // METAL: the room may be addressed by alias.
+    final room = MetalUtils.getRoomByIdOrAlias(context, roomId!);
     final actions = [
       if (PlatformInfos.isMobile)
         AdaptiveModalAction(
