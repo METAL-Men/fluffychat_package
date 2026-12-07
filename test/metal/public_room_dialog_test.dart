@@ -19,6 +19,7 @@ import 'package:go_router/go_router.dart';
 import 'package:matrix/matrix.dart';
 
 import '../helpers/fake_rooms.dart';
+import '../helpers/join_dialog.dart';
 import '../helpers/pump_matrix.dart';
 
 const _roomId = '!forge:metal.men';
@@ -67,17 +68,6 @@ Future<GoRouter> _openDialogFor(
   return router;
 }
 
-/// The name at the top of the join dialog: its only 16-point text.
-String? _dialogName(WidgetTester tester) => tester
-    .widgetList<Text>(
-      find.descendant(
-        of: find.byType(PublicRoomDialog),
-        matching: find.byType(Text),
-      ),
-    )
-    .singleWhere((text) => text.style?.fontSize == 16)
-    .data;
-
 void main() {
   setUp(RoomNameResolver.clearCache);
   tearDown(RoomNameResolver.clearCache);
@@ -90,7 +80,7 @@ void main() {
 
       await _openDialogFor(tester, client, _listed());
 
-      expect(_dialogName(tester), 'Forge Group');
+      expect(joinDialogName(tester), 'Forge Group');
     });
 
     testWidgets('for a space puts its chat list on top of the page, '

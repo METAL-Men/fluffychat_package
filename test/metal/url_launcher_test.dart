@@ -24,6 +24,7 @@ import 'package:matrix/matrix.dart';
 
 import '../helpers/fake_client.dart';
 import '../helpers/fake_rooms.dart';
+import '../helpers/join_dialog.dart';
 import '../helpers/pump_matrix.dart';
 
 const _roomId = '!forge:metal.men';
@@ -72,17 +73,6 @@ Future<void> _tapGo(WidgetTester tester) async {
 
 L10n _l10n(WidgetTester tester) =>
     L10n.of(tester.element(find.byType(Scaffold).first));
-
-/// The name at the top of the join dialog: its only 16-point text.
-String? _dialogName(WidgetTester tester) => tester
-    .widgetList<Text>(
-      find.descendant(
-        of: find.byType(PublicRoomDialog),
-        matching: find.byType(Text),
-      ),
-    )
-    .singleWhere((text) => text.style?.fontSize == 16)
-    .data;
 
 void main() {
   setUp(RoomNameResolver.clearCache);
@@ -176,7 +166,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(_dialogName(tester), 'Forge Group');
+      expect(joinDialogName(tester), 'Forge Group');
       expect(_joinRequests(), 0);
     });
   });
@@ -210,7 +200,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(PublicRoomDialog), findsOneWidget);
-      expect(_dialogName(tester), 'Forge Group');
+      expect(joinDialogName(tester), 'Forge Group');
       expect(routerLocation(router).toString(), '/');
       expect(_joinRequests(), 0);
     });

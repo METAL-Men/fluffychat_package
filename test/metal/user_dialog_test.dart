@@ -21,6 +21,7 @@ import 'dart:convert';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/utils/url_launcher.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/adaptive_dialog_action.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/user_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -330,6 +331,51 @@ void main() {
           ),
           findsOneWidget,
         );
+      },
+    );
+  });
+
+  group('CHAT-25 a Matrix link to a member', () {
+    testWidgetsWithFakeHive(
+      'opened through UrlLauncher shows the member dialog with the METAL '
+      'details',
+      (tester) async {
+        usePhoneScreen(tester);
+        final client = await pumpLoggedInClient(tester);
+        _requests.clear();
+
+        await _withBackend({_carol: _carolDetails}, () async {
+          await pumpMatrixRouter(
+            tester,
+            [client],
+            home: Scaffold(
+              body: Builder(
+                builder: (context) => TextButton(
+                  // As a tap on the link in a message, a poll or a dialog.
+                  onPressed: () => UrlLauncher(
+                    context,
+                    'https://matrix.to/#/$_carol',
+                  ).launchUrl(),
+                  child: const Text('open link'),
+                ),
+              ),
+            ),
+          );
+          await tester.tap(find.text('open link'));
+          await pumpUntil(tester, () => _requests.isNotEmpty);
+          await pumpWithRequests(tester);
+        });
+
+        expect(tester.takeException(), isNull);
+        expect(find.byType(UserDialog), findsOneWidget);
+        expect(_details(tester), [
+          ('Short Bio', 'Builds bridges.'),
+          ('Interest', 'Sailing'),
+          ('carol@example.com', null),
+          ('+1 555 0100', null),
+          ('LinkedIn', 'https://www.linkedin.com/in/carol-example'),
+          ('Location', 'Seattle, WA, USA'),
+        ]);
       },
     );
   });
