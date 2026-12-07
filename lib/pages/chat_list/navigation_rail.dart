@@ -31,6 +31,16 @@ class SpacesNavigationRail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final client = Matrix.of(context).client;
+    // METAL: highlight the group directory and settings rail items.
+    final isGroupDirectory = GoRouter.of(context)
+        .routeInformationProvider
+        .value
+        .uri
+        .path
+        .startsWith('/rooms/group-directory');
+    final isSettings = GoRouter.of(
+      context,
+    ).routeInformationProvider.value.uri.path.startsWith('/rooms/settings');
     final coloredMode = !FluffyThemes.isColumnMode(context);
     final theme = Theme.of(context);
     return Material(
@@ -60,7 +70,11 @@ class SpacesNavigationRail extends StatelessWidget {
                       itemBuilder: (context, i) {
                         if (i == 0) {
                           return NaviRailItem(
-                            isSelected: activeSpaceId == null,
+                            // METAL: not selected on directory/settings routes.
+                            isSelected:
+                                activeSpaceId == null &&
+                                !isSettings &&
+                                !isGroupDirectory,
                             onTap: onGoToChats,
                             icon: const Padding(
                               padding: EdgeInsets.all(12.0),
@@ -76,15 +90,18 @@ class SpacesNavigationRail extends StatelessWidget {
                         }
                         i--;
                         if (i == allSpaces.length) {
-                          return NaviRailItem(
-                            isSelected: false,
-                            onTap: () => context.go('/rooms/newspace'),
-                            icon: const Padding(
-                              padding: EdgeInsets.all(12.0),
-                              child: Icon(Icons.add),
-                            ),
-                            toolTip: L10n.of(context).createNewSpace,
-                          );
+                          // METAL: only show 'new space' when enabled.
+                          return AppConfig.canCreateNewSpace
+                              ? NaviRailItem(
+                                  isSelected: false,
+                                  onTap: () => context.go('/rooms/newspace'),
+                                  icon: const Padding(
+                                    padding: EdgeInsets.all(12.0),
+                                    child: Icon(Icons.add),
+                                  ),
+                                  toolTip: L10n.of(context).createNewSpace,
+                                )
+                              : null;
                         }
                         final space = allSpaces[i];
                         final displayname = allSpaces[i]
@@ -103,7 +120,8 @@ class SpacesNavigationRail extends StatelessWidget {
                           icon: Avatar(
                             mxContent: allSpaces[i].avatar,
                             name: displayname,
-                            //size: 36,
+                            // METAL: Upstream dropped the explicit size in v2.7.0 so
+                            // space avatars use Avatar.defaultSize (48).
                             shapeBorder: RoundedSuperellipseBorder(
                               side: BorderSide(
                                 width: 1,
@@ -120,6 +138,33 @@ class SpacesNavigationRail extends StatelessWidget {
                         );
                       },
                     ),
+                  ),
+                  // METAL: group directory and settings rail items.
+                  NaviRailItem(
+                    isSelected: isGroupDirectory,
+                    onTap: () => context.go('/rooms/group-directory'),
+                    icon: const Padding(
+                      padding: EdgeInsets.all(10.0),
+                      child: Icon(Icons.explore_outlined),
+                    ),
+                    selectedIcon: const Padding(
+                      padding: EdgeInsets.all(10.0),
+                      child: Icon(Icons.explore),
+                    ),
+                    toolTip: 'Group Directory',
+                  ),
+                  NaviRailItem(
+                    isSelected: isSettings,
+                    onTap: () => context.go('/rooms/settings'),
+                    icon: const Padding(
+                      padding: EdgeInsets.all(10.0),
+                      child: Icon(Icons.settings_outlined),
+                    ),
+                    selectedIcon: const Padding(
+                      padding: EdgeInsets.all(10.0),
+                      child: Icon(Icons.settings),
+                    ),
+                    toolTip: L10n.of(context).settings,
                   ),
                   if (FluffyThemes.isColumnMode(context))
                     Padding(
