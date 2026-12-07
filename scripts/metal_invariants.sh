@@ -11,8 +11,8 @@
 # check fails. CRLF files are handled (\r is stripped before matching).
 # Lines whose first non-space chars are // or /// do not count as code for
 # the CFG-4 and CFG-22 checks.
-# Map rows covered: CFG-3 CFG-4 CFG-22, plus the brief's setting_keys and
-# app_config checks (CFG-6, CFG-5 pinned again at source level).
+# Map rows covered: CFG-3 CFG-4 CFG-22 CHAT-7 (chat part), plus the brief's
+# setting_keys and app_config checks (CFG-6, CFG-5 pinned again at source level).
 
 FAILED=0
 ok()   { echo "ok $1"; }
@@ -60,6 +60,21 @@ elif code "$SK" | grep -qF "fallbackLiveKitInstance"; then
 else
   echo "ok CFG-22 fallbackLiveKitInstance (skipped: symbol absent)"
 fi
+
+# CHAT-7: font size is applied once. Under lib/pages/chat, fontSizeFactor only
+# in chat_event_list and input_bar; never under lib/pages/chat/events.
+bad=""
+for f in $(grep -rlF "fontSizeFactor" lib/pages/chat 2>/dev/null | sort); do
+  case "$f" in
+    lib/pages/chat/chat_event_list.dart|lib/pages/chat/input_bar.dart) ;;
+    *) bad="$bad $f" ;;
+  esac
+done
+if [ -z "$bad" ]; then ok "CHAT-7 fontSizeFactor allowlist (pages/chat)"
+else fail "CHAT-7 fontSizeFactor allowlist (pages/chat)" "unexpected files:$bad"; fi
+for f in lib/pages/chat/chat_event_list.dart lib/pages/chat/input_bar.dart; do
+  check_has "CHAT-7 fontSizeFactor in $(basename "$f")" "$f" "AppSettings.fontSizeFactor.value"
+done
 
 # app_config: no encryption
 check_has "canEncrypt = false" "$AC" "canEncrypt = false"

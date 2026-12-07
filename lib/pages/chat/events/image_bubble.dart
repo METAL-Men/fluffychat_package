@@ -5,6 +5,8 @@
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/setting_keys.dart';
+// METAL: upload status on the bubble while the file is sending.
+import 'package:fluffychat/pages/chat/events/file_send_status_indicator.dart';
 import 'package:fluffychat/utils/file_description.dart';
 import 'package:fluffychat/utils/url_launcher.dart';
 import 'package:fluffychat/widgets/mxc_image.dart';
@@ -62,6 +64,7 @@ class ImageBubble extends StatelessWidget {
         bottomRight: Radius.zero,
       );
     }
+    final fileSendingStatus = event.fileSendingStatus; // METAL
 
     return Column(
       mainAxisSize: .min,
@@ -112,6 +115,9 @@ class ImageBubble extends StatelessWidget {
                           fit: fit,
                         ),
                 ),
+                // METAL: upload status over the image.
+                if (fileSendingStatus != null)
+                  FileSendStatusIndicator(fileSendingStatus: fileSendingStatus),
               ],
             ),
           ),

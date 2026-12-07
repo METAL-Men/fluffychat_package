@@ -7,13 +7,14 @@ import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/metal/utils/metal_utils.dart'; // METAL
 import 'package:fluffychat/pages/chat/trust_user_key_dialog.dart';
 import 'package:fluffychat/utils/markdown_context_builder.dart';
 import 'package:fluffychat/widgets/mxc_image.dart';
+import 'package:flutter/foundation.dart' show kIsWeb; // METAL
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:matrix/matrix.dart';
-import 'package:slugify/slugify.dart';
 
 import '../../widgets/avatar.dart';
 import '../../widgets/matrix.dart';
@@ -53,7 +54,10 @@ class InputBar extends StatelessWidget {
     super.key,
   });
 
-  List<Map<String, String?>> getSuggestions(TextEditingValue text) {
+  // METAL: async, because @-mention suggestions come from MetalUtils.
+  Future<List<Map<String, String?>>> getSuggestions(
+    TextEditingValue text,
+  ) async {
     if (text.selection.baseOffset != text.selection.extentOffset ||
         text.selection.baseOffset < 0) {
       return []; // no entries if there is selected text
@@ -158,25 +162,14 @@ class InputBar extends StatelessWidget {
     final userMatch = RegExp(r'(?:\s|^)@([-\w]+)$').firstMatch(searchText);
     if (userMatch != null) {
       final userSearch = userMatch[1]!.toLowerCase();
-      for (final user in room.getParticipants()) {
-        if ((user.displayName != null &&
-                (user.displayName!.toLowerCase().contains(userSearch) ||
-                    slugify(
-                      user.displayName!.toLowerCase(),
-                    ).contains(userSearch))) ||
-            user.id.localpart!.toLowerCase().contains(userSearch)) {
-          ret.add({
-            'type': 'user',
-            'mxid': user.id,
-            'mention': user.mention,
-            'displayname': user.displayName,
-            'avatar_url': user.avatarUrl?.toString(),
-          });
-        }
-        if (ret.length > maxResults) {
-          break;
-        }
-      }
+      // METAL: mention suggestions come from MetalUtils (METAL member rules).
+      ret.addAll(
+        await MetalUtils.getMentionSuggestions(
+          room,
+          userSearch,
+          limit: maxResults,
+        ),
+      );
     }
     final roomMatch = RegExp(r'(?:\s|^)#([-\w]+)$').firstMatch(searchText);
     if (roomMatch != null) {
@@ -388,13 +381,15 @@ class InputBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // METAL: autocorrect follows the spell check setting; never on web.
+    final enableSpellCheck = !kIsWeb && AppSettings.spellCheck.value;
     final theme = Theme.of(context);
     return Autocomplete<Map<String, String?>>(
       key: Key('chat_input_field'),
-      //TODO - Need to test this in input bar and fix if it is not working as expected
+      // METAL: TODO - Need to test this in input bar and fix if it is not working as expected
       focusNode: focusNode,
       textEditingController: controller,
-      //TODO - end
+      // METAL: TODO - end
       optionsBuilder: getSuggestions,
       fieldViewBuilder: (context, controller, focusNode, _) => MediaQuery(
         data: MediaQuery.of(context).copyWith(
@@ -448,6 +443,10 @@ class InputBar extends StatelessWidget {
             onChanged!(text);
           },
           textCapitalization: TextCapitalization.sentences,
+          // METAL: IME autocorrect, suggestions and learning.
+          autocorrect: enableSpellCheck, // Enables autocorrection
+          enableSuggestions: true, // Enables word suggestions from the IME
+          enableIMEPersonalizedLearning: true, // Allows IME to learn from input
         ),
       ),
       optionsViewBuilder: (c, onSelected, s) {

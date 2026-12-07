@@ -6,9 +6,11 @@
 import 'dart:ui' as ui;
 
 import 'package:desktop_drop/desktop_drop.dart';
+import 'package:fluffychat/config/app_config.dart'; // METAL
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/metal/pages/encryption_button.dart'; // METAL
 import 'package:fluffychat/pages/chat/chat.dart';
 import 'package:fluffychat/pages/chat/chat_app_bar_list_tile.dart';
 import 'package:fluffychat/pages/chat/chat_app_bar_title.dart';
@@ -223,13 +225,19 @@ class ChatView extends StatelessWidget {
                         ],
                       ),
                   ] else if (!controller.room.isArchived) ...[
+                    // METAL: calls need the VoIP plugin, and are for admins
+                    // unless AppConfig.allowCalling is on.
                     if ((AppSettings.experimentalVoip.value &&
-                        controller.room.isDirectChat))
+                        Matrix.of(context).voipPlugin != null &&
+                        controller.room.isDirectChat &&
+                        (controller.isAdmin || AppConfig.allowCalling)))
                       IconButton(
                         onPressed: controller.onPhoneButtonTap,
                         icon: const Icon(Icons.call_outlined),
                         tooltip: L10n.of(context).placeCall,
                       ),
+                    // METAL: encryption button only when encryption is on.
+                    if (AppConfig.canEncrypt) EncryptionButton(controller.room),
                     ChatSettingsPopupMenu(controller.room, true),
                   ],
                 ],

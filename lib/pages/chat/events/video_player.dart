@@ -7,6 +7,8 @@ import 'dart:math';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/setting_keys.dart';
+// METAL: upload status on the bubble while the file is sending.
+import 'package:fluffychat/pages/chat/events/file_send_status_indicator.dart';
 import 'package:fluffychat/utils/file_description.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/event_extension.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
@@ -58,6 +60,7 @@ class EventVideoPlayer extends StatelessWidget {
     final duration = durationInt == null
         ? null
         : Duration(milliseconds: durationInt);
+    final fileSendingStatus = event.fileSendingStatus; // METAL
 
     return Column(
       mainAxisSize: .min,
@@ -109,13 +112,19 @@ class EventVideoPlayer extends StatelessWidget {
                         height: height,
                         fit: BoxFit.cover,
                       ),
-                    Center(
-                      child: CircleAvatar(
-                        child: supportsVideoPlayer
-                            ? const Icon(Icons.play_arrow_outlined)
-                            : const Icon(Icons.file_download_outlined),
+                    // METAL: upload status replaces the play icon while sending.
+                    if (fileSendingStatus == null)
+                      Center(
+                        child: CircleAvatar(
+                          child: supportsVideoPlayer
+                              ? const Icon(Icons.play_arrow_outlined)
+                              : const Icon(Icons.file_download_outlined),
+                        ),
+                      )
+                    else
+                      FileSendStatusIndicator(
+                        fileSendingStatus: fileSendingStatus,
                       ),
-                    ),
                     if (duration != null)
                       Positioned(
                         bottom: 8,

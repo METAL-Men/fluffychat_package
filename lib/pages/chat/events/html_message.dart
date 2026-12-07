@@ -7,6 +7,8 @@ import 'package:collection/collection.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+// METAL: resolves names of rooms the member has not joined.
+import 'package:fluffychat/metal/utils/room_name_resolver.dart';
 import 'package:fluffychat/utils/code_highlight_theme.dart';
 import 'package:fluffychat/utils/event_checkbox_extension.dart';
 import 'package:fluffychat/widgets/avatar.dart';
@@ -31,6 +33,8 @@ class HtmlMessage extends StatelessWidget {
   final void Function(LinkableElement) onOpen;
   final String? eventId;
   final Set<Event>? checkboxCheckedEvents;
+  // METAL: false shows the whole message (used for the selected message).
+  final bool limitHeight;
 
   const HtmlMessage({
     super.key,
@@ -42,6 +46,7 @@ class HtmlMessage extends StatelessWidget {
     required this.onOpen,
     this.eventId,
     this.checkboxCheckedEvents,
+    this.limitHeight = true, // METAL
   });
 
   /// Keep in sync with: https://spec.matrix.org/latest/client-server-api/#mroommessage-msgtypes
@@ -208,10 +213,40 @@ class HtmlMessage extends StatelessWidget {
             final room = matrixId.sigil == '!'
                 ? this.room.client.getRoomById(matrixId)
                 : this.room.client.getRoomByAlias(matrixId);
+
+            // METAL: a room that is not known locally gets its name and
+            // avatar from the server instead of showing the raw id.
+            if (room == null) {
+              // Extract server domain from room ID
+              final serverDomain = matrixId.split(':').last;
+
+              // Use a FutureBuilder to handle the async room fetching
+              return WidgetSpan(
+                child: FutureBuilder<PublishedRoomsChunk?>(
+                  future: _fetchRoomInfo(matrixId, serverDomain),
+                  builder: (context, snapshot) {
+                    final foundRoom = snapshot.data;
+                    final displayName = foundRoom?.name ?? matrixId;
+                    final avatar = foundRoom?.avatarUrl;
+
+                    return MatrixPill(
+                      name: displayName,
+                      avatar: avatar,
+                      uri: href,
+                      outerContext: context,
+                      fontSize: fontSize,
+                      color: linkStyle.color,
+                    );
+                  },
+                ),
+              );
+            }
+
             return WidgetSpan(
               child: MatrixPill(
-                name: room?.getLocalizedDisplayname() ?? matrixId,
-                avatar: room?.avatar,
+                // METAL: room is non-null here (unknown rooms return above).
+                name: room.getLocalizedDisplayname(),
+                avatar: room.avatar,
                 uri: href,
                 outerContext: context,
                 fontSize: fontSize,
@@ -582,11 +617,46 @@ class HtmlMessage extends StatelessWidget {
     }
   }
 
+  // METAL: used by the room pill above.
+  /// Fetches room information from the server for unknown room IDs
+  Future<PublishedRoomsChunk?> _fetchRoomInfo(
+    String matrixId,
+    String serverDomain,
+  ) async {
+    try {
+      // Use the centralized room name resolver
+      final roomInfo = await RoomNameResolver.resolveRoomInfo(
+        matrixId,
+        room.client,
+      );
+
+      if (roomInfo != null) {
+        return PublishedRoomsChunk(
+          name: roomInfo.name,
+          guestCanJoin: false,
+          numJoinedMembers: roomInfo.numJoinedMembers ?? 0,
+          roomId: roomInfo.roomId,
+          worldReadable: false,
+          avatarUrl: roomInfo.avatarUrl,
+          topic: roomInfo.topic,
+        );
+      }
+    } catch (e) {
+      // If fetching fails, return null to fall back to the matrix ID
+      Logs().w('Failed to fetch room info for $matrixId', e);
+    }
+
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
     final element = parser.parse(html).body ?? dom.Element.html('');
     final configuredMaxLines = AppSettings.messagePreviewMaxLines.value;
-    final maxLines = configuredMaxLines <= 0 ? null : configuredMaxLines;
+    // METAL: limitHeight == false lifts the line limit.
+    final maxLines = !limitHeight || configuredMaxLines <= 0
+        ? null
+        : configuredMaxLines;
     final span = _renderHtml(element, context);
     final style = TextStyle(fontSize: fontSize, color: textColor);
 

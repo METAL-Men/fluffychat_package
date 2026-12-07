@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:emoji_picker_flutter/locales/default_emoji_set_locale.dart';
+import 'package:fluffychat/config/app_config.dart'; // METAL
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pages/chat/recording_input_row.dart';
@@ -306,7 +307,13 @@ class ChatInputRow extends StatelessWidget {
                             top: 3.0,
                           ),
                           counter: const SizedBox.shrink(),
-                          hintText: controller.room.encrypted
+                          // METAL: encryption is disabled product-wide
+                          // (AppConfig.canEncrypt), so the upstream hint would
+                          // read "Unencrypted message" in every chat. Only
+                          // surface encryption state when it is switchable.
+                          hintText: !AppConfig.canEncrypt
+                              ? L10n.of(context).writeAMessage
+                              : controller.room.encrypted
                               ? L10n.of(context).encryptedMessage
                               : L10n.of(context).unencryptedMessage,
                           hintMaxLines: 1,
