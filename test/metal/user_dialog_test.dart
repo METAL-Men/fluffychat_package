@@ -11,8 +11,10 @@
 // The dialog is opened the way the app opens it, with `UserDialog.show`. The
 // METAL backend is answered by a MockClient.
 //
-// The last group is METAL's showMatrixDialog fix: the dialog also opens where
-// `Matrix` is below the navigator (the fork's emulator flow CHAT-15 needs it).
+// The last two groups are about where the dialog opens: METAL's
+// showMatrixDialog fix (it also opens where `Matrix` is below the navigator),
+// and the tree METAL Connect starts with (metalAppShell), where the dialog's
+// buttons find the router. The fork's emulator flow CHAT-15 needs both.
 
 // url_launcher_platform_interface comes in through url_launcher.
 // ignore_for_file: depend_on_referenced_packages
@@ -21,6 +23,7 @@ import 'dart:convert';
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/metal/metal_app_shell.dart';
 import 'package:fluffychat/utils/url_launcher.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/adaptive_dialog_action.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/user_dialog.dart';
@@ -448,6 +451,91 @@ void main() {
         findsOneWidget,
       );
       expect(_details(tester), isNotEmpty);
+    });
+  });
+
+  group('CHAT-15 in the tree METAL Connect starts', () {
+    // `FluffyChatApp`'s builder puts a Navigator above its own `Matrix`, and
+    // the dialog opens on that Navigator: above the router's pages. METAL
+    // Connect's main puts `Matrix` and the GoRouter above the whole app
+    // (`metalAppShell`), and that is what the dialog's buttons find.
+    testWidgetsWithFakeHive('"Create new chat" opens the new chat', (
+      tester,
+    ) async {
+      usePhoneScreen(tester);
+      final client = await pumpLoggedInClient(tester);
+      await tester.runAsync(
+        () => client.handleSync(
+          SyncUpdate.fromJson({
+            'next_batch': 'shell_1',
+            'rooms': {
+              'join': {_newRoomId: <String, Object?>{}},
+            },
+          }),
+        ),
+      );
+      final api = FakeMatrixApi.currentApi!.api;
+      api['POST']![_createRoomRoute] = (_) => {'room_id': _newRoomId};
+      api['PUT']!['/client/v3/user/${Uri.encodeComponent(fakeUserId)}'
+          '/account_data/m.direct'] = (_) =>
+          <String, Object?>{};
+      final store = await initFakeAppSettings();
+      _requests.clear();
+      final router = GoRouter(
+        routes: [
+          GoRoute(
+            path: '/',
+            builder: (context, state) => Scaffold(
+              body: Builder(
+                builder: (context) => TextButton(
+                  onPressed: () => UserDialog.show(
+                    context: context,
+                    profile: Profile(userId: _carol),
+                  ),
+                  child: const Text('open profile'),
+                ),
+              ),
+            ),
+          ),
+          landingRoute('/rooms/:roomid'),
+        ],
+      );
+      addTearDown(router.dispose);
+
+      await _withBackend({_carol: _carolDetails}, () async {
+        await tester.pumpWidget(
+          metalAppShell(
+            clients: [client],
+            store: store,
+            router: router,
+            app: MaterialApp.router(
+              routerConfig: router,
+              localizationsDelegates: L10n.localizationsDelegates,
+              supportedLocales: L10n.supportedLocales,
+              // As in FluffyChatApp: a Navigator above the app's own Matrix.
+              builder: (context, child) => Navigator(
+                onGenerateRoute: (_) => MaterialPageRoute(
+                  builder: (context) =>
+                      Matrix(clients: [client], store: store, child: child),
+                ),
+              ),
+            ),
+          ),
+        );
+        await pumpL10n(tester);
+        await tester.tap(find.text('open profile'));
+        await pumpUntil(tester, () => _requests.isNotEmpty);
+        await pumpWithRequests(tester);
+
+        await tester.ensureVisible(_chatButton());
+        await tester.tap(_chatButton());
+        await pumpWithRequests(tester);
+        await tester.pumpAndSettle();
+      });
+
+      expect(tester.takeException(), isNull);
+      expect(routerLocation(router).toString(), '/rooms/$_newRoomId');
+      expect(find.byType(UserDialog), findsNothing);
     });
   });
 }

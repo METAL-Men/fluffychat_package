@@ -8,6 +8,7 @@ import 'dart:ui';
 
 import 'package:collection/collection.dart';
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/metal/metal_app_shell.dart'; // METAL
 import 'package:fluffychat/utils/client_manager.dart';
 import 'package:fluffychat/utils/notification_background_handler.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
@@ -120,12 +121,20 @@ Future<void> startGui(List<Client> clients, SharedPreferences store) async {
   await firstClient?.roomsLoading;
   await firstClient?.accountDataLoading;
 
+  // METAL: start the app as METAL Connect's main does: Hive for the member
+  // cache, and Matrix + GoRouter above the app for root-navigator dialogs.
+  await initMetalHive();
   runApp(
-    FluffyChatApp(
+    metalAppShell(
       clients: clients,
-      appLockSettings: (pincode: pin, useBiometrics: useBiometrics),
       store: store,
-      config: GlobalConfig.bootstrapConfig,
+      router: FluffyChatApp.router,
+      app: FluffyChatApp(
+        clients: clients,
+        appLockSettings: (pincode: pin, useBiometrics: useBiometrics),
+        store: store,
+        config: GlobalConfig.bootstrapConfig,
+      ),
     ),
   );
 }
