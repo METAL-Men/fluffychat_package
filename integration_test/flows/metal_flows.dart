@@ -31,6 +31,7 @@ import 'package:matrix/matrix.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/environment_constants.dart';
+import '../utils/app_matrix.dart';
 import '../utils/fluffy_chat_tester.dart';
 import 'auth_flows.dart';
 
@@ -166,8 +167,7 @@ Future<String> _imageSendDiagnostics(
 
 extension on FluffyChatTester {
   /// The Matrix client the app itself uses, logged in as user 1.
-  Client get _appClient =>
-      tester.state<MatrixState>(find.byType(Matrix)).client;
+  Client get _appClient => tester.state<MatrixState>(findAppMatrix()).client;
 
   /// Polls [probe] until it returns a non-null value. Pumps the tester between
   /// attempts, like [FluffyChatTester.waitFor].
