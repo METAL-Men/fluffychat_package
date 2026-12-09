@@ -3,6 +3,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
@@ -68,7 +69,11 @@ abstract class ForegroundServices {
         }
         final result = await FlutterForegroundTask.startService(
           serviceTypes: [ForegroundServiceTypes.shortService],
-          notificationTitle: 'FluffyChat',
+          // METAL: show the METAL app name, not upstream's 'FluffyChat'.
+          // AppConfig.applicationName is a static default ('METAL Connect'),
+          // so it is right in the push isolate; AppSettings.applicationName
+          // would fall back to 'FluffyChat' there.
+          notificationTitle: AppConfig.applicationName,
           notificationText: l10n.loadingMessages,
           notificationIcon: NotificationIcon(metaDataName: 'ic_launcher'),
         );

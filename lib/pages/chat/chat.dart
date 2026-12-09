@@ -570,10 +570,12 @@ class ChatController extends State<ChatPageWithRoom>
     inputFocus.addListener(_inputFocusListener);
 
     _loadDraft();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       _shareItems();
       _checkMatrixRtcCallSupport();
-      if (widget.action == 'call') {
+      // METAL: ?action=call deep links must not open a call while calls are off.
+      if (widget.action == 'call' && await metalCallsAvailable(room.client)) {
+        if (!mounted) return;
         Matrix.of(context).activeCallRoomId.value = room.id;
       }
     });

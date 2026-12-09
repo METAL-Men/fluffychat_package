@@ -193,6 +193,10 @@ check_code_has "CALLS-2 call button uses the gate" lib/pages/chat/chat.dart "if 
 check_code_has "CALLS-2 join button gated on supportLiveKitCalls" lib/pages/chat/chat_view.dart "if (hasActiveGroupCall && controller.supportLiveKitCalls)"
 check_code_has "CALLS-2 callkit startCall guarded in call_view_model" lib/pages/call/call_view_model.dart "if (PlatformInfos.isMobile && kMetalCallsPermissionsPresent) {"
 check_code_has "CALLS-1 ring-ignored branch kept" lib/utils/push_helper.dart "Logs().i('Push helper: ring ignored, calls are off.');"
+check_code_has "PUSH-FG foreground notification title is the METAL app name" lib/utils/start_push_foreground_service.dart "notificationTitle: AppConfig.applicationName,"
+if grep -q "notificationTitle: 'FluffyChat'" lib/utils/start_push_foreground_service.dart; then fail "PUSH-FG no literal FluffyChat foreground title" "lib/utils/start_push_foreground_service.dart"; else ok "PUSH-FG no literal FluffyChat foreground title"; fi
+check_code_has "CALLS-2 chat ?action=call gated" lib/pages/chat/chat.dart "if (widget.action == 'call' && await metalCallsAvailable(room.client))"
+check_code_has "CALLS-2 web/desktop ring dialog gated" lib/widgets/local_notifications_extension.dart "kMetalCallsPermissionsPresent) {"
 # Only one place may start callkit's incoming-call UI, and only behind the gate.
 bad=$(grep -rnE "_showIncomingCall\(|FlutterCallkitIncoming\.(startCall|showCallkitIncoming)" lib --include=*.dart | tr -d '\r' \
   | grep -vE '^lib/(utils/push_helper|pages/call/call_view_model)\.dart:' || true)

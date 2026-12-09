@@ -5,6 +5,7 @@
 
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/metal/utils/incoming_call_gate.dart';
 import 'package:fluffychat/utils/client_download_content_extension.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:fluffychat/utils/notification_background_handler.dart';
@@ -25,8 +26,10 @@ extension LocalNotificationsExtension on MatrixState {
     ..load();
 
   Future<void> showLocalNotification(Event event) async {
+    // METAL: no ring dialog while calls are off (incoming_call_gate.dart).
     if (event.type == RtcNotificationContent.eventType &&
-        event.tryParseRtcNotificationContent()?.notificationType == .ring) {
+        event.tryParseRtcNotificationContent()?.notificationType == .ring &&
+        kMetalCallsPermissionsPresent) {
       final context =
           FluffyChatApp.router.routerDelegate.navigatorKey.currentContext ??
           this.context;
