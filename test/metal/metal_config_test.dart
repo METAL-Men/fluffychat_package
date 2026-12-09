@@ -15,7 +15,9 @@ import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/utils/account_bundles.dart';
 import 'package:fluffychat/utils/account_config.dart';
 import 'package:fluffychat/utils/client_manager.dart';
+import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Every `AppSettings` name and the SharedPreferences key it is stored under,
 /// recorded from v1.9.0-rc1. Existing installs have values saved under these
@@ -190,6 +192,35 @@ void main() {
 
     test('CFG-19 application name is METAL Connect', () {
       expect(AppConfig.applicationName, 'METAL Connect');
+    });
+  });
+
+  group('double tap to react (upstream v2.11.6 default)', () {
+    // METAL takes upstream's default: nothing in setting_keys.dart differs
+    // from v2.11.6 for these two settings.
+    test('CFG-20 setting keys and declared defaults', () {
+      expect(
+        AppSettings.doubleTapToReact.key,
+        'chat.fluffy.double_tap_to_react',
+      );
+      expect(AppSettings.doubleTapToReact.defaultValue, isFalse);
+      expect(
+        AppSettings.doubleTapReaction.key,
+        'chat.fluffy.double_tap_reaction',
+      );
+      expect(AppSettings.doubleTapReaction.defaultValue, '❤️');
+    });
+
+    test('CFG-20 first run turns it on for mobile and off elsewhere', () async {
+      // AppSettings.init (setting_keys.dart, "doubleTapToReact" block) writes
+      // the value only when none is stored, so a member's own choice is kept.
+      SharedPreferences.setMockInitialValues({});
+      final store = await AppSettings.init(loadWebConfigFile: false);
+      expect(
+        store.getBool(AppSettings.doubleTapToReact.key),
+        PlatformInfos.isMobile,
+      );
+      expect(AppSettings.doubleTapToReact.value, PlatformInfos.isMobile);
     });
   });
 

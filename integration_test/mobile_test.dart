@@ -45,6 +45,10 @@ void main() {
     testWidgets('METAL: create a group, invite, accept', metalGroupInvite);
     testWidgets('METAL: send an image in a group', metalGroupImage);
     testWidgets('METAL: react to a message', metalReaction);
+    // METAL: Gary's 2.11.6 features (test map CHAT-19 .. CHAT-21).
+    testWidgets('METAL: invite from the invite screen', metalInviteScreen);
+    testWidgets('METAL: sticker tab of the reaction picker', metalStickerTab);
+    testWidgets('METAL: rotate an image in the editor', metalImageEditor);
     testWidgets('Final logout', finalLogout);
   });
 }
