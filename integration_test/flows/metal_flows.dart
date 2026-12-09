@@ -251,6 +251,18 @@ extension on FluffyChatTester {
     } finally {
       // Cleanup only: failures here must not hide the real test result.
       try {
+        // router.go does not dismiss modals on the root navigator (dialogs
+        // and bottom sheets), so a failure with one open would cascade.
+        final anyContext = tester.element(find.byType(Scaffold).first);
+        Navigator.of(
+          anyContext,
+          rootNavigator: true,
+        ).popUntil((route) => route is! PopupRoute);
+        await tester.pumpAndSettle();
+      } catch (e) {
+        debugPrint('[INTEGRATION TEST] closing popups failed: $e');
+      }
+      try {
         await _goToChatList();
       } catch (e) {
         debugPrint('[INTEGRATION TEST] return to chat list failed: $e');
@@ -753,11 +765,18 @@ extension on FluffyChatTester {
         );
       }
 
-      // Close the sheet without reacting; the chat is back, and no reaction
-      // was sent.
+      // Close the sheet without reacting. The long press selected the
+      // message and closing the sheet keeps it selected, so the input row
+      // shows forward/reply buttons until the selection is cleared with the
+      // app bar's "Close" button.
       await tapOn(find.byType(CloseButton));
+      await _eventually<bool>(
+        () async =>
+            find.byType(StickerPickerDialog).evaluate().isEmpty ? true : null,
+        'the sticker sheet to close',
+      );
+      await tapOn(find.byTooltip('Close'));
       await waitFor(Key('chat_input_field'));
-      expect(find.byType(StickerPickerDialog), findsNothing);
     });
   }
 
@@ -771,10 +790,18 @@ extension on FluffyChatTester {
       final fileName =
           'metal_edit_${DateTime.now().microsecondsSinceEpoch}.png';
 
-      // A 2x1 image, so a rotation by a quarter turn changes its size to 1x2.
-      final source = img.Image(width: 2, height: 1);
-      source.setPixelRgb(0, 0, 255, 0, 0);
-      source.setPixelRgb(1, 0, 0, 0, 255);
+      // A 40x20 image, so a rotation by a quarter turn changes its size to
+      // 20x40.
+      final source = img.Image(width: 40, height: 20);
+      img.fill(source, color: img.ColorRgb8(255, 0, 0));
+      img.fillRect(
+        source,
+        x1: 20,
+        y1: 0,
+        x2: 39,
+        y2: 19,
+        color: img.ColorRgb8(0, 0, 255),
+      );
       final sourcePng = img.encodePng(source);
       final files = [
         XFile.fromData(
@@ -809,13 +836,15 @@ extension on FluffyChatTester {
       await tapOn(find.byType(Switch));
       await tapOn('Send');
 
+      // The fresh room holds this one image only, so it is found by type,
+      // sender and sync status; the body is asserted separately below.
+      final appClient = _appClient;
       bool isImage(Event e) =>
           e.type == EventTypes.Message &&
           e.messageType == MessageTypes.Image &&
-          e.body == fileName &&
+          e.senderId == appClient.userID &&
           e.status.isSynced;
 
-      final appClient = _appClient;
       final Event sent;
       try {
         sent = await _eventually<Event>(
@@ -829,6 +858,8 @@ extension on FluffyChatTester {
         );
       }
       expect(sent.senderId, appClient.userID);
+      // An edited image keeps its file name (an empty body was a product bug).
+      expect(sent.content['body'], fileName);
 
       final received = await _eventually<Event>(
         () => _findEvent(user2, room.id, isImage),
@@ -836,15 +867,16 @@ extension on FluffyChatTester {
       );
       expect(received.senderId, appClient.userID);
       expect(received.messageType, MessageTypes.Image);
+      expect(received.content['body'], fileName);
       expect(received.content['url'], startsWith('mxc://'));
 
-      // The editor re-encodes to PNG and the rotation turned 2x1 into 1x2.
+      // The editor re-encodes to PNG and the rotation turned 40x20 into 20x40.
       final downloaded = await received.downloadAndDecryptAttachment();
       final result = img.decodePng(downloaded.bytes);
       expect(result, isNotNull, reason: 'the sent image must be a PNG');
       expect(
         [result!.width, result.height],
-        [1, 2],
+        [20, 40],
         reason: 'one rotation by a quarter turn swaps width and height',
       );
     });

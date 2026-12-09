@@ -214,6 +214,8 @@ void main() {
     test('CFG-20 first run turns it on for mobile and off elsewhere', () async {
       // AppSettings.init (setting_keys.dart, "doubleTapToReact" block) writes
       // the value only when none is stored, so a member's own choice is kept.
+      // PlatformInfos.isMobile is false on the test host, so only the
+      // desktop branch (off) runs here.
       SharedPreferences.setMockInitialValues({});
       final store = await AppSettings.init(loadWebConfigFile: false);
       expect(

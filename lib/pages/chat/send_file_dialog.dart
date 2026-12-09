@@ -28,6 +28,23 @@ import 'package:mime/mime.dart';
 
 import '../../utils/resize_video.dart';
 
+// METAL: the edited image as an XFile named `<original base name>.png`. On IO
+// platforms cross_file ignores `name` and derives it from `path`, so without a
+// `path` the name was '' and the image reached the room with an empty body
+// ("Unknown message format"). Web keeps the name-only form.
+XFile editedImageFile(XFile original, Uint8List png) {
+  final dot = original.name.lastIndexOf('.');
+  final baseName = dot > 0 ? original.name.substring(0, dot) : original.name;
+  final name = '$baseName.png';
+  return XFile.fromData(
+    png,
+    mimeType: 'image/png',
+    name: name,
+    path: PlatformInfos.isWeb ? null : name,
+    length: png.length,
+  );
+}
+
 class SendFileDialog extends StatefulWidget {
   final Room room;
   final List<XFile> files;
@@ -69,16 +86,8 @@ class SendFileDialogState extends State<SendFileDialog> {
       builder: (_) => _ImageEditPage(bytes: bytes),
     );
     if (!mounted || result == null) return;
-    final original = _files[index];
-    final dot = original.name.lastIndexOf('.');
-    final baseName = dot > 0 ? original.name.substring(0, dot) : original.name;
     setState(() {
-      _files[index] = XFile.fromData(
-        result,
-        mimeType: 'image/png',
-        name: '$baseName.png',
-        length: result.length,
-      );
+      _files[index] = editedImageFile(_files[index], result);
     });
   }
 
