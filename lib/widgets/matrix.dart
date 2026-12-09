@@ -45,11 +45,22 @@ class Matrix extends StatefulWidget {
 
   final SharedPreferences store;
 
+  // METAL: METAL Connect starts with two `Matrix` widgets (`metalAppShell`
+  // above `FluffyChatApp`, which builds its own). The outer one only has to
+  // provide `MatrixState` to dialogs on FluffyChatApp's outer Navigator; if it
+  // also subscribed to the clients, every client event (verification dialog,
+  // logout handling, UIA, web notifications) would be handled twice.
+  /// Whether this `Matrix` registers client subscriptions, creates the
+  /// `BackgroundPush` and listens to the app lifecycle. When false, it only
+  /// provides [MatrixState] (`Matrix.of`) to its descendants.
+  final bool listensToClients;
+
   const Matrix({
     this.child,
     required this.clients,
     required this.store,
     this.queryParameters,
+    this.listensToClients = true,
     super.key,
   });
 
@@ -211,6 +222,8 @@ class MatrixState extends State<Matrix> {
   @override
   void initState() {
     super.initState();
+    // METAL: a passive Matrix (see Matrix.listensToClients) stops here.
+    if (!widget.listensToClients) return;
     _listener = AppLifecycleListener(onStateChange: didChangeAppLifecycleState);
     initMatrix();
   }
