@@ -194,7 +194,8 @@ check_code_has "CALLS-2 join button gated on supportLiveKitCalls" lib/pages/chat
 check_code_has "CALLS-2 callkit startCall guarded in call_view_model" lib/pages/call/call_view_model.dart "if (PlatformInfos.isMobile && kMetalCallsPermissionsPresent) {"
 check_code_has "CALLS-1 ring-ignored branch kept" lib/utils/push_helper.dart "Logs().i('Push helper: ring ignored, calls are off.');"
 # Only one place may start callkit's incoming-call UI, and only behind the gate.
-bad=$(grep -rnE "_showIncomingCall\(|FlutterCallkitIncoming\.(startCall|showCallkitIncoming)" lib --include=*.dart | tr -d ''   | grep -vE '^lib/(utils/push_helper|pages/call/call_view_model)\.dart:' || true)
+bad=$(grep -rnE "_showIncomingCall\(|FlutterCallkitIncoming\.(startCall|showCallkitIncoming)" lib --include=*.dart | tr -d '\r' \
+  | grep -vE '^lib/(utils/push_helper|pages/call/call_view_model)\.dart:' || true)
 if [ -z "$bad" ]; then ok "CALLS-2 no other callkit entry point"
 else fail "CALLS-2 no other callkit entry point" "gate it on kMetalCallsPermissionsPresent:
 $bad"; fi
