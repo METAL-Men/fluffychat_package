@@ -169,7 +169,7 @@ class BackgroundPush {
     if (PlatformInfos.isIOS) {
       await firebase.requestPermission();
     }
-    if (PlatformInfos.isAndroid) {
+    if (PlatformInfos.isAndroid && !isIntegrationTest) {
       _flutterLocalNotificationsPlugin
           .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin

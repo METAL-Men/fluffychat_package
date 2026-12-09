@@ -14,8 +14,6 @@ import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 // METAL: member profile (admin flag) and room lookup helpers.
-import 'package:fluffychat/metal/models/metal_member.dart';
-import 'package:fluffychat/metal/services/metal_api.dart';
 import 'package:fluffychat/metal/utils/metal_utils.dart';
 import 'package:fluffychat/pages/chat/chat_view.dart';
 import 'package:fluffychat/pages/chat/event_info_dialog.dart';
@@ -247,8 +245,6 @@ class ChatController extends State<ChatPageWithRoom>
   Timer? typingTimeout;
   bool currentlyTyping = false;
   bool dragging = false;
-  // METAL: admins may always place calls (see chat_view.dart).
-  bool isAdmin = false;
 
   final GlobalKey inputBarKey = GlobalKey();
 
@@ -604,34 +600,6 @@ class ChatController extends State<ChatPageWithRoom>
         : '';
     WidgetsBinding.instance.addObserver(this);
     _tryLoadTimeline();
-    // METAL: load the member profile to learn the admin flag.
-    _loadMetalMemberProfile();
-  }
-
-  // METAL: sets isAdmin from the member's METAL roles.
-  Future<void> _loadMetalMemberProfile() async {
-    final userID = Matrix.of(context).client.userID;
-    if (userID == null) {
-      Logs().w(
-        'Matrix client userID is null, cannot load MetalMember profile.',
-      );
-      return;
-    }
-    final MetalMember currentProfile;
-
-    try {
-      currentProfile = await MetalApi().fetchMetalMemberProfile(userID);
-      // Fired from initState, so leaving the chat before this request returns
-      // disposes the controller and setState throws. The catch below used to
-      // swallow that as a JSON error, hiding it and losing the admin flag.
-      if (!mounted) return;
-      final hasAdmin = currentProfile.roles.contains('Admin');
-      setState(() => isAdmin = hasAdmin);
-    } catch (e, s) {
-      // Keep the stack trace and name the real operation: e.toString() alone
-      // reported a setState-after-dispose as 'Profile JSON ERROR'.
-      Logs().e('Failed to load METAL member profile for $userID', e, s);
-    }
   }
 
   Future<void> _checkMatrixRtcCallSupport() async {
