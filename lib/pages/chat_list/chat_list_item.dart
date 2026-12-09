@@ -5,6 +5,9 @@
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+// METAL: hidden event types, and room names for ids in the preview.
+import 'package:fluffychat/metal/utils/metal_utils.dart';
+import 'package:fluffychat/metal/utils/room_name_resolver.dart';
 import 'package:fluffychat/pages/chat_list/unread_bubble.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:fluffychat/utils/room_status_extension.dart';
@@ -38,6 +41,36 @@ class ChatListItem extends StatelessWidget {
     super.key,
   });
 
+  // METAL: the preview shows room names instead of room ids and aliases.
+  /// Process text to replace room IDs with resolved room names
+  Future<String> _processRoomIdsInText(String text, Room room) async {
+    if (text.isEmpty) return text;
+
+    // Regular expression to find room IDs (!roomid:server.com) and room aliases (#alias:server.com)
+    final roomIdRegex = RegExp(
+      r'([!#][a-zA-Z0-9._%+-]+:[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})',
+    );
+
+    var processedText = text;
+    final matches = roomIdRegex.allMatches(text);
+
+    for (final match in matches) {
+      final roomId = match.group(1)!;
+      try {
+        final roomName = await RoomNameResolver.resolveRoomName(
+          roomId,
+          room.client,
+        );
+        processedText = processedText.replaceFirst(roomId, roomName);
+      } catch (e) {
+        // If resolution fails, keep the original room ID
+        Logs().w('Failed to resolve room name for $roomId', e);
+      }
+    }
+
+    return processedText;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -49,6 +82,11 @@ class ChatListItem extends StatelessWidget {
     final directChatMatrixId = room.directChatMatrixID;
     final isDirectChat = directChatMatrixId != null;
     final hasNotifications = room.notificationCount > 0;
+    // METAL: the time is bold whenever the row shows an unread dot, in
+    // onSurface (error when highlighted) instead of primary.
+    final isHighlighted = room.highlightCount > 0;
+    final hasUnreadIndicator =
+        hasNotifications || room.markedUnread || room.hasNewMessages;
     final backgroundColor = activeChat
         ? theme.colorScheme.secondaryContainer
         : null;
@@ -60,6 +98,8 @@ class ChatListItem extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
+    // METAL: no preview line when the last event is of a hidden type.
+    final hiddenEvents = MetalUtils.getListOfEventsToHide();
     final needLastEventSender =
         lastEvent != null &&
         room.getState(EventTypes.RoomMember, lastEvent.senderId) == null;
@@ -226,153 +266,221 @@ class ChatListItem extends StatelessWidget {
                         ),
                         style: TextStyle(
                           fontSize: 11,
-                          fontWeight: room.hasNewMessages
+                          // METAL: see hasUnreadIndicator above.
+                          fontWeight: hasUnreadIndicator
                               ? FontWeight.bold
                               : null,
-                          color: room.highlightCount >= 1
+                          color: isHighlighted
                               ? theme.colorScheme.error
-                              : room.hasNewMessages
-                              ? theme.colorScheme.primary
+                              : hasUnreadIndicator
+                              ? theme.colorScheme.onSurface
                               : null,
                         ),
                       ),
                     ),
                 ],
               ),
-              subtitle: Row(
-                crossAxisAlignment: .start,
-                mainAxisAlignment: .center,
-                children: <Widget>[
-                  if (typingText.isEmpty &&
-                      ownMessage &&
-                      room.lastEvent?.status.isSending == true) ...[
-                    const SizedBox(
-                      width: 16,
-                      height: 16,
-                      child: CircularProgressIndicator.adaptive(strokeWidth: 2),
-                    ),
-                    const SizedBox(width: 4),
-                  ],
-                  AnimatedSize(
-                    clipBehavior: Clip.hardEdge,
-                    duration: FluffyThemes.animationDuration,
-                    curve: FluffyThemes.animationCurve,
-                    child: typingText.isNotEmpty
-                        ? Padding(
-                            padding: const EdgeInsets.only(right: 4.0),
-                            child: Icon(
-                              Icons.edit_outlined,
-                              color: theme.colorScheme.secondary,
-                              size: 16,
-                            ),
-                          )
-                        : room.lastEvent?.relationshipType ==
-                              RelationshipTypes.thread
-                        ? Container(
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: theme.colorScheme.outline,
-                              ),
-                              borderRadius: BorderRadius.circular(
-                                AppConfig.borderRadius,
-                              ),
-                            ),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8.0,
-                            ),
-                            margin: const EdgeInsets.only(right: 4.0),
-                            child: Row(
-                              mainAxisSize: .min,
-                              children: [
-                                Icon(
-                                  Icons.message_outlined,
-                                  size: 12,
-                                  color: theme.colorScheme.outline,
-                                ),
-                                const SizedBox(width: 4),
-                                Text(
-                                  L10n.of(context).thread,
-                                  style: TextStyle(fontSize: 11),
-                                ),
-                              ],
-                            ),
-                          )
-                        : const SizedBox.shrink(),
-                  ),
-                  Expanded(
-                    child: room.isSpace && room.membership == Membership.join
-                        ? Text(
-                            L10n.of(
-                              context,
-                            ).countChats(room.spaceChildren.length),
-                          )
-                        : typingText.isNotEmpty
-                        ? Text(
-                            typingText,
-                            style: TextStyle(color: theme.colorScheme.primary),
-                            maxLines: 1,
-                            softWrap: false,
-                          )
-                        : FutureBuilder(
-                            key: ValueKey(
-                              '${lastEvent?.eventId}_${lastEvent?.type}_${lastEvent?.redacted}',
-                            ),
-                            future: needLastEventSender
-                                ? lastEvent.calcLocalizedBody(
-                                    MatrixLocals(L10n.of(context)),
-                                    hideReply: true,
-                                    hideEdit: true,
-                                    plaintextBody: true,
-                                    removeMarkdown: true,
-                                    withSenderNamePrefix:
-                                        (!isDirectChat ||
-                                        directChatMatrixId !=
-                                            room.lastEvent?.senderId),
-                                  )
-                                : null,
-                            initialData: lastEvent?.calcLocalizedBodyFallback(
-                              MatrixLocals(L10n.of(context)),
-                              hideReply: true,
-                              hideEdit: true,
-                              plaintextBody: true,
-                              removeMarkdown: true,
-                              withSenderNamePrefix:
-                                  (!isDirectChat ||
-                                  directChatMatrixId !=
-                                      room.lastEvent?.senderId),
-                            ),
-                            builder: (context, snapshot) => Text(
-                              room.membership == Membership.invite
-                                  ? room
-                                            .getState(
-                                              EventTypes.RoomMember,
-                                              room.client.userID!,
-                                            )
-                                            ?.content
-                                            .tryGet<String>('reason') ??
-                                        (isDirectChat
-                                            ? L10n.of(context).newChatRequest
-                                            : L10n.of(context).inviteGroupChat)
-                                  : snapshot.data?.trim().replaceAll(
-                                          '\n',
-                                          ' ',
-                                        ) ??
-                                        L10n.of(context).noMessagesYet,
-                              softWrap: false,
-                              maxLines: room.notificationCount >= 1 ? 2 : 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                decoration: room.lastEvent?.redacted == true
-                                    ? TextDecoration.lineThrough
-                                    : null,
-                              ),
+              // METAL: hidden event types have no preview line. The Row is
+              // upstream's, one level deeper.
+              subtitle: hiddenEvents.contains(lastEvent?.type)
+                  ? null
+                  : Row(
+                      crossAxisAlignment: .start,
+                      mainAxisAlignment: .center,
+                      children: <Widget>[
+                        if (typingText.isEmpty &&
+                            ownMessage &&
+                            room.lastEvent?.status.isSending == true) ...[
+                          const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator.adaptive(
+                              strokeWidth: 2,
                             ),
                           ),
-                  ),
-                  const SizedBox(width: 8),
-                  UnreadBubble(room: room),
-                ],
-              ),
+                          const SizedBox(width: 4),
+                        ],
+                        AnimatedSize(
+                          clipBehavior: Clip.hardEdge,
+                          duration: FluffyThemes.animationDuration,
+                          curve: FluffyThemes.animationCurve,
+                          child: typingText.isNotEmpty
+                              ? Padding(
+                                  padding: const EdgeInsets.only(right: 4.0),
+                                  child: Icon(
+                                    Icons.edit_outlined,
+                                    color: theme.colorScheme.secondary,
+                                    size: 16,
+                                  ),
+                                )
+                              : room.lastEvent?.relationshipType ==
+                                    RelationshipTypes.thread
+                              ? Container(
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: theme.colorScheme.outline,
+                                    ),
+                                    borderRadius: BorderRadius.circular(
+                                      AppConfig.borderRadius,
+                                    ),
+                                  ),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8.0,
+                                  ),
+                                  margin: const EdgeInsets.only(right: 4.0),
+                                  child: Row(
+                                    mainAxisSize: .min,
+                                    children: [
+                                      Icon(
+                                        Icons.message_outlined,
+                                        size: 12,
+                                        color: theme.colorScheme.outline,
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Text(
+                                        L10n.of(context).thread,
+                                        style: TextStyle(fontSize: 11),
+                                      ),
+                                    ],
+                                  ),
+                                )
+                              : const SizedBox.shrink(),
+                        ),
+                        Expanded(
+                          child:
+                              room.isSpace && room.membership == Membership.join
+                              ? Text(
+                                  L10n.of(
+                                    context,
+                                  ).countChats(room.spaceChildren.length),
+                                )
+                              : typingText.isNotEmpty
+                              ? Text(
+                                  typingText,
+                                  style: TextStyle(
+                                    color: theme.colorScheme.primary,
+                                  ),
+                                  maxLines: 1,
+                                  softWrap: false,
+                                )
+                              : FutureBuilder(
+                                  key: ValueKey(
+                                    '${lastEvent?.eventId}_${lastEvent?.type}_${lastEvent?.redacted}',
+                                  ),
+                                  future: needLastEventSender
+                                      ? lastEvent.calcLocalizedBody(
+                                          MatrixLocals(L10n.of(context)),
+                                          hideReply: true,
+                                          hideEdit: true,
+                                          plaintextBody: true,
+                                          removeMarkdown: true,
+                                          withSenderNamePrefix:
+                                              (!isDirectChat ||
+                                              directChatMatrixId !=
+                                                  room.lastEvent?.senderId),
+                                        )
+                                      : null,
+                                  initialData: lastEvent
+                                      ?.calcLocalizedBodyFallback(
+                                        MatrixLocals(L10n.of(context)),
+                                        hideReply: true,
+                                        hideEdit: true,
+                                        plaintextBody: true,
+                                        removeMarkdown: true,
+                                        withSenderNamePrefix:
+                                            (!isDirectChat ||
+                                            directChatMatrixId !=
+                                                room.lastEvent?.senderId),
+                                      ),
+                                  // METAL: room ids in the preview become
+                                  // room names; a redacted last message shows
+                                  // nothing.
+                                  builder: (context, snapshot) =>
+                                      FutureBuilder<String>(
+                                        future: _processRoomIdsInText(
+                                          room.membership == Membership.invite
+                                              ? room
+                                                        .getState(
+                                                          EventTypes.RoomMember,
+                                                          room.client.userID!,
+                                                        )
+                                                        ?.content
+                                                        .tryGet<String>(
+                                                          'reason',
+                                                        ) ??
+                                                    (isDirectChat
+                                                        ? L10n.of(
+                                                            context,
+                                                          ).newChatRequest
+                                                        : L10n.of(
+                                                            context,
+                                                          ).inviteGroupChat)
+                                              : snapshot.data
+                                                        ?.trim()
+                                                        .replaceAll(
+                                                          '\n',
+                                                          ' ',
+                                                        ) ??
+                                                    L10n.of(
+                                                      context,
+                                                    ).noMessagesYet,
+                                          room,
+                                        ),
+                                        builder: (context, processedSnapshot) {
+                                          if (room.lastEvent?.redacted ==
+                                              true) {
+                                            return const SizedBox.shrink();
+                                          }
+
+                                          return Text(
+                                            processedSnapshot.data ??
+                                                (room.membership ==
+                                                        Membership.invite
+                                                    ? room
+                                                              .getState(
+                                                                EventTypes
+                                                                    .RoomMember,
+                                                                room
+                                                                    .client
+                                                                    .userID!,
+                                                              )
+                                                              ?.content
+                                                              .tryGet<String>(
+                                                                'reason',
+                                                              ) ??
+                                                          (isDirectChat
+                                                              ? L10n.of(
+                                                                  context,
+                                                                ).newChatRequest
+                                                              : L10n.of(
+                                                                  context,
+                                                                ).inviteGroupChat)
+                                                    : snapshot.data ??
+                                                          L10n.of(
+                                                            context,
+                                                          ).emptyChat),
+                                            softWrap: false,
+                                            maxLines:
+                                                room.notificationCount >= 1
+                                                ? 2
+                                                : 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                              decoration:
+                                                  room.lastEvent?.redacted ==
+                                                      true
+                                                  ? TextDecoration.lineThrough
+                                                  : null,
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                ),
+                        ),
+                        const SizedBox(width: 8),
+                        UnreadBubble(room: room),
+                      ],
+                    ),
               onTap: onTap,
               trailing: onForget == null
                   ? room.membership == Membership.invite

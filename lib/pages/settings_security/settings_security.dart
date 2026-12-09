@@ -5,6 +5,7 @@
 
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/metal/services/metal_api.dart'; // METAL
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_text_input_dialog.dart';
 import 'package:fluffychat/widgets/app_lock.dart';
@@ -13,6 +14,7 @@ import 'package:fluffychat/widgets/matrix.dart';
 import 'package:flutter/material.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:matrix/matrix.dart';
+import 'package:url_launcher/url_launcher.dart'; // METAL
 
 import 'settings_security_view.dart';
 
@@ -163,4 +165,41 @@ class SettingsSecurityController extends State<SettingsSecurity> {
 
   @override
   Widget build(BuildContext context) => SettingsSecurityView(this);
+
+  // METAL: passwords live in Auth0. "Change password" asks the METAL backend
+  // for the member's reset link and opens it.
+  Future<void> openResetPasswordLink() async {
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('Opening, please wait...')));
+
+    try {
+      final resetPasswordLink = await MetalApi().getResetPasswordLink(
+        Matrix.of(context).client.userID!,
+      );
+      if (await canLaunchUrl(Uri.parse(resetPasswordLink))) {
+        launchUrl(Uri.parse(resetPasswordLink));
+      } else {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Unable to reset password. Please try again later or contact support.',
+            ),
+          ),
+        );
+      }
+    } catch (e) {
+      Logs().e('Failed to fetch password reset link', e);
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Unable to reset password. Please try again later or contact support.',
+          ),
+        ),
+      );
+    }
+  }
 }

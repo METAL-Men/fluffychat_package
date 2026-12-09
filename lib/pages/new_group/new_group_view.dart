@@ -3,6 +3,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'package:fluffychat/config/app_config.dart'; // METAL
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pages/new_group/new_group.dart';
@@ -49,10 +50,12 @@ class NewGroupView extends StatelessWidget {
                     value: CreateGroupType.group,
                     label: Text(L10n.of(context).group),
                   ),
-                  ButtonSegment(
-                    value: CreateGroupType.space,
-                    label: Text(L10n.of(context).space),
-                  ),
+                  // METAL: members cannot create spaces.
+                  if (AppConfig.canCreateNewSpace)
+                    ButtonSegment(
+                      value: CreateGroupType.space,
+                      label: Text(L10n.of(context).space),
+                    ),
                 ],
               ),
             ),
@@ -120,6 +123,8 @@ class NewGroupView extends StatelessWidget {
                     )
                   : const SizedBox.shrink(),
             ),
+            // METAL: no encryption switch; groups are never encrypted.
+            /*
             AnimatedSize(
               duration: FluffyThemes.animationDuration,
               curve: FluffyThemes.animationCurve,
@@ -141,6 +146,7 @@ class NewGroupView extends StatelessWidget {
                       onChanged: null,
                     ),
             ),
+            */
             AnimatedSize(
               duration: FluffyThemes.animationDuration,
               curve: FluffyThemes.animationCurve,

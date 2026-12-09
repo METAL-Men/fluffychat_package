@@ -86,6 +86,8 @@ class _MxcImageState extends State<MxcImage> {
     final event = widget.event;
 
     if (uri != null) {
+      // METAL: a failed download leaves the placeholder; upstream lets the
+      // error escape (_tryLoad only catches IOException).
       try {
         final devicePixelRatio = MediaQuery.devicePixelRatioOf(context);
         final width = widget.width;
@@ -105,29 +107,45 @@ class _MxcImageState extends State<MxcImage> {
         setState(() {
           _imageData = remoteData;
         });
-      } catch (e) {
-        Logs().w('MxcImage: Failed to download mxc image $uri: $e');
+      } catch (e, s) {
+        // Keep the stack trace: the message alone ('Exception', 'Unexpected
+        // null value') does not say which SDK frame failed, and the causes are
+        // very different — media purged from the server, a thumbnailing
+        // failure, or a client-side null.
+        Logs().w('MxcImage: Failed to download mxc image $uri', e, s);
       }
     }
 
     if (event != null) {
-      final useThumbnail = widget.isThumbnail && event.hasThumbnail;
-      if (!useThumbnail &&
-          !{
-            MessageTypes.Image,
-            MessageTypes.Sticker,
-          }.contains(event.messageType)) {
-        Logs().e('Event of type ${event.messageType} has no thumbnail!');
-      }
-      final data = await event.downloadAndDecryptAttachment(
-        getThumbnail: useThumbnail,
-      );
-      if (data.detectFileType is MatrixImageFile) {
-        if (!mounted) return;
-        setState(() {
-          _imageData = data.bytes;
-        });
-        return;
+      // METAL: a failed attachment load leaves the placeholder too. This path
+      // decrypts, and on web Client.encryption is always null because
+      // vodozemac is skipped, so an attachment in an encrypted room throws
+      // here. Upstream lets the error escape as an unhandled async error.
+      try {
+        final useThumbnail = widget.isThumbnail && event.hasThumbnail;
+        if (!useThumbnail &&
+            !{
+              MessageTypes.Image,
+              MessageTypes.Sticker,
+            }.contains(event.messageType)) {
+          Logs().e('Event of type ${event.messageType} has no thumbnail!');
+        }
+        final data = await event.downloadAndDecryptAttachment(
+          getThumbnail: useThumbnail,
+        );
+        if (data.detectFileType is MatrixImageFile) {
+          if (!mounted) return;
+          setState(() {
+            _imageData = data.bytes;
+          });
+          return;
+        }
+      } catch (e, s) {
+        Logs().w(
+          'MxcImage: Failed to load attachment for ${event.eventId}',
+          e,
+          s,
+        );
       }
     }
   }

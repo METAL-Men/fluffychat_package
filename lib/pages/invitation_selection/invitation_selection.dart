@@ -6,6 +6,7 @@
 import 'dart:async';
 
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/metal/utils/metal_utils.dart'; // METAL
 import 'package:fluffychat/pages/invitation_selection/invitation_selection_view.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
@@ -96,6 +97,8 @@ class InvitationSelectionController extends State<InvitationSelection> {
     SearchUserDirectoryResponse response;
     try {
       response = await matrix.client.searchUserDirectory(text, limit: 10);
+      // METAL: one entry per member, sorted.
+      response = MetalUtils.getUniqueSortedMembers(response)!;
     } catch (e) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(

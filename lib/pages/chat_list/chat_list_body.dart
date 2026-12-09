@@ -5,6 +5,7 @@
 
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/metal/utils/show_matrix_dialog.dart'; // METAL
 import 'package:fluffychat/pages/chat_list/chat_list.dart';
 import 'package:fluffychat/pages/chat_list/chat_list_item.dart';
 import 'package:fluffychat/pages/chat_list/dummy_chat_list_item.dart';
@@ -222,7 +223,9 @@ class ChatListViewBody extends StatelessWidget {
                 ],
               ]),
             ),
-            if (client.prevBatch == null)
+            // METAL: rooms the client already has are listed at once; the
+            // placeholders only show while there are none.
+            if (client.prevBatch == null && rooms.isEmpty)
               SliverList(
                 delegate: SliverChildBuilderDelegate(
                   (context, i) => DummyChatListItem(
@@ -232,7 +235,7 @@ class ChatListViewBody extends StatelessWidget {
                   childCount: dummyChatCount,
                 ),
               ),
-            if (client.prevBatch != null)
+            if (client.prevBatch != null || rooms.isNotEmpty) // METAL
               SliverSafeArea(
                 top: false,
                 sliver: SliverList.builder(
@@ -285,9 +288,10 @@ class PublicRoomsHorizontalList extends StatelessWidget {
                     publicRooms[i].canonicalAlias?.localpart ??
                     L10n.of(context).group,
                 avatar: publicRooms[i].avatarUrl,
-                onPressed: () => showAdaptiveDialog(
+                // METAL: showMatrixDialog keeps Matrix.of(context) available
+                // inside the dialog.
+                onPressed: () => showMatrixDialog(
                   context: context,
-                  barrierDismissible: true,
                   builder: (c) => PublicRoomDialog(
                     roomAlias:
                         publicRooms[i].canonicalAlias ?? publicRooms[i].roomId,

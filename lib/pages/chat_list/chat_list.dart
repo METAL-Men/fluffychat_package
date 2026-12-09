@@ -9,13 +9,13 @@ import 'package:collection/collection.dart';
 import 'package:cross_file/cross_file.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/metal/utils/metal_utils.dart'; // METAL
 import 'package:fluffychat/pages/chat_list/chat_list_view.dart';
 import 'package:fluffychat/utils/error_reporter.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/utils/show_scaffold_dialog.dart';
-import 'package:fluffychat/utils/show_update_snackbar.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_modal_action_popup.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_text_input_dialog.dart';
@@ -122,7 +122,10 @@ class ChatListController extends State<ChatList>
     }
 
     if (room.membership == Membership.leave) {
-      context.go('/rooms/archive/${room.id}');
+      // METAL: addressed by id, not alias: /rooms/archive/:roomid is a path
+      // segment, and an alias '#' collapses the path on reload. See
+      // MetalUtils.roomLocation().
+      context.go('/rooms/archive/${Uri.encodeComponent(room.id)}');
       return;
     }
 
@@ -131,7 +134,7 @@ class ChatListController extends State<ChatList>
       return;
     }
 
-    context.go('/rooms/${room.id}');
+    context.go(MetalUtils.roomLocation(room)); // METAL
   }
 
   bool Function(Room) getRoomFilterByActiveFilter(ActiveFilter activeFilter) {
@@ -161,6 +164,7 @@ class ChatListController extends State<ChatList>
   QueryPublicRoomsResponse? roomSearchResult;
 
   bool isSearching = false;
+  // METAL: METAL's own store namespace.
   static const String _serverStoreNamespace =
       '${AppConfig.metalClient}.search.server';
 
@@ -245,6 +249,9 @@ class ChatListController extends State<ChatList>
       );
     }
     if (!isSearchMode) return;
+    // METAL: one entry per member, sorted.
+    userSearchResult = MetalUtils.getUniqueSortedMembers(userSearchResult);
+
     setState(() {
       isSearching = false;
       this.roomSearchResult = roomSearchResult;
@@ -285,6 +292,11 @@ class ChatListController extends State<ChatList>
   }
 
   void cancelSearch({bool unfocus = true}) {
+    // METAL: drop any in-flight debounce. onSearchEnter('') routes here on the
+    // backspace that empties the field, and without this the timer armed by the
+    // *previous* keystroke still fires 500ms later and runs _search() against a
+    // now-empty query.
+    _coolDown?.cancel();
     setState(() {
       searchController.clear();
       isSearchMode = false;
@@ -315,7 +327,9 @@ class ChatListController extends State<ChatList>
   Future<void> editSpace(BuildContext context, String spaceId) async {
     await Matrix.of(context).client.getRoomById(spaceId)!.postLoad();
     if (!context.mounted) return;
-    context.push('/rooms/$spaceId/details');
+    // METAL: by id, percent-encoded. See MetalUtils.roomLocation().
+    final room = Matrix.of(context).client.getRoomById(spaceId)!;
+    context.push(MetalUtils.roomSubLocation(room, 'details'));
   }
 
   // Needs to match GroupsSpacesEntry for 'separate group' checking.
@@ -324,26 +338,119 @@ class ChatListController extends State<ChatList>
 
   String? get activeChat => widget.activeChat;
 
+  // METAL: a shared text or URL that is really a link into this app (deep
+  // link, Matrix identifier, connect.metal.men or matrix.to URL) is opened by
+  // the link handling, so it must not also open the share dialog.
+  bool _isAppDeepLink(String text) {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty) return false;
+
+    final lower = trimmed.toLowerCase();
+    if (lower.startsWith(AppConfig.deepLinkPrefix) ||
+        lower.startsWith(AppConfig.schemePrefix) ||
+        lower.startsWith('men.metal:') ||
+        lower.startsWith('matrix:')) {
+      return true;
+    }
+
+    if (trimmed.length > 1 && {'#', '@', '!', '+', '\$'}.contains(trimmed[0])) {
+      return true;
+    }
+
+    final uri = Uri.tryParse(trimmed);
+    if (uri != null && (uri.scheme == 'http' || uri.scheme == 'https')) {
+      final host = uri.host.toLowerCase();
+      if (host == 'connect.metal.men' ||
+          host == 'metalconnect-dev.web.app' ||
+          host == 'matrix.to') {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  // METAL: test hook. Share-ins only arrive on Android and iOS, so a widget
+  // test on the VM cannot reach _processIncomingSharedMedia any other way.
+  @visibleForTesting
+  void debugProcessIncomingSharedMedia(List<SharedMediaFile> files) =>
+      _processIncomingSharedMedia(files);
+
+  // METAL: texts/URLs and files are shared in separate dialogs (texts first),
+  // and app deep links are left out. Upstream shares them all in one dialog.
   void _processIncomingSharedMedia(List<SharedMediaFile> files) {
     files.removeWhere(
       (file) => file.path.startsWith(AppConfig.deepLinkPrefix) == true,
     );
     if (files.isEmpty) return;
 
+    // Separate text/URL files from media files, filtering out app deep links
+    final textFiles = files
+        .where(
+          (file) =>
+              {SharedMediaType.text, SharedMediaType.url}.contains(file.type),
+        )
+        .where((file) => !_isAppDeepLink(file.path))
+        .toList();
+
+    final mediaFiles = files
+        .where(
+          (file) =>
+              !{SharedMediaType.text, SharedMediaType.url}.contains(file.type),
+        )
+        .toList();
+
+    // If both lists are empty after filtering (e.g. only app deep links were
+    // shared/opened), do nothing
+    if (textFiles.isEmpty && mediaFiles.isEmpty) return;
+
+    // If we have text/URL files, process them separately
+    if (textFiles.isNotEmpty) {
+      _processIncomingSharedText(textFiles.map((file) => file.path).toList());
+      // If there are also media files, process them too
+      if (mediaFiles.isNotEmpty) {
+        _processIncomingSharedMedia(mediaFiles);
+      }
+      return;
+    }
+
+    // Process media files only
+    // METAL: the dialog also gets the clients, the store and this context
+    // (the one that has the GoRouter).
+    final matrixWidget = Matrix.of(context);
     showScaffoldDialog(
       context: context,
-      builder: (context) => ShareScaffoldDialog(
-        items: files.map((file) {
-          if ({SharedMediaType.text, SharedMediaType.url}.contains(file.type)) {
-            return TextShareItem(file.path);
-          }
-          return FileShareItem(
-            XFile(
-              file.path.replaceFirst('file://', ''),
-              mimeType: file.mimeType,
-            ),
-          );
-        }).toList(),
+      builder: (dialogContext) => ShareScaffoldDialog(
+        items: mediaFiles
+            .map(
+              (file) => FileShareItem(
+                XFile(
+                  file.path.replaceFirst('file://', ''),
+                  mimeType: file.mimeType,
+                ),
+              ),
+            )
+            .toList(),
+        clients: matrixWidget.widget.clients,
+        store: matrixWidget.store,
+        outerContext: context,
+      ),
+    );
+  }
+
+  // METAL: process incoming shared text/URL content
+  void _processIncomingSharedText(List<String> texts) {
+    if (texts.isEmpty) return;
+
+    // METAL: clients, store and outerContext, as above.
+    final matrixWidget = Matrix.of(context);
+    showScaffoldDialog(
+      context: context,
+      builder: (dialogContext) => ShareScaffoldDialog(
+        items: texts.map(TextShareItem.new).toList(),
+        clients: matrixWidget.widget.clients,
+        store: matrixWidget.store,
+        outerContext: context,
       ),
     );
   }
@@ -383,18 +490,30 @@ class ChatListController extends State<ChatList>
     _waitForFirstSync();
     Matrix.of(context).voipPlugin?.context = context;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        searchServer = Matrix.of(
-          context,
-        ).store.getString(_serverStoreNamespace);
-        Matrix.of(context).backgroundPush?.setupPush();
-        UpdateNotifier.showUpdateDialog(context);
-      }
+      // METAL: guarded. The callback can run after the page is gone, and an
+      // error here must not take the app down.
+      try {
+        if (mounted) {
+          searchServer = Matrix.of(
+            context,
+          ).store.getString(_serverStoreNamespace);
+          Matrix.of(context).backgroundPush?.setupPush();
+          // METAL: upstream's "app has been updated" popup is not shown here.
+          // Its actions open fluffy.chat's changelog and FluffyChat's donation
+          // page, which do not belong in this app. Upstream has renamed the
+          // call before (snackbar -> dialog), so a merge can bring it back;
+          // scripts/metal_invariants.sh (LIST-5) guards it.
+        }
 
-      // Workaround for system UI overlay style not applied on app start
-      SystemChrome.setSystemUIOverlayStyle(
-        Theme.of(context).appBarTheme.systemOverlayStyle!,
-      );
+        // Workaround for system UI overlay style not applied on app start
+        if (mounted) {
+          SystemChrome.setSystemUIOverlayStyle(
+            Theme.of(context).appBarTheme.systemOverlayStyle!,
+          );
+        }
+      } catch (e, s) {
+        Logs().e('Error in post-frame callback', e, s);
+      }
     });
 
     _updateRoomTags();
@@ -430,6 +549,9 @@ class ChatListController extends State<ChatList>
 
   @override
   void dispose() {
+    // METAL: otherwise a pending search fires against a disposed State and
+    // _search's opening setState throws.
+    _coolDown?.cancel();
     _intentDataStreamSubscription?.cancel();
     _intentFileStreamSubscription?.cancel();
     _onRoomTagUpdate?.cancel();
@@ -861,6 +983,8 @@ class ChatListController extends State<ChatList>
   bool waitForFirstSync = false;
 
   Future<void> _waitForFirstSync() async {
+    // METAL: only the disabled unverified-device warning below uses this.
+    // ignore: unused_local_variable
     final router = GoRouter.of(context);
     final client = Matrix.of(context).client;
     await client.roomsLoading;
@@ -881,6 +1005,9 @@ class ChatListController extends State<ChatList>
       waitForFirstSync = true;
     });
 
+    // METAL: the unverified-device warning is disabled (encryption is off in
+    // METAL Connect). The upstream block is kept as a comment, unchanged.
+    /*
     if (client.userDeviceKeys[client.userID!]?.deviceKeys.values.any(
           (device) => !device.verified && !device.blocked,
         ) ??
@@ -908,6 +1035,7 @@ class ChatListController extends State<ChatList>
         ),
       );
     }
+    */
   }
 
   void setActiveFilter(ActiveFilter filter, String? tag) {

@@ -4,10 +4,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:fluffychat/config/themes.dart';
+import 'package:fluffychat/l10n/l10n.dart'; // METAL
+import 'package:fluffychat/metal/pages/room_selection_dialog.dart'; // METAL
 import 'package:fluffychat/pages/image_viewer/image_viewer_view.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
-import 'package:fluffychat/utils/show_scaffold_dialog.dart';
-import 'package:fluffychat/widgets/share_scaffold_dialog.dart';
+// METAL: show_scaffold_dialog and share_scaffold_dialog imports removed;
+// forwardAction no longer opens ShareScaffoldDialog.
+import 'package:fluffychat/widgets/matrix.dart'; // METAL
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:matrix/matrix.dart';
@@ -98,11 +101,78 @@ class ImageViewerController extends State<ImageViewer> {
   bool get canGoBack => _index > 0;
 
   /// Forward this image to another room.
-  void forwardAction() => showScaffoldDialog(
-    context: context,
-    builder: (context) =>
-        ShareScaffoldDialog(items: [ContentShareItem(currentEvent.content)]),
-  );
+  // METAL: closes the viewer, asks for a room in a small dialog over the chat
+  // (RoomSelectionDialog) and sends the image there directly. Upstream opens
+  // ShareScaffoldDialog and goes to the chosen room.
+  Future<void> forwardAction() async {
+    final matrixWidget = Matrix.of(context);
+    final eventContent = currentEvent.content;
+    final outerContext = widget.outerContext;
+
+    // Ensure we have content to forward
+    if (eventContent.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(L10n.of(context).oopsSomethingWentWrong)),
+      );
+      return;
+    }
+
+    // For image events, ensure we have the right structure expected by Matrix
+    final contentToForward = Map<String, dynamic>.from(eventContent);
+
+    // Ensure message type is correctly set
+    if (!contentToForward.containsKey('msgtype')) {
+      contentToForward['msgtype'] = 'm.image';
+    }
+
+    // Need to close the image viewer first
+    Navigator.of(context).pop();
+
+    if (!outerContext.mounted) return;
+    // A custom dialog to handle room selection and direct forwarding
+    final selectedRoomId = await showDialog<String>(
+      context: outerContext,
+      builder: (dialogContext) => Dialog(
+        insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        child: SizedBox(
+          width: 450, // Set smaller fixed width
+          height: 600, // Set smaller fixed height
+          child: RoomSelectionDialog(
+            clients: matrixWidget.widget.clients,
+            store: matrixWidget.store,
+            content: contentToForward,
+          ),
+        ),
+      ),
+    );
+
+    // If a room ID was selected, send the event to it directly
+    if (selectedRoomId == null || !outerContext.mounted) return;
+    try {
+      final room = matrixWidget.client.getRoomById(selectedRoomId);
+      if (room != null) {
+        await room.sendEvent(contentToForward);
+        if (!outerContext.mounted) return;
+        ScaffoldMessenger.of(outerContext).showSnackBar(
+          SnackBar(
+            content: Text(
+              // ignore: deprecated_member_use
+              'Message forwarded to ${room.displayname}',
+            ),
+          ),
+        );
+      }
+    } catch (e, s) {
+      Logs().w('Error forwarding content', e, s);
+      if (outerContext.mounted) {
+        ScaffoldMessenger.of(
+          outerContext,
+        ).showSnackBar(SnackBar(content: Text('Error forwarding: $e')));
+      }
+    }
+  }
 
   /// Save this file with a system call.
   void saveFileAction(BuildContext context) => currentEvent.saveFile(context);

@@ -5,6 +5,7 @@
 
 import 'dart:async';
 
+import 'package:fluffychat/metal/utils/metal_utils.dart'; // METAL
 import 'package:flutter/material.dart';
 import 'package:matrix/matrix.dart';
 
@@ -66,11 +67,11 @@ class ChatMembersController extends State<ChatMembersPage> {
       setState(() {
         error = null;
       });
-      final participants = await Matrix.of(context).client
-          .getRoomById(widget.roomId)
-          ?.requestParticipants(
-            [...Membership.values]..remove(Membership.leave),
-          );
+      // METAL: the room may be addressed by alias.
+      final participants = await MetalUtils.getRoomByIdOrAlias(
+        context,
+        widget.roomId,
+      )?.requestParticipants([...Membership.values]..remove(Membership.leave));
 
       if (!mounted) return;
 

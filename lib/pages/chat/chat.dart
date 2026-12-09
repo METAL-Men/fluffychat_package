@@ -14,6 +14,10 @@ import 'package:file_picker/file_picker.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+// METAL: member profile (admin flag) and room lookup helpers.
+import 'package:fluffychat/metal/models/metal_member.dart';
+import 'package:fluffychat/metal/services/metal_api.dart';
+import 'package:fluffychat/metal/utils/metal_utils.dart';
 import 'package:fluffychat/pages/chat/chat_view.dart';
 import 'package:fluffychat/pages/chat/event_info_dialog.dart';
 import 'package:fluffychat/pages/chat/start_poll_bottom_sheet.dart';
@@ -28,7 +32,6 @@ import 'package:fluffychat/utils/matrix_sdk_extensions/filtered_timeline_extensi
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:fluffychat/utils/other_party_can_receive.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
-import 'package:fluffychat/utils/show_scaffold_dialog.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_modal_action_popup.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_text_input_dialog.dart';
@@ -52,7 +55,9 @@ import '../../utils/localized_exception_extension.dart';
 import 'send_file_dialog.dart';
 import 'send_location_dialog.dart';
 
-class ChatPage extends StatelessWidget {
+// METAL: stateful so a room reached by alias or deep link can be joined and
+// retried before the "something went wrong" page shows.
+class ChatPage extends StatefulWidget {
   final String roomId;
   final List<ShareItem>? shareItems;
   final String? eventId;
@@ -65,9 +70,100 @@ class ChatPage extends StatelessWidget {
   });
 
   @override
+  State<ChatPage> createState() => _ChatPageState();
+}
+
+class _ChatPageState extends State<ChatPage> {
+  Room? _room;
+  bool _isLoading = true; // To show a loading indicator initially
+  bool _hasRetried = false; // To track if we've already retried
+
+  @override
+  void initState() {
+    super.initState();
+    _loadRoom();
+  }
+
+  @override
+  void didUpdateWidget(covariant ChatPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // This method is called whenever the widget's configuration changes.
+    // We check if the roomId has changed.
+    if (widget.roomId != oldWidget.roomId) {
+      // If the roomId is different, reset the state and load the new room.
+      _room = null; // Clear the old room data
+      _isLoading = true; // Show loading again
+      _hasRetried = false; // Reset retry flag for the new room
+      _loadRoom(); // Load the new room
+    }
+  }
+
+  @override
+  void dispose() {
+    // If you had any ongoing subscriptions or timers initiated in initState/didUpdateWidget,
+    // you would cancel them here to prevent memory leaks.
+    super.dispose();
+  }
+
+  Future<void> _loadRoom() async {
+    if (!mounted) return;
+
+    setState(() {
+      _isLoading = true;
+    });
+
+    final client = Matrix.of(context).client;
+    _room = client.getRoomById(widget.roomId);
+    _room ??= client.getRoomByAlias(widget.roomId);
+
+    // If the room is not found, maybe we have left it. Let's try to join.
+    if (_room == null || _room?.membership == Membership.invite) {
+      try {
+        final result = await showFutureLoadingDialog(
+          context: context,
+          future: () async {
+            final roomId = await client.joinRoom(widget.roomId);
+            await client.waitForRoomInSync(roomId);
+            return roomId;
+          },
+        );
+        if (result.error == null) {
+          _room = client.getRoomById(result.result!);
+        }
+      } catch (e, s) {
+        Logs().w('Failed to join room from deeplink', e, s);
+      }
+    }
+
+    if (_room == null && !_hasRetried) {
+      // If room is null and we haven't retried yet, wait and retry
+      await Future.delayed(
+        const Duration(seconds: 3),
+      ); // Adjust delay as needed
+      if (!mounted) return;
+      _room = MetalUtils.getRoomByIdOrAlias(context, widget.roomId);
+      _hasRetried = true; // Mark that we have retried
+    }
+
+    if (!mounted) return;
+
+    setState(() {
+      _isLoading = false;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final room = Matrix.of(context).client.getRoomById(roomId);
-    if (room == null) {
+    if (_isLoading) {
+      return Scaffold(
+        appBar: AppBar(
+          title: Text(L10n.of(context).loadingPleaseWait),
+        ), // Or a generic loading text
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    if (_room == null) {
       return Scaffold(
         appBar: AppBar(title: Text(L10n.of(context).oopsSomethingWentWrong)),
         body: Center(
@@ -80,10 +176,10 @@ class ChatPage extends StatelessWidget {
     }
 
     return ChatPageWithRoom(
-      key: Key('chat_page_${roomId}_$eventId'),
-      room: room,
-      shareItems: shareItems,
-      eventId: eventId,
+      key: Key('chat_page_${widget.roomId}_${widget.eventId}'),
+      room: _room!, // Use the potentially loaded room
+      shareItems: widget.shareItems,
+      eventId: widget.eventId,
     );
   }
 }
@@ -128,6 +224,8 @@ class ChatController extends State<ChatPageWithRoom>
   Timer? typingTimeout;
   bool currentlyTyping = false;
   bool dragging = false;
+  // METAL: admins may always place calls (see chat_view.dart).
+  bool isAdmin = false;
 
   final GlobalKey inputBarKey = GlobalKey();
 
@@ -173,6 +271,9 @@ class ChatController extends State<ChatPageWithRoom>
   Event? editEvent;
 
   bool _scrolledUp = false;
+  // METAL: stop re-requesting history once the server has no more.
+  int _lastHistoryLength = 0;
+  bool _noMoreHistory = false;
 
   bool get showScrollDownButton =>
       _scrolledUp || timeline?.allowNewEvent == false;
@@ -229,8 +330,29 @@ class ChatController extends State<ChatPageWithRoom>
   }
 
   Future<void> requestHistory([_]) async {
+    // METAL: skip repeat requests that cannot load anything new.
+    final timeline = this.timeline;
+    if (timeline == null) return;
+    if (timeline.isRequestingHistory || _noMoreHistory) return;
+
+    final currentLength = timeline.events.length;
+    // If we already tried when the length was the same and got no new events,
+    // don't request again.
+    if (_lastHistoryLength == currentLength) {
+      return;
+    }
+    _lastHistoryLength = currentLength;
+
     Logs().v('Requesting history...');
-    await timeline?.requestHistory(historyCount: _loadHistoryCount);
+    try {
+      await timeline.requestHistory(historyCount: _loadHistoryCount);
+      // If the request succeeded but didn't load any new events, we reached the end of history
+      if (timeline.events.length == currentLength) {
+        _noMoreHistory = true;
+      }
+    } on Exception {
+      // TODO
+    }
   }
 
   Future<void> requestFuture() async {
@@ -413,6 +535,34 @@ class ChatController extends State<ChatPageWithRoom>
         : '';
     WidgetsBinding.instance.addObserver(this);
     _tryLoadTimeline();
+    // METAL: load the member profile to learn the admin flag.
+    _loadMetalMemberProfile();
+  }
+
+  // METAL: sets isAdmin from the member's METAL roles.
+  Future<void> _loadMetalMemberProfile() async {
+    final userID = Matrix.of(context).client.userID;
+    if (userID == null) {
+      Logs().w(
+        'Matrix client userID is null, cannot load MetalMember profile.',
+      );
+      return;
+    }
+    final MetalMember currentProfile;
+
+    try {
+      currentProfile = await MetalApi().fetchMetalMemberProfile(userID);
+      // Fired from initState, so leaving the chat before this request returns
+      // disposes the controller and setState throws. The catch below used to
+      // swallow that as a JSON error, hiding it and losing the admin flag.
+      if (!mounted) return;
+      final hasAdmin = currentProfile.roles.contains('Admin');
+      setState(() => isAdmin = hasAdmin);
+    } catch (e, s) {
+      // Keep the stack trace and name the real operation: e.toString() alone
+      // reported a setState-after-dispose as 'Profile JSON ERROR'.
+      Logs().e('Failed to load METAL member profile for $userID', e, s);
+    }
   }
 
   final Set<String> expandedEventIds = {};
@@ -515,6 +665,9 @@ class ChatController extends State<ChatPageWithRoom>
   Future<void>? loadTimelineFuture;
 
   Future<void> _getTimeline({String? eventContextId}) async {
+    // METAL: a new timeline resets the history guard.
+    _lastHistoryLength = 0;
+    _noMoreHistory = false;
     final matrix = Matrix.of(context);
     await matrix.client.roomsLoading;
     await matrix.client.accountDataLoading;
@@ -681,19 +834,107 @@ class ChatController extends State<ChatPageWithRoom>
   }
 
   Future<void> sendFileAction({FileType type = FileType.any}) async {
-    final files = await selectFiles(context, allowMultiple: true, type: type);
-    if (files.isEmpty) return;
-    if (!mounted) return;
-    await showAdaptiveDialog(
-      context: context,
-      builder: (c) => SendFileDialog(
-        files: files,
-        room: room,
-        outerContext: context,
-        threadRootEventId: activeThreadId,
-        threadLastEventId: threadLastEventId,
-      ),
-    );
+    // METAL: mobile gallery picks go through ImagePicker, the dialog opens
+    // after the picker's frame, and errors show a snackbar.
+    try {
+      Logs().d('sendFileAction: Starting file selection, type: $type');
+
+      var files = <XFile>[];
+
+      // Workaround: on mobile, file_picker's gallery path (ACTION_GET_CONTENT)
+      // trampolines through DocumentsUI and can silently return no file, so
+      // use ImagePicker directly for gallery images and videos — it uses the
+      // modern Android Photo Picker (enabled in main.dart) and is the same
+      // call the working camera actions use. Other types/platforms go through
+      // selectFiles/file_picker.
+      final isMobile = PlatformInfos.isAndroid || PlatformInfos.isIOS;
+      if (type == FileType.image && isMobile) {
+        // The loading dialog covers the wait while iOS downloads an
+        // iCloud-only photo ("Optimize iPhone Storage") inside pickImage.
+        final result = await showFutureLoadingDialog(
+          context: context,
+          future: () => ImagePicker().pickImage(source: ImageSource.gallery),
+        );
+        final file = result.result;
+        if (!mounted) return;
+        if (file != null) {
+          files = [file];
+        } else {
+          return;
+        }
+      } else if (type == FileType.video && isMobile) {
+        final result = await showFutureLoadingDialog(
+          context: context,
+          future: () => ImagePicker().pickVideo(source: ImageSource.gallery),
+        );
+        final file = result.result;
+        if (!mounted) return;
+        if (file != null) {
+          files = [file];
+        } else {
+          return;
+        }
+      } else {
+        files = await selectFiles(context, allowMultiple: true, type: type);
+      }
+
+      if (!mounted) return;
+      if (files.isEmpty) return;
+
+      // Use post-frame callback to ensure context is stable after file picker closes
+      // This is especially important on Windows where the file picker is modal
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        try {
+          if (!mounted) {
+            Logs().w(
+              'sendFileAction: Widget not mounted in post-frame callback',
+            );
+            return;
+          }
+          await showAdaptiveDialog(
+            context: context,
+            builder: (c) => SendFileDialog(
+              files: files,
+              room: room,
+              outerContext: context,
+              threadRootEventId: activeThreadId,
+              threadLastEventId: threadLastEventId,
+            ),
+          );
+          Logs().d('sendFileAction: Dialog closed');
+        } catch (e, s) {
+          Logs().e('sendFileAction: Error in post-frame callback', e, s);
+          // Safely check mounted and show error message
+          try {
+            if (mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text('Error showing dialog: $e'),
+                  duration: const Duration(seconds: 5),
+                ),
+              );
+            }
+          } catch (_) {
+            // If even showing the error fails, log it and continue
+            Logs().e('sendFileAction: Failed to show error message', e);
+          }
+        }
+      });
+      // addPostFrameCallback does not itself request a frame, and after
+      // returning from the native picker none may be pending — which left
+      // the dialog invisible until the next touch/scroll forced a frame.
+      WidgetsBinding.instance.scheduleFrame();
+    } catch (e, s) {
+      Logs().e('sendFileAction: Error selecting files', e, s);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error selecting files: $e'),
+            duration: const Duration(seconds: 5),
+          ),
+        );
+      }
+    }
   }
 
   Future<void> sendImageFromClipBoard(Uint8List? image) async {
@@ -1091,6 +1332,8 @@ class ChatController extends State<ChatPageWithRoom>
 
   Future<void> forwardEventsAction() async {
     if (selectedEvents.isEmpty) return;
+    // METAL: forward in a sized dialog that re-provides Matrix to the picker.
+    final matrixWidget = Matrix.of(context);
     final timeline = this.timeline;
     if (timeline == null) return;
 
@@ -1098,12 +1341,27 @@ class ChatController extends State<ChatPageWithRoom>
       selectedEvents,
     ).map((event) => event.getDisplayEvent(timeline)).toList();
 
-    await showScaffoldDialog(
+    await showDialog(
       context: context,
-      builder: (context) => ShareScaffoldDialog(
-        items: forwardEvents
-            .map((event) => ContentShareItem(event.content.copy()))
-            .toList(),
+      useRootNavigator: false,
+      builder: (dialogContext) => Dialog(
+        insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 600, maxHeight: 800),
+          child: Matrix(
+            clients: matrixWidget.widget.clients,
+            store: matrixWidget.store,
+            child: Builder(
+              builder: (matrixContext) => ShareScaffoldDialog(
+                items: forwardEvents
+                    .map((event) => ContentShareItem(event.content.copy()))
+                    .toList(),
+              ),
+            ),
+          ),
+        ),
       ),
     );
     if (!mounted) return;

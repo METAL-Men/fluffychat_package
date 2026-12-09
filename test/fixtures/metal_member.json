@@ -1,0 +1,11 @@
+{
+  "email": "jdoe@example.com",
+  "phone": "+1 555 0100",
+  "shortBio": "Invented member used only in tests.",
+  "interest": "Sailing, woodworking",
+  "linkedin": "https://www.linkedin.com/in/jdoe-example",
+  "city": "Springfield",
+  "state": "Oregon",
+  "country": "United States",
+  "roles": ["Member", "Group Leader"]
+}

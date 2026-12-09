@@ -3,11 +3,11 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import 'package:fluffychat/config/app_config.dart';
+// METAL: no imports of config/app_config.dart and
+// utils/beautify_string_extension.dart (only the hidden rows used them).
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-import 'package:fluffychat/utils/beautify_string_extension.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/widgets/app_lock.dart';
 import 'package:fluffychat/widgets/layouts/max_width_body.dart';
@@ -28,9 +28,12 @@ class SettingsSecurityView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // METAL: the public key row is hidden, so its key is not read.
+    /*
     final client = Matrix.of(context).client;
     final publicMasterKey =
         client.userDeviceKeys[client.userID]?.masterKey?.publicKey;
+    */
 
     return Scaffold(
       appBar: AppBar(
@@ -129,6 +132,8 @@ class SettingsSecurityView extends StatelessWidget {
                     ],
                   ],
 
+                  // METAL: no key-sharing setting (encryption is off).
+                  /*
                   Divider(color: theme.dividerColor),
                   ListTile(
                     title: Text(
@@ -166,6 +171,7 @@ class SettingsSecurityView extends StatelessWidget {
                       ),
                     ),
                   ),
+                  */
                   Divider(color: theme.dividerColor),
                   ListTile(
                     title: Text(
@@ -176,6 +182,8 @@ class SettingsSecurityView extends StatelessWidget {
                       ),
                     ),
                   ),
+                  // METAL: no public key or device key rows.
+                  /*
                   if (publicMasterKey != null)
                     ListTile(
                       title: Text(L10n.of(context).yourPublicKey),
@@ -193,14 +201,16 @@ class SettingsSecurityView extends StatelessWidget {
                       style: const TextStyle(fontFamily: 'RobotoMono'),
                     ),
                   ),
+                  */
                   if (capabilities?.mChangePassword?.enabled != false ||
                       error != null)
                     ListTile(
                       leading: const Icon(Icons.password_outlined),
                       trailing: const Icon(Icons.chevron_right_outlined),
                       title: Text(L10n.of(context).changePassword),
-                      onTap: () =>
-                          context.go('/rooms/settings/security/password'),
+                      // METAL: the Auth0 reset link, not Matrix's password
+                      // form.
+                      onTap: controller.openResetPasswordLink,
                     ),
                   Divider(color: theme.dividerColor),
                   ListTile(
@@ -232,6 +242,8 @@ class SettingsSecurityView extends StatelessWidget {
 }
 
 extension on ShareKeysWith {
+  // METAL: only the hidden key-sharing setting uses this.
+  // ignore: unused_element
   String localized(L10n l10n) {
     switch (this) {
       case ShareKeysWith.all:

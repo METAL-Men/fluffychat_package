@@ -7,6 +7,7 @@ import 'package:collection/collection.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/metal/utils/metal_utils.dart'; // METAL
 import 'package:fluffychat/pages/chat/chat.dart';
 import 'package:fluffychat/pages/chat/encrpytion_info.dart';
 import 'package:fluffychat/pages/chat/events/message.dart';
@@ -41,9 +42,14 @@ class ChatEventList extends StatelessWidget {
 
     final horizontalPadding = FluffyThemes.isColumnMode(context) ? 8.0 : 0.0;
 
-    final events = timeline.events.filterByVisibleInGui(
+    // METAL: also drop the event types METAL hides from the timeline.
+    final hiddenEvents = MetalUtils.getListOfEventsToHide();
+    var events = timeline.events.filterByVisibleInGui(
       threadId: controller.activeThreadId,
     );
+    events = events
+        .where((event) => !hiddenEvents.contains(event.type))
+        .toList();
 
     // create a map of eventId --> index to greatly improve performance of
     // ListView's findChildIndexCallback

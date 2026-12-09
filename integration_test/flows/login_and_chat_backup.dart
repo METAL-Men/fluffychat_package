@@ -49,6 +49,9 @@ extension on FluffyChatTester {
     // Restore with passphrase:
     await ensureLoggedIn();
 
+    // METAL: no "Reset passphrase" step. METAL's settings have no Chat backup
+    // switch (encryption is off), so the reset cannot be reached from there.
+    /*
     // Reset passphrase
     await tapOn(Key('accounts_and_settings_buttons'));
     await tapOn('Settings');
@@ -60,5 +63,6 @@ extension on FluffyChatTester {
     await waitFor('You are ready to start!');
     await tapOn('Continue');
     AuthFlows.userPassphrases[user1Name] = passphrase1;
+    */
   }
 }

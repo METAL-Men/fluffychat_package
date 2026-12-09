@@ -3,7 +3,10 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'package:collection/collection.dart'; // METAL
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/metal/utils/room_name_resolver.dart'; // METAL
+import 'package:fluffychat/metal/utils/show_matrix_dialog.dart'; // METAL
 import 'package:fluffychat/utils/fluffy_share.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_text_input_dialog.dart';
@@ -72,7 +75,8 @@ class PublicRoomDialog extends StatelessWidget {
         !client.getRoomById(result.result!)!.isSpace) {
       context.go('/rooms/$roomId');
     } else {
-      context.go('/rooms?spaceId=$roomId');
+      // METAL: push, so that back returns from the space.
+      context.push('/rooms?spaceId=$roomId');
     }
     return;
   }
@@ -83,14 +87,80 @@ class PublicRoomDialog extends StatelessWidget {
     final l10n = L10n.of(context);
     final chunk = this.chunk;
     if (chunk != null) return chunk;
-    final query = await Matrix.of(context).client.queryPublicRooms(
-      server: roomAlias!.domain,
-      filter: PublicRoomQueryFilter(genericSearchTerm: roomAlias),
-    );
-    if (!query.chunk.any(_testRoom)) {
-      throw (l10n.noRoomsFound);
+    // METAL: a room id is looked up in the server's public-room list by id;
+    // upstream only searches by alias. From here to the end of the method.
+    final roomAlias = this.roomAlias;
+    final client = Matrix.of(context).client;
+    if (roomAlias != null && roomAlias.startsWith('!')) {
+      try {
+        final serverDomain = roomAlias.split(':').last;
+        final query = await client.queryPublicRooms(
+          server: serverDomain,
+          limit: 50,
+        );
+
+        // Find the room by room ID
+        final foundRoom = query.chunk.firstWhereOrNull(
+          (chunk) => chunk.roomId == roomAlias,
+        );
+
+        if (foundRoom != null) {
+          return foundRoom;
+        } else {
+          Logs().w('Room not found in public rooms results');
+        }
+      } catch (e) {
+        Logs().w('Failed to search for room ID: $e');
+      }
     }
-    return query.chunk.firstWhere(_testRoom);
+
+    // For room aliases, use the original logic
+    if (roomAlias != null && roomAlias.startsWith('#')) {
+      try {
+        final query = await client.queryPublicRooms(
+          server: roomAlias.domain,
+          filter: PublicRoomQueryFilter(genericSearchTerm: roomAlias),
+        );
+        if (!query.chunk.any(_testRoom)) {
+          throw (l10n.noRoomsFound);
+        }
+        return query.chunk.firstWhere(_testRoom);
+      } catch (e) {
+        Logs().w('Failed to search for room alias: $e');
+        throw (l10n.noRoomsFound);
+      }
+    }
+    throw (l10n.noRoomsFound);
+  }
+
+  // METAL: the name shown at the top of the dialog: from the public-room
+  // list if it has one, otherwise from RoomNameResolver.
+  Future<String> _getRoomDisplayName(BuildContext context) async {
+    final client = Matrix.of(context).client;
+    // If we already have a chunk with a name, use it
+    final chunkName = chunk?.name;
+    if (chunkName != null) return chunkName;
+
+    // If we have a room alias, try to get the room name from it
+    if (roomAlias != null) {
+      try {
+        final foundChunk = await _search(context);
+        final foundName = foundChunk.name;
+        if (foundName != null) return foundName;
+      } catch (e) {
+        Logs().w('Search failed for room alias: $e');
+        // Search failed, continue to fallback
+      }
+    }
+
+    // For room IDs (either from chunk or roomAlias), use the centralized resolver
+    final roomId = chunk?.roomId ?? roomAlias;
+    if (roomId != null && (roomId.startsWith('!') || roomId.startsWith('#'))) {
+      return RoomNameResolver.resolveRoomName(roomId, client);
+    }
+
+    // Fallback to original logic
+    return chunk?.name ?? roomAlias?.localpart ?? chunk?.roomId ?? 'Unknown';
   }
 
   @override
@@ -120,10 +190,13 @@ class PublicRoomDialog extends StatelessWidget {
                     children: [
                       Avatar(
                         mxContent: avatar,
-                        name: profile?.name ?? roomLink,
+                        // METAL: never null.
+                        name: profile?.name ?? roomLink ?? 'Unknown',
                         size: Avatar.defaultSize * 1.5,
                         onTap: avatar != null
-                            ? () => showDialog(
+                            // METAL: showMatrixDialog keeps Matrix above
+                            // the viewer.
+                            ? () => showMatrixDialog(
                                 context: context,
                                 builder: (_) => MxcImageViewer(avatar),
                               )
@@ -133,14 +206,21 @@ class PublicRoomDialog extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: .start,
                           children: [
-                            Text(
-                              profile?.name ??
-                                  roomLink ??
-                                  profile?.roomId ??
-                                  ' - ',
-                              maxLines: 1,
-                              overflow: .ellipsis,
-                              style: TextStyle(fontSize: 16),
+                            // METAL: the room's name once it is resolved
+                            // (_getRoomDisplayName); upstream's text until
+                            // then.
+                            FutureBuilder<String>(
+                              future: _getRoomDisplayName(context),
+                              builder: (context, nameSnapshot) => Text(
+                                nameSnapshot.data ??
+                                    profile?.name ??
+                                    roomLink ??
+                                    profile?.roomId ??
+                                    ' - ',
+                                maxLines: 1,
+                                overflow: .ellipsis,
+                                style: TextStyle(fontSize: 16),
+                              ),
                             ),
                             const SizedBox(height: 8),
                             if (roomLink != null)
@@ -285,11 +365,13 @@ class PublicRoomDialog extends StatelessWidget {
                   AdaptiveDialogInkWell(
                     onTap: () => _joinRoom(context),
                     child: Text(
+                      // METAL: "Knock" unless the member has joined;
+                      // upstream: unless the client knows the room at all.
                       chunk?.joinRule == 'knock' &&
-                              Matrix.of(
-                                    context,
-                                  ).client.getRoomById(chunk!.roomId) ==
-                                  null
+                              (Matrix.of(context).client
+                                      .getRoomById(chunk!.roomId)
+                                      ?.membership !=
+                                  Membership.join)
                           ? L10n.of(context).knock
                           : chunk?.roomType == 'm.space'
                           ? L10n.of(context).joinSpace

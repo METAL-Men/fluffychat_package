@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2025-Present METAL Men LLC
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import 'bootstrap_config.dart';
 
 class GlobalConfig {
@@ -29,9 +33,4 @@ class GlobalConfig {
   static bool get isPackage => _isPackage;
 
   // You can add more configuration getters and setters here as needed
-}
-
-// Extension method for easy asset path resolution
-extension AssetPathResolution on String {
-  String get resolveAssetPath => GlobalConfig.resolveAssetPath(this);
 }

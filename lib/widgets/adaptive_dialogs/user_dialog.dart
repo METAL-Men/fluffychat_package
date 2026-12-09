@@ -3,8 +3,12 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'package:fluffychat/config/app_config.dart'; // METAL
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/metal/utils/metal_utils.dart'; // METAL
+import 'package:fluffychat/metal/utils/show_matrix_dialog.dart'; // METAL
+import 'package:fluffychat/metal/widgets/metal_member_builder.dart'; // METAL
 import 'package:fluffychat/utils/date_time_extension.dart';
 import 'package:fluffychat/utils/fluffy_share.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/adaptive_dialog_action.dart';
@@ -26,13 +30,15 @@ import '../mxc_image_viewer.dart';
 // ignore: unused_import
 
 class UserDialog extends StatelessWidget {
+  // METAL: opened with showMatrixDialog, which keeps Matrix above the dialog.
+  // Upstream's showAdaptiveDialog opens it above Matrix where the navigator is
+  // above Matrix, and the dialog throws ProviderNotFoundException<MatrixState>.
   static Future<void> show({
     required BuildContext context,
     required Profile profile,
     bool noProfileWarning = false,
-  }) => showAdaptiveDialog(
+  }) => showMatrixDialog(
     context: context,
-    barrierDismissible: true,
     builder: (context) =>
         UserDialog(profile, noProfileWarning: noProfileWarning),
   );
@@ -244,6 +250,19 @@ class UserDialog extends StatelessWidget {
                   ),
                 ],
               ),
+              // METAL: the member's METAL details (bio, interest, e-mail,
+              // phone, LinkedIn, location), from the METAL backend.
+              Flexible(
+                child: MetalMemberBuilder(
+                  userId: profile.userId,
+                  builder: (context, metalMember) => SingleChildScrollView(
+                    child: MetalUtils.getMemberInfoAsListofTiles(
+                      context,
+                      metalMember,
+                    ),
+                  ),
+                ),
+              ),
               AdaptiveDialogInkWell(
                 onTap: client.userID == profile.userId
                     ? null
@@ -251,7 +270,11 @@ class UserDialog extends StatelessWidget {
                         final router = GoRouter.of(context);
                         final roomIdResult = await showFutureLoadingDialog(
                           context: context,
-                          future: () => client.startDirectChat(profile.userId),
+                          // METAL: encrypted only if encryption is on.
+                          future: () => client.startDirectChat(
+                            profile.userId,
+                            enableEncryption: AppConfig.canEncrypt,
+                          ),
                         );
                         final roomId = roomIdResult.result;
                         if (roomId == null) return;

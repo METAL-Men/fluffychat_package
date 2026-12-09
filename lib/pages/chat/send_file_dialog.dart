@@ -281,6 +281,7 @@ class SendFileDialogState extends State<SendFileDialog> {
                                             child: Icon(
                                               Icons.broken_image_outlined,
                                               size: 64,
+                                              color: Colors.white54, // METAL
                                             ),
                                           ),
                                         );
