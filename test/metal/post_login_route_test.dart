@@ -122,8 +122,10 @@ void main() {
     final client = (await tester.runAsync(Matrix.of(context).getLoginClient))!;
     expect(client, same(loggedOut));
 
-    FluffyChatApp.router.go(metalPostLoginRoute());
-    await pumpWithRequests(tester, rounds: 1);
-    expect(location().path, AppConfig.defaultRoutePath);
+    // Logging in must not make Matrix navigate: the page that logged in does.
+    expect(location().path, '/');
+    loggedOut.onLoginStateChanged.add(LoginState.loggedIn);
+    await pumpWithRequests(tester);
+    expect(location().path, '/');
   });
 }
