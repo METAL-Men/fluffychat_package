@@ -173,8 +173,8 @@ done
 # the clients' events (logout, UIA, key verification, push) are handled twice.
 # A construction counts as passive if `listensToClients: false` appears within
 # its next 8 lines (the arguments come before `child:`).
-bad=$(grep -rnE '(^|[^A-Za-z0-9_.])Matrix\(' lib --include=*.dart | tr -d ''   | grep -vE '^lib/(widgets/fluffy_chat_app|widgets/matrix)\.dart:' | while IFS=: read -r f n _; do
-    sed -n "${n},$((n + 8))p" "$f" | tr -d '' | grep -q 'listensToClients: false' || echo "$f:$n"
+bad=$(grep -rnE '(^|[^A-Za-z0-9_.])Matrix\(' lib --include=*.dart | tr -d '\r'   | grep -vE '^lib/(widgets/fluffy_chat_app|widgets/matrix)\.dart:' | while IFS=: read -r f n _; do
+    sed -n "${n},$((n + 8))p" "$f" | tr -d '\r' | grep -q 'listensToClients: false' || echo "$f:$n"
   done || true)
 if [ -z "$bad" ]; then ok "Matrix constructions outside FluffyChatApp are passive"
 else fail "Matrix constructions outside FluffyChatApp are passive" "add listensToClients: false:
