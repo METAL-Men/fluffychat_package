@@ -154,6 +154,8 @@ class _ShareScaffoldDialogState extends State<ShareScaffoldDialog> {
       return Matrix(
         clients: widget.clients!,
         store: widget.store!,
+        // METAL: passive; the app's own Matrix handles the clients.
+        listensToClients: false,
         child: Builder(
           builder: (context) {
             final matrix = Matrix.of(context);

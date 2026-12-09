@@ -4,49 +4,63 @@
 
 // METAL Connect starts with two `Matrix` widgets (see app_matrix_test.dart).
 // The outer one, from `metalAppShell`, exists so dialogs opened on
-// FluffyChatApp's outer Navigator find `Matrix.of(context)`. It must not also
-// register everything the app's own `Matrix` registers, or every client event
-// is handled twice.
+// FluffyChatApp's outer Navigator find `Matrix.of(context)`. METAL's dialog
+// wrappers build a `Matrix` for the dialog's lifetime for the same reason.
+// None of these may also register everything the app's own `Matrix`
+// registers, or every client event is handled twice.
 
 import 'package:fluffychat/metal/metal_app_shell.dart';
+import 'package:fluffychat/metal/utils/show_matrix_dialog.dart';
 import 'package:fluffychat/widgets/fluffy_chat_app.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+// The package comes in through the fluffychat dependency.
+// ignore: depend_on_referenced_packages
+import 'package:matrix/matrix.dart';
 
 import '../../integration_test/utils/app_matrix.dart';
 import '../helpers/fake_client.dart';
 import '../helpers/pump_matrix.dart';
 
+const _pageKey = ValueKey('outer_matrix_page');
+
+/// Pumps the tree METAL Connect starts with, as main.dart does: one clients
+/// list shared by `metalAppShell` and `FluffyChatApp`.
+Future<Client> _pumpApp(WidgetTester tester) async {
+  final client = await pumpLoggedInClient(tester);
+  final store = await initFakeAppSettings();
+  final clients = [client];
+  await tester.pumpWidget(
+    metalAppShell(
+      clients: clients,
+      store: store,
+      router: FluffyChatApp.router,
+      app: FluffyChatApp(
+        clients: clients,
+        store: store,
+        appLockSettings: (pincode: null, useBiometrics: false),
+        testWidget: const SizedBox(key: _pageKey),
+      ),
+    ),
+  );
+  await pumpL10n(tester);
+  return client;
+}
+
 void main() {
   testWidgetsThenUnmount(
     "metalAppShell's outer Matrix registers no client subscriptions",
     (tester) async {
-      final client = await pumpLoggedInClient(tester);
-      final store = await initFakeAppSettings();
+      final client = await _pumpApp(tester);
 
-      await tester.pumpWidget(
-        metalAppShell(
-          clients: [client],
-          store: store,
-          router: FluffyChatApp.router,
-          app: FluffyChatApp(
-            clients: [client],
-            store: store,
-            appLockSettings: (pincode: null, useBiometrics: false),
-            testWidget: const SizedBox(),
-          ),
-        ),
-      );
-      await pumpL10n(tester);
-
-      final matrixFinder = find.byType(Matrix);
-      expect(matrixFinder, findsNWidgets(2));
+      expect(find.byType(Matrix), findsNWidgets(2));
       final inner = tester.state<MatrixState>(findAppMatrix());
       final outer = tester.state<MatrixState>(
-        matrixFinder.first == findAppMatrix().first
-            ? matrixFinder.last
-            : matrixFinder.first,
+        find.ancestor(
+          of: find.byType(FluffyChatApp),
+          matching: find.byType(Matrix),
+        ),
       );
       expect(outer, isNot(same(inner)));
 
@@ -56,7 +70,9 @@ void main() {
       expect(inner.onLogoutSub, contains(client.clientName));
       expect(inner.onUiaRequest, contains(client.clientName));
 
-      // The outer one only provides MatrixState to dialogs.
+      // The outer one only provides MatrixState to dialogs. The first four
+      // maps are what fail before the fix; onNotification and backgroundPush
+      // are empty on a desktop host regardless (no web, no mobile).
       expect(outer.onRoomKeyRequestSub, isEmpty);
       expect(outer.onKeyVerificationRequestSub, isEmpty);
       expect(outer.onLogoutSub, isEmpty);
@@ -68,7 +84,39 @@ void main() {
       // What dialogs read from it still works.
       expect(outer.client, same(client));
       expect(outer.widget.clients, [client]);
-      expect(outer.store, same(store));
+      expect(outer.store, same(inner.store));
+    },
+  );
+
+  testWidgetsThenUnmount(
+    "showMatrixDialog's Matrix registers no client subscriptions",
+    (tester) async {
+      final client = await _pumpApp(tester);
+      const dialogKey = ValueKey('outer_matrix_dialog');
+
+      // ignore: unawaited_futures
+      showMatrixDialog<void>(
+        context: tester.element(find.byKey(_pageKey)),
+        builder: (_) => const SizedBox(key: dialogKey),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byKey(dialogKey), findsOneWidget);
+
+      final dialogMatrix = tester.state<MatrixState>(
+        find
+            .ancestor(of: find.byKey(dialogKey), matching: find.byType(Matrix))
+            .first,
+      );
+      final inner = tester.state<MatrixState>(findAppMatrix().first);
+      expect(dialogMatrix, isNot(same(inner)));
+
+      expect(inner.onLogoutSub, contains(client.clientName));
+      expect(dialogMatrix.onRoomKeyRequestSub, isEmpty);
+      expect(dialogMatrix.onKeyVerificationRequestSub, isEmpty);
+      expect(dialogMatrix.onLogoutSub, isEmpty);
+      expect(dialogMatrix.onUiaRequest, isEmpty);
+      expect(dialogMatrix.client, same(client));
     },
   );
 }

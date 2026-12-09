@@ -18,6 +18,7 @@ Future<T?> showMatrixDialog<T>({
     builder: (dialogContext) => Matrix(
       clients: matrixWidget.widget.clients,
       store: matrixWidget.store,
+      listensToClients: false,
       child: Builder(builder: (matrixContext) => builder(matrixContext)),
     ),
   );

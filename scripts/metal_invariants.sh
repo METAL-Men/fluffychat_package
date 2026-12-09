@@ -168,4 +168,16 @@ for f in lib/pages/login/login.dart lib/utils/sign_in_flows/check_homeserver.dar
   check_code_has "post-login route: $(basename "$f") uses metalPostLoginRoute" "$f" "metalPostLoginRoute()"
 done
 
+# Only FluffyChatApp's own Matrix listens to the clients. Every other Matrix
+# construction (the metalAppShell outer one, dialog wrappers) is passive, or
+# the clients' events (logout, UIA, key verification, push) are handled twice.
+# A construction counts as passive if `listensToClients: false` appears within
+# its next 8 lines (the arguments come before `child:`).
+bad=$(grep -rnE '(^|[^A-Za-z0-9_.])Matrix\(' lib --include=*.dart | tr -d ''   | grep -vE '^lib/(widgets/fluffy_chat_app|widgets/matrix)\.dart:' | while IFS=: read -r f n _; do
+    sed -n "${n},$((n + 8))p" "$f" | tr -d '' | grep -q 'listensToClients: false' || echo "$f:$n"
+  done || true)
+if [ -z "$bad" ]; then ok "Matrix constructions outside FluffyChatApp are passive"
+else fail "Matrix constructions outside FluffyChatApp are passive" "add listensToClients: false:
+$bad"; fi
+
 exit $FAILED

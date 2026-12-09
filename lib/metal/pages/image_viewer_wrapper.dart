@@ -29,6 +29,7 @@ class ImageViewerWrapper extends StatelessWidget {
     return Matrix(
       clients: matrixWidget.widget.clients,
       store: matrixWidget.store,
+      listensToClients: false,
       child: Builder(
         builder: (matrixContext) =>
             ImageViewer(event, outerContext: outerContext, timeline: timeline),

@@ -67,6 +67,8 @@ class _MessageContentState extends State<MessageContent> {
       builder: (_) => Matrix(
         clients: matrixWidget.widget.clients,
         store: matrixWidget.store,
+        // METAL: passive; the app's own Matrix handles the clients.
+        listensToClients: false,
         child: ImageViewerWrapper(
           widget.event,
           timeline: widget.timeline,

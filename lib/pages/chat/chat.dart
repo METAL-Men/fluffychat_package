@@ -1474,6 +1474,8 @@ class ChatController extends State<ChatPageWithRoom>
           child: Matrix(
             clients: matrixWidget.widget.clients,
             store: matrixWidget.store,
+            // METAL: passive; the app's own Matrix handles the clients.
+            listensToClients: false,
             child: Builder(
               builder: (matrixContext) => ShareScaffoldDialog(
                 items: forwardEvents

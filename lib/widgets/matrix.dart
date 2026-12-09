@@ -232,6 +232,8 @@ class MatrixState extends State<Matrix> {
   AppLifecycleState? _lifecycleState;
 
   void _registerSubs(String name) {
+    // METAL: a passive Matrix (see Matrix.listensToClients) never subscribes.
+    if (!widget.listensToClients) return;
     final c = getClientByName(name);
     if (c == null) {
       Logs().w(

@@ -45,6 +45,7 @@ class _RoomSelectionDialogState extends State<RoomSelectionDialog> {
     return Matrix(
       clients: widget.clients,
       store: widget.store,
+      listensToClients: false,
       child: Builder(
         builder: (matrixContext) {
           final client = Matrix.of(matrixContext).client;
