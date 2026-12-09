@@ -13,7 +13,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
-// METAL: member profile (admin flag) and room lookup helpers.
+// METAL: member profile and room lookup helpers.
 import 'package:fluffychat/metal/utils/metal_utils.dart';
 import 'package:fluffychat/pages/chat/chat_view.dart';
 import 'package:fluffychat/pages/chat/event_info_dialog.dart';

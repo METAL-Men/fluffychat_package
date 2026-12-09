@@ -29,8 +29,8 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-import '../config/app_config.dart';
 import '../config/setting_keys.dart';
+import '../metal/utils/post_login_route.dart';
 import '../pages/key_verification/key_verification_dialog.dart';
 import '../utils/account_bundles.dart';
 import '../utils/background_push.dart';
@@ -171,9 +171,7 @@ class MatrixState extends State<Matrix> {
                 // here, and METAL Connect's route table only skips that screen
                 // on web, so mobile members saw "Set up chat backup" after
                 // every login. /backup stays reachable from Settings.
-                FluffyChatApp.router.go(
-                  AppConfig.canEncrypt ? '/backup' : AppConfig.defaultRoutePath,
-                );
+                FluffyChatApp.router.go(metalPostLoginRoute());
               });
     if (widget.clients.isEmpty) widget.clients.add(candidate);
     return candidate;

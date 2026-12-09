@@ -156,4 +156,15 @@ check_has "canEncrypt = false" "$AC" "canEncrypt = false"
 check_code_has "CHAT-11 Encryption menu entry behind canEncrypt"   lib/widgets/chat_settings_popup_menu.dart "if (AppConfig.canEncrypt)"
 check_code_has "CHAT-25 DM from the member dialog follows canEncrypt"   lib/widgets/adaptive_dialogs/user_dialog.dart "enableEncryption: AppConfig.canEncrypt,"
 
+# Post-login route: with encryption off, no login path may go to /backup
+# (the "Set up chat backup" screen). Every one goes through
+# metalPostLoginRoute(); only the route table and Settings use '/backup'.
+bad=$(grep -rnE "(go|push)\('/backup'" lib --include=*.dart | tr -d ''   | grep -vE '^lib/(config/routes\.dart|pages/settings/|metal/utils/post_login_route\.dart)' || true)
+if [ -z "$bad" ]; then ok "post-login route: no direct go('/backup')"
+else fail "post-login route: no direct go('/backup')" "use metalPostLoginRoute():
+$bad"; fi
+for f in lib/pages/login/login.dart lib/utils/sign_in_flows/check_homeserver.dart lib/pages/intro/intro_page_presenter.dart lib/widgets/matrix.dart; do
+  check_code_has "post-login route: $(basename "$f") uses metalPostLoginRoute" "$f" "metalPostLoginRoute()"
+done
+
 exit $FAILED

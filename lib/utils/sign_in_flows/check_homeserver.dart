@@ -5,6 +5,7 @@
 
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/metal/utils/post_login_route.dart';
 import 'package:fluffychat/pages/sign_in/view_model/model/public_homeserver_data.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
@@ -78,7 +79,8 @@ Future<void> connectToHomeserverFlow(
 
     if (context.mounted) {
       setState(AsyncSnapshot.withData(ConnectionState.done, true));
-      context.go('/backup');
+      // METAL: no chat backup screen while encryption is off; see metalPostLoginRoute.
+      context.go(metalPostLoginRoute());
     }
   } catch (e, s) {
     Logs().w('Unable to login', e, s);
