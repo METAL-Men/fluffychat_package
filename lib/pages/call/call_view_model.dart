@@ -9,6 +9,7 @@ import 'dart:math';
 
 import 'package:collection/collection.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/metal/utils/incoming_call_gate.dart';
 import 'package:fluffychat/utils/call_kit_params.dart';
 import 'package:fluffychat/utils/error_reporter.dart';
 import 'package:fluffychat/utils/matrix_live_kit_calls/call_keys_event_content.dart';
@@ -388,7 +389,9 @@ class CallViewModel extends ValueNotifier<CallViewModelState> {
       });
       startTime = DateTime.now();
 
-      if (PlatformInfos.isMobile) {
+      // METAL: callkit's startCall needs the phoneCall foreground service,
+      // whose permission the app manifest removes while calls are off.
+      if (PlatformInfos.isMobile && kMetalCallsPermissionsPresent) {
         final activeCalls = await FlutterCallkitIncoming.activeCalls();
         callKitId = activeCalls
             .firstWhereOrNull(

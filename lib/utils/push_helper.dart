@@ -184,7 +184,6 @@ Future<void> _tryPushHelper(
     // rtc-notification body is not a readable chat message.
     if (metalShouldShowIncomingCall(
       isRingNotification: isRingNotification,
-      isMobile: PlatformInfos.isMobile,
       callsAvailable: await metalCallsAvailable(client),
     )) {
       _showIncomingCall(event, l10n);

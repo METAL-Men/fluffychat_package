@@ -219,7 +219,9 @@ class ChatView extends StatelessWidget {
                         ],
                       ),
                   ] else if (!controller.room.isArchived) ...[
-                    if (hasActiveGroupCall)
+                    // METAL: no join button while calls are off; Accept/join
+                    // would start callkit's phoneCall foreground service.
+                    if (hasActiveGroupCall && controller.supportLiveKitCalls)
                       PulsatingWidget(
                         color: theme.colorScheme.error,
                         child: Padding(

@@ -13,6 +13,8 @@ import 'package:file_picker/file_picker.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+// METAL: static call switch and gate.
+import 'package:fluffychat/metal/utils/incoming_call_gate.dart';
 // METAL: member profile and room lookup helpers.
 import 'package:fluffychat/metal/utils/metal_utils.dart';
 import 'package:fluffychat/pages/chat/chat_view.dart';
@@ -604,8 +606,9 @@ class ChatController extends State<ChatPageWithRoom>
 
   Future<void> _checkMatrixRtcCallSupport() async {
     try {
-      final urls = await room.client.getLiveKitServiceUrls();
-      if (urls.isEmpty) return;
+      // METAL: static call switch AND the homeserver check, in one gate.
+      if (!await metalCallsAvailable(room.client)) return;
+      if (!mounted) return;
       setState(() {
         supportLiveKitCalls = true;
       });

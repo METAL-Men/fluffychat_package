@@ -187,4 +187,16 @@ check_code_has "CALLS-1 push_helper imports the incoming-call gate" lib/utils/pu
 check_code_has "CALLS-1 push_helper gates the ring on metalShouldShowIncomingCall" lib/utils/push_helper.dart "if (metalShouldShowIncomingCall("
 check_code_has "CALLS-1 push_helper asks metalCallsAvailable" lib/utils/push_helper.dart "callsAvailable: await metalCallsAvailable(client),"
 
+check_code_has "CALLS-2 switch ships off (flip only with the app manifest call permissions)" lib/metal/utils/incoming_call_gate.dart "const bool kMetalCallsPermissionsPresent = false;"
+check_code_has "CALLS-2 gate ANDs the switch" lib/metal/utils/incoming_call_gate.dart "if (!permissionsPresent) return false;"
+check_code_has "CALLS-2 call button uses the gate" lib/pages/chat/chat.dart "if (!await metalCallsAvailable(room.client)) return;"
+check_code_has "CALLS-2 join button gated on supportLiveKitCalls" lib/pages/chat/chat_view.dart "if (hasActiveGroupCall && controller.supportLiveKitCalls)"
+check_code_has "CALLS-2 callkit startCall guarded in call_view_model" lib/pages/call/call_view_model.dart "if (PlatformInfos.isMobile && kMetalCallsPermissionsPresent) {"
+check_code_has "CALLS-1 ring-ignored branch kept" lib/utils/push_helper.dart "Logs().i('Push helper: ring ignored, calls are off.');"
+# Only one place may start callkit's incoming-call UI, and only behind the gate.
+bad=$(grep -rnE "_showIncomingCall\(|FlutterCallkitIncoming\.(startCall|showCallkitIncoming)" lib --include=*.dart | tr -d ''   | grep -vE '^lib/(utils/push_helper|pages/call/call_view_model)\.dart:' || true)
+if [ -z "$bad" ]; then ok "CALLS-2 no other callkit entry point"
+else fail "CALLS-2 no other callkit entry point" "gate it on kMetalCallsPermissionsPresent:
+$bad"; fi
+
 exit $FAILED

@@ -3,34 +3,50 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:fluffychat/utils/matrix_live_kit_calls/matrix_live_kit_call.dart';
+// matrix comes in through the fluffychat dependency.
 // ignore: depend_on_referenced_packages
 import 'package:matrix/matrix.dart';
 
-/// METAL: whether a push notification may open the native incoming-call UI
-/// (flutter_callkit_incoming).
+/// METAL: the one static switch for calls.
 ///
-/// Calls are off in METAL Connect: the homeserver advertises no rtc_foci, so
-/// the chat page hides the call button. The app's Android manifest also
-/// removes the callkit plugin's call permissions, so showing the incoming-call
-/// UI would crash on Accept (startForeground with the phoneCall type).
+/// The METAL Connect app removes flutter_callkit_incoming's call permissions
+/// from its Android manifest (USE_FULL_SCREEN_INTENT,
+/// FOREGROUND_SERVICE_PHONE_CALL/CAMERA/MICROPHONE, MANAGE_OWN_CALLS) because
+/// Google Play only allows them for calling apps. Without them callkit's
+/// startForeground throws on Android 14+.
 ///
-/// [callsAvailable] must come from the same check the call button uses:
-/// `Client.getLiveKitServiceUrls()` returning a non-empty list.
-bool metalShouldShowIncomingCall({
-  required bool isRingNotification,
-  required bool isMobile,
-  required bool callsAvailable,
-}) => isRingNotification && isMobile && callsAvailable;
+/// Flip this to true ONLY together with re-adding those permissions to the
+/// app's manifest. While false, the call button, the join button, the
+/// incoming-call push and the callkit startCall path are all off, whatever
+/// the homeserver advertises.
+const bool kMetalCallsPermissionsPresent = false;
 
-/// Same gate as the chat page's call button. Any failure counts as "calls
-/// off": a missed incoming-call screen is harmless, a crash on Accept is not.
-Future<bool> metalCallsAvailable(Client client) async {
+/// METAL: whether calls are available: the permissions switch above AND the
+/// same homeserver check the call button always used (a non-empty
+/// `Client.getLiveKitServiceUrls()`). Any failure or timeout counts as "calls
+/// off": a missed call screen is harmless, a crash on Accept is not.
+///
+/// [loadUrls], [permissionsPresent] and [timeout] exist for tests.
+Future<bool> metalCallsAvailable(
+  Client client, {
+  Future<List<String>> Function()? loadUrls,
+  bool permissionsPresent = kMetalCallsPermissionsPresent,
+  Duration timeout = const Duration(seconds: 5),
+}) async {
+  if (!permissionsPresent) return false;
   try {
-    final urls = await client.getLiveKitServiceUrls().timeout(
-      const Duration(seconds: 5),
-    );
+    final urls = await (loadUrls?.call() ?? client.getLiveKitServiceUrls())
+        .timeout(timeout);
     return urls.isNotEmpty;
   } catch (_) {
     return false;
   }
 }
+
+/// METAL: whether a push notification may open the native incoming-call UI
+/// (flutter_callkit_incoming). [callsAvailable] comes from
+/// [metalCallsAvailable]. The mobile check stays at the call site.
+bool metalShouldShowIncomingCall({
+  required bool isRingNotification,
+  required bool callsAvailable,
+}) => isRingNotification && callsAvailable;
