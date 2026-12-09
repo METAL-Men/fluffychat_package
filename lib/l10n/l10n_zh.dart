@@ -9,6 +9,36 @@ class L10nZh extends L10n {
   L10nZh([String locale = 'zh']) : super(locale);
 
   @override
+  String get editImage => '编辑图片';
+
+  @override
+  String get rotateLeft => '左转';
+
+  @override
+  String get rotateRight => '右转';
+
+  @override
+  String get mirror => '镜像';
+
+  @override
+  String get save => '保存';
+
+  @override
+  String get draw => '绘制';
+
+  @override
+  String get undo => '撤销';
+
+  @override
+  String get clear => '清除';
+
+  @override
+  String get eraser => '擦除';
+
+  @override
+  String get crop => '裁剪';
+
+  @override
   String get repeatPassword => '重复输入密码';
 
   @override
@@ -50,6 +80,9 @@ class L10nZh extends L10n {
 
   @override
   String get account => '账户';
+
+  @override
+  String get accountsAndSettings => '账户和设置';
 
   @override
   String activatedEndToEndEncryption(String username) {
@@ -502,9 +535,6 @@ class L10nZh extends L10n {
   String get emoteKeyboardNoRecents => '最近使用过的表情会出现在这里...';
 
   @override
-  String get emoteSettings => '表情设置';
-
-  @override
   String get globalChatId => '全局聊天 ID';
 
   @override
@@ -512,9 +542,6 @@ class L10nZh extends L10n {
 
   @override
   String get accessAndVisibilityDescription => '谁可以加入此聊天以及怎样发现该聊天。';
-
-  @override
-  String get calls => '通话';
 
   @override
   String get customEmojisAndStickers => '自定义表情符号和贴纸';
@@ -672,7 +699,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get isTyping => '正在输入…';
+  String get isTyping => '正在输入';
 
   @override
   String joinedTheChat(String username) {
@@ -922,9 +949,6 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get directChat => '私聊';
-
-  @override
   String redactedByBecause(String username, String reason) {
     return '已被 $username 删除，原因：\"$reason\"';
   }
@@ -967,7 +991,15 @@ class L10nZh extends L10n {
   String get roomHasBeenUpgraded => '聊天室已升级';
 
   @override
+  String sendingFilesDoNotExit(int count) {
+    return '正发送 $count 个文件… 请不要退出！';
+  }
+
+  @override
   String get roomVersion => '聊天室版本';
+
+  @override
+  String get compressingVideo => '正在压缩视频…';
 
   @override
   String get saveFile => '保存文件';
@@ -1175,9 +1207,6 @@ class L10nZh extends L10n {
   String get verifyTitle => '验证其它账户';
 
   @override
-  String get videoCall => '视频通话';
-
-  @override
   String get visibilityOfTheChatHistory => '聊天记录的可见性';
 
   @override
@@ -1229,9 +1258,6 @@ class L10nZh extends L10n {
   String get youAreNoLongerParticipatingInThisChat => '你已不再参与此聊天';
 
   @override
-  String get youHaveBeenBannedFromThisChat => '你已被此聊天封禁';
-
-  @override
   String get yourPublicKey => '你的公钥';
 
   @override
@@ -1270,24 +1296,11 @@ class L10nZh extends L10n {
   String get emojis => '表情符号';
 
   @override
-  String get placeCall => '发起通话';
-
-  @override
-  String get voiceCall => '语音通话';
-
-  @override
   String get unsupportedAndroidVersion => '不受支持的 Android 版本';
 
   @override
   String get unsupportedAndroidVersionLong =>
       '这个功能需要较新版本的 Android 系统。请检查更新或 Lineage OS 支持。';
-
-  @override
-  String get videoCallsBetaWarning =>
-      '请注意，视频通话目前处于测试阶段。它们可能不能像预期的那样工作，或者在所有平台上都不能工作。';
-
-  @override
-  String get experimentalVideoCalls => '实验性的视频通话';
 
   @override
   String get youRejectedTheInvitation => '你拒绝了邀请';
@@ -1371,15 +1384,6 @@ class L10nZh extends L10n {
   String get custom => '自定义';
 
   @override
-  String get foregroundServiceRunning => '此通知在前台服务运行时出现。';
-
-  @override
-  String get screenSharingTitle => '屏幕共享';
-
-  @override
-  String get screenSharingDetail => '你正在 FluffyChat 中共享屏幕';
-
-  @override
   String get whyIsThisMessageEncrypted => '为什么此消息不可读？';
 
   @override
@@ -1444,7 +1448,7 @@ class L10nZh extends L10n {
   String get reportErrorDescription => '😭 哦不。出了点差错。如果你愿意，可以向开发人员报告此错误。';
 
   @override
-  String get report => '报错';
+  String get report => '举报';
 
   @override
   String get setColorTheme => '设置主题颜色：';
@@ -1689,7 +1693,7 @@ class L10nZh extends L10n {
   String get noDatabaseEncryption => '数据库加密在此平台上不受支持';
 
   @override
-  String thereAreCountUsersBlocked(Object count) {
+  String thereAreCountUsersBlocked(num count) {
     return '目前有 $count 名用户被封禁。';
   }
 
@@ -1750,6 +1754,14 @@ class L10nZh extends L10n {
   String get changelog => '更新记录';
 
   @override
+  String updateAvailable(String version) {
+    return '有 $version 版更新可用';
+  }
+
+  @override
+  String get download => '下载';
+
+  @override
   String get sendCanceled => '发送被取消';
 
   @override
@@ -1760,9 +1772,6 @@ class L10nZh extends L10n {
 
   @override
   String get calculatingFileSize => '计算文件尺寸中…';
-
-  @override
-  String get sendingAttachment => '发送附件中…';
 
   @override
   String get oneOfYourDevicesIsNotVerified => '您设备中的一台未验证';
@@ -2516,6 +2525,149 @@ class L10nZh extends L10n {
     );
     return '转发 $_temp0？';
   }
+
+  @override
+  String get loadingMessages => '正在加载消息…';
+
+  @override
+  String get buildDoesNotSupportFirebase => '此版本不支持 firebase 云消息。';
+
+  @override
+  String get unableToRegisterDeviceForFirebase => '无法注册设备用于 firebase 云消息。';
+
+  @override
+  String get unifiedPushDistributors => 'Unified Push 分发程序：';
+
+  @override
+  String get doubleTapToReact => '轻按两次回应';
+
+  @override
+  String get doubleTapToReactDescription => '轻按消息两次进行回应而非选中文本';
+
+  @override
+  String get doubleTapReaction => '轻按两次回应';
+
+  @override
+  String get shareCrashReports => '分享崩溃报告';
+
+  @override
+  String get shareCrashReportsDescription => '自动与开发者分享崩溃报告？';
+
+  @override
+  String countActiveCallMembers(int count) {
+    return '$count 名活跃通话成员';
+  }
+
+  @override
+  String get enterCall => '进入通话';
+
+  @override
+  String get videoCallsBetaWarning => '视频通话是测试功能。可能有故障或意外行为。我们可以聆听您的反馈。';
+
+  @override
+  String get noDevicesFound => '未找到设备';
+
+  @override
+  String get incomingCall => '来电';
+
+  @override
+  String get videoCall => '视频通话';
+
+  @override
+  String get voiceCall => '音频通话';
+
+  @override
+  String get missedCall => '未接电话';
+
+  @override
+  String get callBack => '回呼';
+
+  @override
+  String get hangUp => '挂断';
+
+  @override
+  String get waitingForParticipant => '等待参与者…';
+
+  @override
+  String get decline => '拒绝';
+
+  @override
+  String get startCall => '开始通话';
+
+  @override
+  String get selectCamera => '选择相机';
+
+  @override
+  String get selectMicrophone => '选择麦克风';
+
+  @override
+  String get selectSpeaker => '选择扬声器';
+
+  @override
+  String get toggleMicrophone => '切换麦克风状态';
+
+  @override
+  String get toggleCamera => '切换相机状态';
+
+  @override
+  String get startScreensharing => '开始屏幕分享';
+
+  @override
+  String get stopScreensharing => '停止屏幕分享';
+
+  @override
+  String get raiseHand => '举手';
+
+  @override
+  String get stopRaiseHand => '停止举手';
+
+  @override
+  String get preferSpeaker => '偏好扬声器';
+
+  @override
+  String unexpectedErrorOccurded(String msg) {
+    return '不幸发生了意外错误：$msg';
+  }
+
+  @override
+  String incomingCallFrom(String user) {
+    return '$user 的来电';
+  }
+
+  @override
+  String serverRespondedWithError(String error) {
+    return '服务器回复了错误消息：$error';
+  }
+
+  @override
+  String get sharedLocation => '分享位置';
+
+  @override
+  String get pasteImage => '粘贴图片';
+
+  @override
+  String get noImageInClipboard => '剪贴板中无图片';
+
+  @override
+  String get doYouAlsoWantToBlock => '你还想封禁该用户吗？';
+
+  @override
+  String get declineAndBlock => '拒绝并封禁';
+
+  @override
+  String senderHasInvitedYouToTheChat(String sender, String nameOrAlias) {
+    return '$sender 已邀请你到名为 \'$nameOrAlias\' 的聊天。';
+  }
+
+  @override
+  String senderHasInvitedYouToTheSpace(String sender, String nameOrAlias) {
+    return '$sender 已邀请你到 \'$nameOrAlias\'空间。';
+  }
+
+  @override
+  String senderMessage(String sender, String message) {
+    return '$sender: $message';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3000,9 +3152,6 @@ class L10nZhHant extends L10nZh {
   String get emoteKeyboardNoRecents => '最近使用的表情將顯示在這裡...';
 
   @override
-  String get emoteSettings => '表情設定';
-
-  @override
   String get globalChatId => '全球聊天室 ID';
 
   @override
@@ -3010,9 +3159,6 @@ class L10nZhHant extends L10nZh {
 
   @override
   String get accessAndVisibilityDescription => '誰被允許加入此聊天室以及如何發現聊天室。';
-
-  @override
-  String get calls => '通話';
 
   @override
   String get customEmojisAndStickers => '自訂表情符號和貼圖';
@@ -3420,9 +3566,6 @@ class L10nZhHant extends L10nZh {
   }
 
   @override
-  String get directChat => '私訊';
-
-  @override
   String redactedByBecause(String username, String reason) {
     return '由 $username 編輯，原因：「$reason」';
   }
@@ -3673,9 +3816,6 @@ class L10nZhHant extends L10nZh {
   String get verifyTitle => '正在驗證其他帳號';
 
   @override
-  String get videoCall => '視訊通話';
-
-  @override
   String get visibilityOfTheChatHistory => '聊天室記錄的可見性';
 
   @override
@@ -3727,9 +3867,6 @@ class L10nZhHant extends L10nZh {
   String get youAreNoLongerParticipatingInThisChat => '您不再參與這個聊天室了';
 
   @override
-  String get youHaveBeenBannedFromThisChat => '您已經被這個聊天室封鎖';
-
-  @override
   String get yourPublicKey => '您的公鑰';
 
   @override
@@ -3768,24 +3905,11 @@ class L10nZhHant extends L10nZh {
   String get emojis => '表情符號';
 
   @override
-  String get placeCall => '發起通話';
-
-  @override
-  String get voiceCall => '語音通話';
-
-  @override
   String get unsupportedAndroidVersion => '不支持的Android版本';
 
   @override
   String get unsupportedAndroidVersionLong =>
       '此功能需要較新的 Android 版本。請檢查更新或 Lineage OS 支持。';
-
-  @override
-  String get videoCallsBetaWarning =>
-      '請注意，視訊通話目前處於測試階段。它們可能不會按預期工作，或者在所有平台上都不工作。';
-
-  @override
-  String get experimentalVideoCalls => '實驗性視訊通話';
 
   @override
   String get youRejectedTheInvitation => '您拒絕了邀請';
@@ -3867,15 +3991,6 @@ class L10nZhHant extends L10nZh {
 
   @override
   String get custom => '自訂';
-
-  @override
-  String get foregroundServiceRunning => '當前景服務正在運行時會顯示此通知。';
-
-  @override
-  String get screenSharingTitle => '螢幕分享';
-
-  @override
-  String get screenSharingDetail => '您正在 FuffyChat 中分享您的螢幕';
 
   @override
   String get whyIsThisMessageEncrypted => '為什麼這條訊息無法讀取？';
@@ -4188,7 +4303,7 @@ class L10nZhHant extends L10nZh {
   String get noDatabaseEncryption => '此平台不支援資料庫加密';
 
   @override
-  String thereAreCountUsersBlocked(Object count) {
+  String thereAreCountUsersBlocked(num count) {
     return '目前有 $count 名使用者被封鎖。';
   }
 
@@ -4259,9 +4374,6 @@ class L10nZhHant extends L10nZh {
 
   @override
   String get calculatingFileSize => '正在計算檔案大小…';
-
-  @override
-  String get sendingAttachment => '附件傳送中…';
 
   @override
   String get oneOfYourDevicesIsNotVerified => '你的其中一個裝置尚未驗證';

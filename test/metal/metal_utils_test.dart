@@ -15,8 +15,8 @@ import 'package:fluffychat/metal/config/metal_colors.dart';
 import 'package:fluffychat/metal/utils/metal_utils.dart';
 import 'package:fluffychat/metal/utils/show_matrix_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 
 import '../helpers/fake_client.dart';

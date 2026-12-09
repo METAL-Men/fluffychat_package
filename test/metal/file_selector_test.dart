@@ -15,8 +15,8 @@ import 'package:file_picker/file_picker.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/utils/file_selector.dart';
 import 'package:fluffychat/widgets/app_lock.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../helpers/pump_matrix.dart';
 
@@ -31,7 +31,9 @@ const _imageExtensions = [
   'heif',
 ];
 
-/// One `pickFiles` call the fake platform got.
+/// One `pickFile` or `pickFiles` call the fake platform got. file_picker 13
+/// has one method for a single file and one for several; `allowMultiple`
+/// records which of the two was called.
 typedef _Pick = ({
   FileType type,
   List<String>? allowedExtensions,
@@ -44,30 +46,53 @@ class _FakeFilePicker extends FilePickerPlatform {
   final picks = <_Pick>[];
 
   @override
-  Future<FilePickerResult?> pickFiles({
+  Future<PlatformFile?> pickFile({
     String? dialogTitle,
     String? initialDirectory,
     FileType type = FileType.any,
     List<String>? allowedExtensions,
     Function(FilePickerStatus)? onFileLoading,
     int compressionQuality = 0,
-    bool allowMultiple = false,
-    bool withData = false,
-    bool withReadStream = false,
-    bool lockParentWindow = false,
-    bool readSequential = false,
-    bool cancelUploadOnWindowBlur = true,
-    AndroidSAFOptions? androidSafOptions,
+    AndroidOptions androidOptions = const AndroidOptions(),
+    DarwinOptions darwinOptions = const DarwinOptions(),
+    WindowsOptions windowsOptions = const WindowsOptions(),
+    LinuxOptions linuxOptions = const LinuxOptions(),
+    WebOptions webOptions = const WebOptions(),
   }) async {
     picks.add((
       type: type,
       allowedExtensions: allowedExtensions,
       compressionQuality: compressionQuality,
-      allowMultiple: allowMultiple,
+      allowMultiple: false,
       dialogTitle: dialogTitle,
     ));
     // As when the member closes the picker without choosing.
     return null;
+  }
+
+  @override
+  Future<List<PlatformFile>> pickFiles({
+    String? dialogTitle,
+    String? initialDirectory,
+    FileType type = FileType.any,
+    List<String>? allowedExtensions,
+    Function(FilePickerStatus)? onFileLoading,
+    int compressionQuality = 0,
+    AndroidOptions androidOptions = const AndroidOptions(),
+    DarwinOptions darwinOptions = const DarwinOptions(),
+    WindowsOptions windowsOptions = const WindowsOptions(),
+    LinuxOptions linuxOptions = const LinuxOptions(),
+    WebOptions webOptions = const WebOptions(),
+  }) async {
+    picks.add((
+      type: type,
+      allowedExtensions: allowedExtensions,
+      compressionQuality: compressionQuality,
+      allowMultiple: true,
+      dialogTitle: dialogTitle,
+    ));
+    // As when the member closes the picker without choosing.
+    return [];
   }
 }
 
@@ -144,6 +169,7 @@ void main() {
       expect(pick.type, FileType.custom);
       expect(pick.allowedExtensions, _imageExtensions);
       expect(pick.compressionQuality, 0);
+      expect(pick.allowMultiple, isTrue);
     });
 
     testWidgets('leaves any other kind of file as it was asked for', (

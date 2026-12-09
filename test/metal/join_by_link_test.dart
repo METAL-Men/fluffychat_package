@@ -19,9 +19,9 @@ import 'package:fluffychat/metal/utils/show_matrix_dialog.dart';
 import 'package:fluffychat/utils/url_launcher.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/adaptive_dialog_action.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/public_room_dialog.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 
@@ -145,15 +145,15 @@ String? _dialogButton(WidgetTester tester) => tester
     )
     .data;
 
+Finder _dialogButtonFinder() => find
+    .descendant(
+      of: find.byType(PublicRoomDialog),
+      matching: find.byType(AdaptiveDialogInkWell),
+    )
+    .last;
+
 Future<void> _tapDialogButton(WidgetTester tester) async {
-  await tester.tap(
-    find
-        .descendant(
-          of: find.byType(PublicRoomDialog),
-          matching: find.byType(AdaptiveDialogInkWell),
-        )
-        .last,
-  );
+  await tester.tap(_dialogButtonFinder());
   await pumpWithRequests(tester);
   await tester.pumpAndSettle();
 }
@@ -447,7 +447,18 @@ void main() {
         _listed(joinRule: 'public'),
       );
 
-      await _tapDialogButton(tester);
+      // Since matrix 16 the client no longer knows a room it has left
+      // (getRoomById is null), so after joining the dialog waits for the room
+      // to arrive in a sync.
+      expect(client.getRoomById(_roomId), isNull);
+      await tester.tap(_dialogButtonFinder());
+      await pumpWithRequests(tester, rounds: 3);
+      expect(_joinRequests(), 1);
+      await syncJoinedRoom(tester, client, _roomId, name: 'Forge Group');
+      await pumpWithRequests(tester, rounds: 2);
+      await tester.runAsync(client.oneShotSync);
+      await pumpWithRequests(tester);
+      await tester.pumpAndSettle();
 
       expect(_joinRequests(), 1);
       expect(routerLocation(router).toString(), '/rooms/!forge:metal.men');

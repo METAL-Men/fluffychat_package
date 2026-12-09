@@ -19,9 +19,9 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pages/chat_list/chat_list.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/share_scaffold_dialog.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 
 import '../helpers/fake_rooms.dart';
@@ -210,16 +210,25 @@ void main() {
 
       final inDialog = find.byType(ShareScaffoldDialog);
       final l10n = L10n.of(tester.element(inDialog));
+      // Since upstream v2.11.6 a chat list row with someone typing (the fake
+      // server's room has one) shows a never-ending TypingAnimation, so
+      // pumpAndSettle would not return: pump a fixed two seconds instead.
+      Future<void> settle() async {
+        for (var i = 0; i < 20; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+      }
+
       await tester.tap(
         find.descendant(of: inDialog, matching: find.text('Forge Group')),
       );
-      await tester.pumpAndSettle();
+      await settle();
       await tester.tap(find.widgetWithText(ElevatedButton, l10n.forward));
-      await tester.pumpAndSettle();
+      await settle();
       if (confirm) {
         // Text items need a confirmation first.
         await tester.tap(find.text(l10n.forward).last);
-        await tester.pumpAndSettle();
+        await settle();
       }
     }
 

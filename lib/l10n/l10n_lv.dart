@@ -9,6 +9,36 @@ class L10nLv extends L10n {
   L10nLv([String locale = 'lv']) : super(locale);
 
   @override
+  String get editImage => 'Labot attēlu';
+
+  @override
+  String get rotateLeft => 'Pagriezt pa kreisi';
+
+  @override
+  String get rotateRight => 'Pagriezt pa labi';
+
+  @override
+  String get mirror => 'Spoguļot';
+
+  @override
+  String get save => 'Saglabāt';
+
+  @override
+  String get draw => 'Zīmēt';
+
+  @override
+  String get undo => 'Atdarīt';
+
+  @override
+  String get clear => 'Notīrīt';
+
+  @override
+  String get eraser => 'Dzēšgumija';
+
+  @override
+  String get crop => 'Apcirpt';
+
+  @override
   String get repeatPassword => 'Atkārtot paroli';
 
   @override
@@ -50,6 +80,9 @@ class L10nLv extends L10n {
 
   @override
   String get account => 'Konts';
+
+  @override
+  String get accountsAndSettings => 'Konti un iestatījumi';
 
   @override
   String activatedEndToEndEncryption(String username) {
@@ -528,9 +561,6 @@ class L10nLv extends L10n {
       'Nesen izmantotās emocijas parādīsies šeit...';
 
   @override
-  String get emoteSettings => 'Emociju iestatījumi';
-
-  @override
   String get globalChatId => 'Vispārējais tērzēšanas Id';
 
   @override
@@ -539,9 +569,6 @@ class L10nLv extends L10n {
   @override
   String get accessAndVisibilityDescription =>
       'Kam ir ļauts pievienoties šai tērzēšanai un kā tērzēšana var tikt atklāta.';
-
-  @override
-  String get calls => 'Zvani';
 
   @override
   String get customEmojisAndStickers => 'Pielāgotas emocijzīmes un uzlīmes';
@@ -647,14 +674,14 @@ class L10nLv extends L10n {
       'Paslēpt nederīgus vai nezināmus ziņu formātus';
 
   @override
-  String get block => 'Izslēgt';
+  String get block => 'Liegt';
 
   @override
-  String get blockedUsers => 'Atslēgtie lietotāji';
+  String get blockedUsers => 'Liegtie lietotāji';
 
   @override
   String get blockListDescription =>
-      'Ir iespējams atslēgt traucējošus lietotājus. Nebūs iespējams saņem jebkādas ziņas vai uzaicinājumus uz istabām no lietotājiem, kas ir personīgajā izslēgšanas sarakstā.';
+      'Ir iespējams liegt traucējošus lietotājus. Nebūs iespējams saņem jebkādas ziņas vai uzaicinājumus uz istabām no lietotājiem, kas ir personīgajā liegumu sarakstā.';
 
   @override
   String get blockUsername => 'Neņemt vērā lietotājvārdu';
@@ -707,7 +734,7 @@ class L10nLv extends L10n {
   }
 
   @override
-  String get isTyping => 'raksta…';
+  String get isTyping => 'raksta';
 
   @override
   String joinedTheChat(String username) {
@@ -966,9 +993,6 @@ class L10nLv extends L10n {
   }
 
   @override
-  String get directChat => 'Tiešā tērzēšana';
-
-  @override
   String redactedByBecause(String username, String reason) {
     return 'Laboja $username, jo: \"$reason\"';
   }
@@ -1012,7 +1036,15 @@ class L10nLv extends L10n {
   String get roomHasBeenUpgraded => 'Istaba tika atjaunināta';
 
   @override
+  String sendingFilesDoNotExit(int count) {
+    return 'Sending $count files... Please do not exit!';
+  }
+
+  @override
   String get roomVersion => 'Istabas versija';
+
+  @override
+  String get compressingVideo => 'Saspiež video…';
 
   @override
   String get saveFile => 'Saglabāt datni';
@@ -1221,9 +1253,6 @@ class L10nLv extends L10n {
   String get verifyTitle => 'Apliecina citu kontu';
 
   @override
-  String get videoCall => 'Videozvans';
-
-  @override
   String get visibilityOfTheChatHistory => 'Tērzēšanas vēstures redzamība';
 
   @override
@@ -1281,10 +1310,6 @@ class L10nLv extends L10n {
       'Tu vairs nepiedalies šajā tērzēšanā';
 
   @override
-  String get youHaveBeenBannedFromThisChat =>
-      'Tev tika liegta piekļuve šai tērzēšanai';
-
-  @override
   String get yourPublicKey => 'Tava publiskā atslēga';
 
   @override
@@ -1324,24 +1349,11 @@ class L10nLv extends L10n {
   String get emojis => 'Emocijzīmes';
 
   @override
-  String get placeCall => 'Veikt zvanu';
-
-  @override
-  String get voiceCall => 'Balss zvans';
-
-  @override
   String get unsupportedAndroidVersion => 'Neatbalstīta Android versija';
 
   @override
   String get unsupportedAndroidVersionLong =>
       'Šai iespējai ir nepieciešama jaunāka Android versija. Lūgums pārbaudīt atjauninājumus vai Lineage OS atbalstu.';
-
-  @override
-  String get videoCallsBetaWarning =>
-      'Lūgums ņemt vērā, ka video zvani pašreiz ir beta stāvoklī. Tie visās platformās var nedarboties kā paredzēs vai pat nedarboties vispār.';
-
-  @override
-  String get experimentalVideoCalls => 'Izmēģinājuma video zvani';
 
   @override
   String get youRejectedTheInvitation => 'Tu noraidīji uzaicinājumu';
@@ -1423,16 +1435,6 @@ class L10nLv extends L10n {
 
   @override
   String get custom => 'Pielāgots';
-
-  @override
-  String get foregroundServiceRunning =>
-      'Šis paziņojums parādās, kad darbojas priekšplāna pakalpojums.';
-
-  @override
-  String get screenSharingTitle => 'ekrāna kopīgošana';
-
-  @override
-  String get screenSharingDetail => 'Tu kopīgo savu ekrānu FluffyChat';
 
   @override
   String get whyIsThisMessageEncrypted => 'Kādēļ šī ziņa ir nelasāma?';
@@ -1764,8 +1766,15 @@ class L10nLv extends L10n {
       'Šajā platformā datubāzes šifrēšana netiek nodrošināta';
 
   @override
-  String thereAreCountUsersBlocked(Object count) {
-    return 'Šobrīd ir izslēgti $count lietotāji.';
+  String thereAreCountUsersBlocked(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lietotāji',
+      one: '$count lietotājs',
+      zero: '$count lietotāju',
+    );
+    return 'Šobrīd ir liegti $_temp0.';
   }
 
   @override
@@ -1828,6 +1837,14 @@ class L10nLv extends L10n {
   String get changelog => 'Izmaiņu žurnāls';
 
   @override
+  String updateAvailable(String version) {
+    return 'Update $version available';
+  }
+
+  @override
+  String get download => 'Download';
+
+  @override
   String get sendCanceled => 'Sūtīšana atcelta';
 
   @override
@@ -1839,9 +1856,6 @@ class L10nLv extends L10n {
 
   @override
   String get calculatingFileSize => 'Aprēķina datnes lielumu...';
-
-  @override
-  String get sendingAttachment => 'Nosūta pielikumu...';
 
   @override
   String get oneOfYourDevicesIsNotVerified =>
@@ -2450,7 +2464,7 @@ class L10nLv extends L10n {
       'Šifrēta saziņa decentralizētā [matrix] tīklā visiem vienkāršā un pieejamā veidā.';
 
   @override
-  String get interactiveVerification => 'Mijiedarbība apliecināšana';
+  String get interactiveVerification => 'Mijiedarbīga apliecināšana';
 
   @override
   String get interactiveVerificationDescription =>
@@ -2458,7 +2472,14 @@ class L10nLv extends L10n {
 
   @override
   String countUnverifiedDevices(int count) {
-    return 'Tērzēšanā ir $count neapliecinātas ierīces.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count neapliecinātas ierīces',
+      one: '$count neapliecināta ierīce',
+      zero: '$count neapliecinātu ierīču',
+    );
+    return 'Tērzēšanā ir $_temp0.';
   }
 
   @override
@@ -2485,30 +2506,31 @@ class L10nLv extends L10n {
 
   @override
   String get restoreBootstrapEmptyDevicesDescription =>
-      'Please enter your passphrase or recovery key to verify this device and get access to your encrypted message backup.';
+      'Lūgums ievadīt savu paroles vārdkopu vai atkopes atslēgu, lai apliecinātu šo ierīci un iegūtu piekļuvi savai šifrēto ziņu rezerves kopijai.';
 
   @override
   String get restoreBootstrapDevicesDescription =>
-      'Please pick one of your other devices, to verify this session:';
+      'Lūgums izvēlēties vienu no savām citām ierīcēm, lai apliecinātu šo sesiju:';
 
   @override
   String get resetAccount => 'Atiestatīt kontu';
 
   @override
-  String get restoreCryptoIdentity => 'Restore Crypto Identity';
+  String get restoreCryptoIdentity => 'Atjaunot Crypto identitāti';
 
   @override
-  String get resetCryptoIdentity => 'Reset Crypto Identity';
+  String get resetCryptoIdentity => 'Atiestatīt Crypto identitāti';
 
   @override
-  String get setUpCryptoIdentity => 'Set Up Crypto Identity';
+  String get setUpCryptoIdentity => 'Iestatīt Crypto identitāti';
 
   @override
   String get waitingForKeys =>
-      'Waiting for keys... Please keep the other device active.';
+      'Gaida atslēgas… Lūgums nodrošināt otras ierīces darbību.';
 
   @override
-  String get noKeysTransmitted => 'No keys transmitted. Please try again.';
+  String get noKeysTransmitted =>
+      'Nav pārsūtīta neviena atslēga. Lūgums mēģināt vēlreiz.';
 
   @override
   String get unlock => 'Atslēgt';
@@ -2522,10 +2544,10 @@ class L10nLv extends L10n {
 
   @override
   String get newPassphraseDescription =>
-      'FluffyChat uses end to end encryption. To not lose your messages, please choose a strong passphrase to secure your crypto identity and your encrypted message backup.';
+      'FluffyChat izmanto pilnīgu šifrēšanu. Lai nezaudētu savas ziņas, lūgums izvēlēties drošu paroles vārdkopu, lai aizsargātu savu kripto identitāti un šifrēto ziņu rezerves kopiju.';
 
   @override
-  String get newPassphrase => 'New passphrase';
+  String get newPassphrase => 'Jauna paroles vārdkopa';
 
   @override
   String get repeatPassphrase => 'Atkārtot paroles vārdkopu';
@@ -2549,20 +2571,20 @@ class L10nLv extends L10n {
 
   @override
   String get storeRecoveryKeyDescription =>
-      'Please note down your recovery key to be able to restore your encrypted messages and your crypto identity on.';
+      'Lūgums pierakstīt savu atkopes atslēgu, lai turpmāk varētu atjaunot savas šifrētās ziņas un kripto identitāti.';
 
   @override
   String get saveAsFile => 'Saglabāt kā datni';
 
   @override
-  String get youAreReadyToStart => 'You are ready to start!';
+  String get youAreReadyToStart => 'Vari sākt!';
 
   @override
-  String get noUserKeyFound => 'No user key found';
+  String get noUserKeyFound => 'Nav atrasta neviena lietotāja atslēga';
 
   @override
   String knownSince(String date) {
-    return 'Known since: $date';
+    return 'Zināms kopš: $date';
   }
 
   @override
@@ -2639,9 +2661,165 @@ class L10nLv extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count messages',
-      one: 'one message',
+      other: '$count ziņas',
+      one: '$count ziņu',
+      zero: '$count ziņas',
     );
-    return 'Forward $_temp0?';
+    return 'Pārvirzīt $_temp0?';
+  }
+
+  @override
+  String get loadingMessages => 'Ielādē ziņas…';
+
+  @override
+  String get buildDoesNotSupportFirebase =>
+      'Šis būvējums neatbalsta Firebase mākoņziņapmaiņu.';
+
+  @override
+  String get unableToRegisterDeviceForFirebase =>
+      'Nav iespējams reģistrēt ierīci Firebase ziņapmaiņai.';
+
+  @override
+  String get unifiedPushDistributors => 'Vienotās pašpiegādes nodrošinātāji:';
+
+  @override
+  String get doubleTapToReact => 'Divkāršs piesitiens, lai atsauktos';
+
+  @override
+  String get doubleTapToReactDescription =>
+      'Divkāršs piesitiens ziņai, lai atsauktos, nevis iezīmētu tekstu';
+
+  @override
+  String get doubleTapReaction => 'Atsaukšanās ar divkāršu piesišanu';
+
+  @override
+  String get shareCrashReports => 'Kopīgot avāriju ziņojumus';
+
+  @override
+  String get shareCrashReportsDescription =>
+      'Automātiski kopīgot avāriju ziņojumus ar izstrādātājiem?';
+
+  @override
+  String countActiveCallMembers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zvanā esoši dalībnieki',
+      one: '$count zvanā esošs dalībnieks',
+      zero: '$count zvanā esoši dalībnieki',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get enterCall => 'Pievienoties zvanam';
+
+  @override
+  String get videoCallsBetaWarning =>
+      'Video zvani pašreiz ir beta iespēja. Tajos var būt nepilnības vai neparedzēta uzvedība. Mēs būsim priecīgi par atsauksmēm.';
+
+  @override
+  String get noDevicesFound => 'Nav atrasta neviena ierīce';
+
+  @override
+  String get incomingCall => 'Ienākošs zvans';
+
+  @override
+  String get videoCall => 'Video zvans';
+
+  @override
+  String get voiceCall => 'Balss zvans';
+
+  @override
+  String get missedCall => 'Neatbildēts zvans';
+
+  @override
+  String get callBack => 'Atzvanīt';
+
+  @override
+  String get hangUp => 'Beigt zvanu';
+
+  @override
+  String get waitingForParticipant => 'Gaida dalībnieku…';
+
+  @override
+  String get decline => 'Noraidīt';
+
+  @override
+  String get startCall => 'Zvanīt';
+
+  @override
+  String get selectCamera => 'Atlasīt kameru';
+
+  @override
+  String get selectMicrophone => 'Atlasīt mikrofonu';
+
+  @override
+  String get selectSpeaker => 'Atlasīt skaļruni';
+
+  @override
+  String get toggleMicrophone => 'Pārslēg mikrofonu';
+
+  @override
+  String get toggleCamera => 'Pārslēgt kameru';
+
+  @override
+  String get startScreensharing => 'Sākt ekrāna kopīgošanu';
+
+  @override
+  String get stopScreensharing => 'Apturēt ekrāna kopīgošanu';
+
+  @override
+  String get raiseHand => 'Pacelt roku';
+
+  @override
+  String get stopRaiseHand => 'Nolaist roku';
+
+  @override
+  String get preferSpeaker => 'Priekšroku dot skaļrunim';
+
+  @override
+  String unexpectedErrorOccurded(String msg) {
+    return 'Diemžēl atgadījās neparedzēta kļūda: $msg';
+  }
+
+  @override
+  String incomingCallFrom(String user) {
+    return 'Ienākošs zvans no $user';
+  }
+
+  @override
+  String serverRespondedWithError(String error) {
+    return 'Serveris atbildēja ar kļūdas ziņojumu: $error';
+  }
+
+  @override
+  String get sharedLocation => 'Shared location';
+
+  @override
+  String get pasteImage => 'Paste image';
+
+  @override
+  String get noImageInClipboard => 'No image in clipboard';
+
+  @override
+  String get doYouAlsoWantToBlock => 'Do you also want to block this user?';
+
+  @override
+  String get declineAndBlock => 'Decline and block';
+
+  @override
+  String senderHasInvitedYouToTheChat(String sender, String nameOrAlias) {
+    return '$sender has invited you to the chat \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderHasInvitedYouToTheSpace(String sender, String nameOrAlias) {
+    return '$sender has invited you to the space \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderMessage(String sender, String message) {
+    return '$sender: $message';
   }
 }

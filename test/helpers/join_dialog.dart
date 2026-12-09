@@ -6,8 +6,8 @@
 // (lib/widgets/adaptive_dialogs/public_room_dialog.dart).
 
 import 'package:fluffychat/widgets/adaptive_dialogs/public_room_dialog.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The name at the top of the join dialog: its only 16-point text.
 String? joinDialogName(WidgetTester tester) => tester

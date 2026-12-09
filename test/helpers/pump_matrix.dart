@@ -7,9 +7,9 @@
 
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/widgets/matrix.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 // The package comes in through the fluffychat dependency.
 // ignore: depend_on_referenced_packages
 import 'package:matrix/matrix.dart';

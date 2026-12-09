@@ -9,6 +9,36 @@ class L10nId extends L10n {
   L10nId([String locale = 'id']) : super(locale);
 
   @override
+  String get editImage => 'Edit gambar';
+
+  @override
+  String get rotateLeft => 'Putar ke kiri';
+
+  @override
+  String get rotateRight => 'Putar ke kanan';
+
+  @override
+  String get mirror => 'Cermin';
+
+  @override
+  String get save => 'Simpan';
+
+  @override
+  String get draw => 'Gambar';
+
+  @override
+  String get undo => 'Batalkan';
+
+  @override
+  String get clear => 'Hapus';
+
+  @override
+  String get eraser => 'Penghapus';
+
+  @override
+  String get crop => 'Potong';
+
+  @override
   String get repeatPassword => 'Ulangi kata sandi';
 
   @override
@@ -50,6 +80,9 @@ class L10nId extends L10n {
 
   @override
   String get account => 'Akun';
+
+  @override
+  String get accountsAndSettings => 'Accounts and settings';
 
   @override
   String activatedEndToEndEncryption(String username) {
@@ -434,7 +467,13 @@ class L10nId extends L10n {
 
   @override
   String countParticipants(int count) {
-    return '$count anggota';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count peserta',
+      one: '1 peserta',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -524,9 +563,6 @@ class L10nId extends L10n {
       'Emote yang telah digunakan akan muncul di sini...';
 
   @override
-  String get emoteSettings => 'Pengaturan Emote';
-
-  @override
   String get globalChatId => 'ID obrolan global';
 
   @override
@@ -535,9 +571,6 @@ class L10nId extends L10n {
   @override
   String get accessAndVisibilityDescription =>
       'Siapa yang diperbolehkan bergabung ke obrolan ini dan bagaimana obrolannya dapat ditemukan.';
-
-  @override
-  String get calls => 'Panggilan';
 
   @override
   String get customEmojisAndStickers => 'Emoji dan stiker kustom';
@@ -703,7 +736,7 @@ class L10nId extends L10n {
   }
 
   @override
-  String get isTyping => 'sedang mengetik…';
+  String get isTyping => 'sedang mengetik';
 
   @override
   String joinedTheChat(String username) {
@@ -960,9 +993,6 @@ class L10nId extends L10n {
   }
 
   @override
-  String get directChat => 'Chat langsung';
-
-  @override
   String redactedByBecause(String username, String reason) {
     return 'Dihilangkan oleh $username karena: \"$reason\"';
   }
@@ -1006,7 +1036,15 @@ class L10nId extends L10n {
   String get roomHasBeenUpgraded => 'Ruangan telah ditingkatkan';
 
   @override
+  String sendingFilesDoNotExit(int count) {
+    return 'Mengirim $count file... Jangan keluar!';
+  }
+
+  @override
   String get roomVersion => 'Versi ruangan';
+
+  @override
+  String get compressingVideo => 'Mengompresi video...';
 
   @override
   String get saveFile => 'Simpan file';
@@ -1215,9 +1253,6 @@ class L10nId extends L10n {
   String get verifyTitle => 'Memverifikasi akun lain';
 
   @override
-  String get videoCall => 'Panggilan video';
-
-  @override
   String get visibilityOfTheChatHistory => 'Visibilitas sejarah obrolan';
 
   @override
@@ -1274,10 +1309,6 @@ class L10nId extends L10n {
       'Kamu tidak berpartisipasi lagi di obrolan ini';
 
   @override
-  String get youHaveBeenBannedFromThisChat =>
-      'Kamu telah dicekal dari obrolan ini';
-
-  @override
   String get yourPublicKey => 'Kunci publikmu';
 
   @override
@@ -1317,24 +1348,11 @@ class L10nId extends L10n {
   String get emojis => 'Emoji';
 
   @override
-  String get placeCall => 'Lakukan panggilan';
-
-  @override
-  String get voiceCall => 'Panggilan suara';
-
-  @override
   String get unsupportedAndroidVersion => 'Versi Android tidak didukung';
 
   @override
   String get unsupportedAndroidVersionLong =>
       'Fitur ini memerlukan versi Android yang baru. Mohon periksa untuk pembaruan atau dukungan LineageOS.';
-
-  @override
-  String get videoCallsBetaWarning =>
-      'Dicatat bahwa panggilan video sedang dalam beta. Fitur ini mungkin tidak berkerja dengan benar atau tidak berkerja sama sekali pada semua platform.';
-
-  @override
-  String get experimentalVideoCalls => 'Panggilan video eksperimental';
 
   @override
   String get youRejectedTheInvitation => 'Kamu menolak undangannya';
@@ -1416,16 +1434,6 @@ class L10nId extends L10n {
 
   @override
   String get custom => 'Kustom';
-
-  @override
-  String get foregroundServiceRunning =>
-      'Notifikasi ini ditampilkan ketika layanan latar depan berjalan.';
-
-  @override
-  String get screenSharingTitle => 'membagikan layar';
-
-  @override
-  String get screenSharingDetail => 'Kamu membagikan layarmu di FluffyChat';
 
   @override
   String get whyIsThisMessageEncrypted =>
@@ -1760,7 +1768,7 @@ class L10nId extends L10n {
       'Enkripsi basis data tidak didukung di platform ini';
 
   @override
-  String thereAreCountUsersBlocked(Object count) {
+  String thereAreCountUsersBlocked(num count) {
     return 'Saat ini ada $count pengguna yang diblokir.';
   }
 
@@ -1822,6 +1830,14 @@ class L10nId extends L10n {
   String get changelog => 'Catatan perubahan';
 
   @override
+  String updateAvailable(String version) {
+    return 'Update $version available';
+  }
+
+  @override
+  String get download => 'Download';
+
+  @override
   String get sendCanceled => 'Pengiriman dibatalkan';
 
   @override
@@ -1833,9 +1849,6 @@ class L10nId extends L10n {
 
   @override
   String get calculatingFileSize => 'Menghitung ukuran berkas...';
-
-  @override
-  String get sendingAttachment => 'Mengirim lampiran...';
 
   @override
   String get oneOfYourDevicesIsNotVerified =>
@@ -2570,70 +2583,218 @@ class L10nId extends L10n {
   String get messageNotDecryptable => 'Pesan tidak dapat didekripsi';
 
   @override
-  String get today => 'Today';
+  String get today => 'Hari Ini';
 
   @override
-  String get sending => 'Sending';
+  String get sending => 'Mengirim';
 
   @override
-  String get generatingThumbnail => 'Generating thumbnail';
+  String get generatingThumbnail => 'Membuat thumbnail';
 
   @override
-  String get encrypting => 'Encrypting';
+  String get encrypting => 'Mengenkripsi';
 
   @override
-  String get uploading => 'Uploading';
+  String get uploading => 'Mengunggah';
 
   @override
-  String get edited => '(edited)';
+  String get edited => '(diedit)';
 
   @override
-  String get couldNotBeSent => 'Could not be sent';
+  String get couldNotBeSent => 'Tidak dapat dikirim';
 
   @override
-  String get yesterday => 'Yesterday';
+  String get yesterday => 'Kemarin';
 
   @override
-  String get resetRecoveryKey => 'Reset recovery key';
+  String get resetRecoveryKey => 'Setel ulang kunci pemulihan';
 
   @override
   String get pleaseEnter6Digits =>
-      'Please enter 6 digits to enable the app lock.';
+      'Masukkan 6 digit untuk mengaktifkan kunci aplikasi.';
 
   @override
-  String get disableAppLock => 'Disable app lock';
+  String get disableAppLock => 'Nonaktifkan kunci aplikasi';
 
   @override
   String get disableAppLockAreYouSure =>
-      'Are you sure you want to disable the app lock?';
+      'Apakah Anda yakin ingin menonaktifkan kunci aplikasi?';
 
   @override
-  String get enableBiometrics => 'Enable biometric authentication';
+  String get enableBiometrics => 'Aktifkan autentikasi biometrik';
 
   @override
-  String get disableBiometrics => 'Disable biometric authentication';
+  String get disableBiometrics => 'Nonaktifkan autentikasi biometrik';
 
   @override
   String get biometricsDescription =>
-      'With biometric authentication you can unlock the app with your face or your fingerprint. The capabilities depend on your device.';
+      'Dengan autentikasi biometrik, Anda dapat membuka kunci aplikasi dengan wajah atau sidik jari. Kemampuan ini bergantung pada perangkat Anda.';
 
   @override
-  String get useAppLock => 'Use app lock';
+  String get useAppLock => 'Gunakan kunci aplikasi';
 
   @override
-  String get unlockWithBiometrics => 'Unlock with biometric authentication';
+  String get unlockWithBiometrics => 'Buka kunci dengan autentikasi biometrik';
 
   @override
-  String get resetPin => 'Reset pin';
+  String get resetPin => 'Setel ulang PIN';
 
   @override
   String forwardCountMessages(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count messages',
-      one: 'one message',
+      other: '$count pesan',
+      one: 'satu pesan',
     );
-    return 'Forward $_temp0?';
+    return 'Teruskan $_temp0?';
+  }
+
+  @override
+  String get loadingMessages => 'Memuat pesan...';
+
+  @override
+  String get buildDoesNotSupportFirebase =>
+      'Build ini tidak mendukung Firebase Cloud Messaging.';
+
+  @override
+  String get unableToRegisterDeviceForFirebase =>
+      'Tidak dapat mendaftarkan perangkat untuk Firebase Cloud Messaging.';
+
+  @override
+  String get unifiedPushDistributors => 'Distributor Unified Push:';
+
+  @override
+  String get doubleTapToReact => 'Ketuk dua kali untuk bereaksi';
+
+  @override
+  String get doubleTapToReactDescription =>
+      'Ketuk dua kali pada pesan untuk bereaksi alih-alih memilih teks';
+
+  @override
+  String get doubleTapReaction => 'Reaksi ketuk dua kali';
+
+  @override
+  String get shareCrashReports => 'Bagikan laporan kerusakan';
+
+  @override
+  String get shareCrashReportsDescription =>
+      'Otomatis membagikan laporan kerusakan kepada pengembang?';
+
+  @override
+  String countActiveCallMembers(int count) {
+    return '$count anggota panggilan aktif';
+  }
+
+  @override
+  String get enterCall => 'Masuk ke panggilan';
+
+  @override
+  String get videoCallsBetaWarning =>
+      'Panggilan video adalah fitur beta. Mungkin terdapat bug atau perilaku yang tidak terduga. Kami akan sangat menghargai umpan balik Anda.';
+
+  @override
+  String get noDevicesFound => 'Tidak ada perangkat yang ditemukan';
+
+  @override
+  String get incomingCall => 'Panggilan masuk';
+
+  @override
+  String get videoCall => 'Panggilan video';
+
+  @override
+  String get voiceCall => 'Panggilan suara';
+
+  @override
+  String get missedCall => 'Panggilan terlewat';
+
+  @override
+  String get callBack => 'Telpon balik';
+
+  @override
+  String get hangUp => 'Tutup panggilan';
+
+  @override
+  String get waitingForParticipant => 'Menunggu peserta...';
+
+  @override
+  String get decline => 'Tolak';
+
+  @override
+  String get startCall => 'Mulai panggilan';
+
+  @override
+  String get selectCamera => 'Pilih kamera';
+
+  @override
+  String get selectMicrophone => 'Pilih mikrofon';
+
+  @override
+  String get selectSpeaker => 'Pilih pengeras suara';
+
+  @override
+  String get toggleMicrophone => 'Alihkan mikrofon';
+
+  @override
+  String get toggleCamera => 'Alihkan kamera';
+
+  @override
+  String get startScreensharing => 'Mulai berbagi layar';
+
+  @override
+  String get stopScreensharing => 'Hentikan berbagi layar';
+
+  @override
+  String get raiseHand => 'Angkat tangan';
+
+  @override
+  String get stopRaiseHand => 'Turunkan tangan';
+
+  @override
+  String get preferSpeaker => 'Utamakan pengeras suara';
+
+  @override
+  String unexpectedErrorOccurded(String msg) {
+    return 'Unfortunately, an unexpected error has occurred: $msg';
+  }
+
+  @override
+  String incomingCallFrom(String user) {
+    return 'Incoming call from $user';
+  }
+
+  @override
+  String serverRespondedWithError(String error) {
+    return 'The server has replied with an error message: $error';
+  }
+
+  @override
+  String get sharedLocation => 'Shared location';
+
+  @override
+  String get pasteImage => 'Paste image';
+
+  @override
+  String get noImageInClipboard => 'No image in clipboard';
+
+  @override
+  String get doYouAlsoWantToBlock => 'Do you also want to block this user?';
+
+  @override
+  String get declineAndBlock => 'Decline and block';
+
+  @override
+  String senderHasInvitedYouToTheChat(String sender, String nameOrAlias) {
+    return '$sender has invited you to the chat \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderHasInvitedYouToTheSpace(String sender, String nameOrAlias) {
+    return '$sender has invited you to the space \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderMessage(String sender, String message) {
+    return '$sender: $message';
   }
 }

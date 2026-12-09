@@ -618,11 +618,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "emoteSettings": "Configuração dos Emoji",
-    "@emoteSettings": {
-        "type": "String",
-        "placeholders": {}
-    },
     "emoteShortcode": "Código Emoji",
     "@emoteShortcode": {
         "type": "String",
@@ -1590,11 +1585,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "videoCall": "Chamada de vídeo",
-    "@videoCall": {
-        "type": "String",
-        "placeholders": {}
-    },
     "visibilityOfTheChatHistory": "Visibilidade do histórico da conversa",
     "@visibilityOfTheChatHistory": {
         "type": "String",
@@ -1680,11 +1670,6 @@
         "type": "String",
         "placeholders": {}
     },
-    "youHaveBeenBannedFromThisChat": "Você foi banido desta conversa",
-    "@youHaveBeenBannedFromThisChat": {
-        "type": "String",
-        "placeholders": {}
-    },
     "yourPublicKey": "Sua chave pública",
     "@yourPublicKey": {
         "type": "String",
@@ -1730,7 +1715,6 @@
     "markAsRead": "Marcar como lido",
     "reportUser": "Denunciar usuário",
     "emojis": "Emojis",
-    "placeCall": "Chamar",
     "reactedWith": "{sender} reagiu com {reaction}",
     "@reactedWith": {
         "type": "String",
@@ -1745,11 +1729,8 @@
     },
     "confirmEventUnpin": "Tem certeza que quer desafixar o evento permanentemente?",
     "pinMessage": "Fixar na sala",
-    "voiceCall": "Chamada de voz",
     "unsupportedAndroidVersion": "Versão Android sem suporte",
     "unsupportedAndroidVersionLong": "Esta funcionalidade requer uma versão mais nova do Android. Verifique se há atualizações ou suporte ao LineageOS.",
-    "videoCallsBetaWarning": "Observe que chamadas de vídeo estão atualmente em teste. Podem não funcionar como esperado ou sequer funcionar em algumas plataformas.",
-    "experimentalVideoCalls": "Vídeo chamadas experimentais",
     "youRejectedTheInvitation": "Você rejeitou o convite",
     "youBannedUser": "Você baniu {user}",
     "@youBannedUser": {
@@ -1858,7 +1839,6 @@
     "storeSecurlyOnThisDevice": "Guardar de modo seguro neste dispositivo",
     "user": "Usuário",
     "custom": "Personalizado",
-    "foregroundServiceRunning": "Esta notificação aparece quando o serviço de primeiro plano está sendo executado.",
     "newSpace": "Novo espaço",
     "countFiles": "{count} arquivos",
     "@countFiles": {
@@ -1872,8 +1852,6 @@
     "dehydrate": "Exportar sessão e apagar dispositivo",
     "dehydrateWarning": "Esta ação não pode ser desfeita. Certifique-se de que o arquivo de backup está guardado e seguro.",
     "whyIsThisMessageEncrypted": "Por que não consigo ler esta mensagem?",
-    "screenSharingTitle": "compartilhamento de tela",
-    "screenSharingDetail": "Você está compartilhando sua tela no FluffyChat",
     "noKeyForThisMessage": "Isto pode ocorrer caso a mensagem tenha sido enviada antes de você ter se conectado à sua conta com este dispositivo.\n\nTambém é possível que o remetente tenha bloqueado o seu dispositivo ou ocorreu algum problema com a conexão.\n\nVocê consegue ler as mensagens em outra sessão? Então, pode transferir as mensagens de lá! Vá em Configurações > Dispositivos e confira se os dispositivos verificaram um ao outro. Quando abrir a sala da próxima vez e ambas as sessões estiverem abertas, as chaves serão transmitidas automaticamente.\n\nNão gostaria de perder suas chaves ao desconectar ou trocar de dispositivos? Certifique-se que o backup de conversas esteja ativado nas configurações.",
     "notAnImage": "Não é um arquivo de imagem.",
     "importNow": "Importar agora",
@@ -1947,7 +1925,6 @@
     },
     "openLinkInBrowser": "Abrir link no navegador",
     "disableEncryptionWarning": "Por razões de segurança, não é possível desativar a criptografada uma vez ativada.",
-    "directChat": "Conversa direta",
     "wrongPinEntered": "PIN incorreto! Tente novamente em {seconds} segundos...",
     "@wrongPinEntered": {
         "type": "String",
@@ -2126,7 +2103,6 @@
     },
     "appLockDescription": "Bloquear o app com um código PIN quando não estiver usando",
     "accessAndVisibilityDescription": "Quem pode entrar nesta conversa e como a conversa pode ser descoberta.",
-    "calls": "Chamadas",
     "customEmojisAndStickers": "Emojis e stickers customizados",
     "customEmojisAndStickersBody": "Adicionar ou compartilhar emojis ou stickers customizados que podem ser usados em qualquer conversa.",
     "hideRedactedMessages": "Ocultar mensagens apagadas",
@@ -2238,7 +2214,6 @@
     "changelog": "Registro de mudanças",
     "sendCanceled": "Envio cancelado",
     "unableToJoinChat": "Não foi possível entrar na conversa. Talvez a outra pessoa já fechou a conversa.",
-    "sendingAttachment": "Enviando o anexo...",
     "noticeChatBackupDeviceVerification": "Observação: Quando você conecta todos os seus dispositivos ao backup de conversas, eles são verificados automaticamente.",
     "continueText": "Continuar",
     "blur": "Borrar:",

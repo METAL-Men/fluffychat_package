@@ -7,7 +7,6 @@ import 'dart:ui' as ui;
 
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:fluffychat/config/app_config.dart'; // METAL
-import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/metal/pages/encryption_button.dart'; // METAL
@@ -18,12 +17,12 @@ import 'package:fluffychat/pages/chat/chat_event_list.dart';
 import 'package:fluffychat/pages/chat/pinned_events.dart';
 import 'package:fluffychat/pages/chat/reply_display.dart';
 import 'package:fluffychat/utils/account_config.dart';
-import 'package:fluffychat/utils/localized_exception_extension.dart';
+import 'package:fluffychat/utils/matrix_live_kit_calls/matrix_live_kit_call.dart';
 import 'package:fluffychat/widgets/chat_settings_popup_menu.dart';
-import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:fluffychat/widgets/mxc_image.dart';
-import 'package:flutter/material.dart';
+import 'package:fluffychat/widgets/pulsating_widget.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 
 import '../../utils/stream_extension.dart';
@@ -40,13 +39,8 @@ class ChatView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    if (controller.room.membership == Membership.invite) {
-      showFutureLoadingDialog(
-        context: context,
-        future: () => controller.room.join(),
-        exceptionContext: ExceptionContext.joinRoom,
-      );
-    }
+    final hasActiveGroupCall = controller.room.hasActiveMatrixRtcCall;
+
     final bottomSheetPadding = FluffyThemes.isColumnMode(context) ? 16.0 : 8.0;
     final scrollUpBannerEventId = controller.scrollUpBannerEventId;
 
@@ -225,16 +219,40 @@ class ChatView extends StatelessWidget {
                         ],
                       ),
                   ] else if (!controller.room.isArchived) ...[
-                    // METAL: calls need the VoIP plugin, and are for admins
-                    // unless AppConfig.allowCalling is on.
-                    if ((AppSettings.experimentalVoip.value &&
-                        Matrix.of(context).voipPlugin != null &&
-                        controller.room.isDirectChat &&
-                        (controller.isAdmin || AppConfig.allowCalling)))
+                    if (hasActiveGroupCall)
+                      PulsatingWidget(
+                        color: theme.colorScheme.error,
+                        child: Padding(
+                          padding: const EdgeInsets.all(4.0),
+                          child: TextButton.icon(
+                            icon: Icon(switch (controller
+                                .room
+                                .activeMatrixRtcCallIntent) {
+                              .voice => Icons.video_call_outlined,
+                              _ => Icons.mic_outlined,
+                            }),
+                            label: Text(
+                              controller.room
+                                  .getActiveMatrixRtcMembers()
+                                  .length
+                                  .toString(),
+                            ),
+                            onPressed:
+                                controller.room.hasPermissionForMatrixRtcCall
+                                ? controller.startOrJoinVideoCall
+                                : null,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: theme.colorScheme.error,
+                              foregroundColor: theme.colorScheme.onError,
+                            ),
+                          ),
+                        ),
+                      )
+                    else if (controller.room.hasPermissionForMatrixRtcCall &&
+                        controller.supportLiveKitCalls)
                       IconButton(
-                        onPressed: controller.onPhoneButtonTap,
-                        icon: const Icon(Icons.call_outlined),
-                        tooltip: L10n.of(context).placeCall,
+                        icon: Icon(Icons.call_outlined),
+                        onPressed: controller.startOrJoinVideoCall,
                       ),
                     // METAL: encryption button only when encryption is on.
                     if (AppConfig.canEncrypt) EncryptionButton(controller.room),
@@ -357,7 +375,6 @@ class ChatView extends StatelessWidget {
                                 gradient: LinearGradient(
                                   colors: [
                                     theme.colorScheme.surface.withAlpha(0),
-                                    theme.colorScheme.surface.withAlpha(0),
                                     theme.colorScheme.surface,
                                     theme.colorScheme.surface,
                                   ],
@@ -379,10 +396,11 @@ class ChatView extends StatelessWidget {
                                         ),
                                         onPressed: controller.goToNewRoomAction,
                                       )
-                                    : controller.room.canSendDefaultMessages &&
-                                          controller.room.membership ==
-                                              Membership.join
-                                    ? Material(
+                                    : !controller.room.canSendDefaultMessages &&
+                                          controller.room.membership !=
+                                              Membership.invite
+                                    ? const SizedBox.shrink()
+                                    : Material(
                                         clipBehavior: Clip.hardEdge,
                                         color:
                                             controller.selectedEvents.isNotEmpty
@@ -394,46 +412,98 @@ class ChatView extends StatelessWidget {
                                                   .surfaceContainer,
                                         borderRadius: BorderRadius.circular(32),
                                         child:
-                                            controller.room.isAbandonedDMRoom ==
-                                                true
+                                            controller.room.membership ==
+                                                .invite
                                             ? Row(
-                                                mainAxisAlignment: .spaceEvenly,
                                                 children: [
-                                                  TextButton.icon(
-                                                    style: TextButton.styleFrom(
-                                                      padding:
-                                                          const EdgeInsets.all(
-                                                            16,
-                                                          ),
-                                                      foregroundColor: theme
-                                                          .colorScheme
-                                                          .error,
-                                                    ),
-                                                    icon: const Icon(
-                                                      Icons.archive_outlined,
-                                                    ),
-                                                    onPressed:
-                                                        controller.leaveChat,
-                                                    label: Text(
-                                                      L10n.of(context).leave,
+                                                  Expanded(
+                                                    child: TextButton.icon(
+                                                      style: TextButton.styleFrom(
+                                                        padding:
+                                                            const EdgeInsets.all(
+                                                              16,
+                                                            ),
+                                                        foregroundColor: theme
+                                                            .colorScheme
+                                                            .error,
+                                                      ),
+                                                      icon: const Icon(
+                                                        Icons.cancel_outlined,
+                                                      ),
+                                                      onPressed:
+                                                          controller.leaveChat,
+                                                      label: Text(
+                                                        L10n.of(
+                                                          context,
+                                                        ).decline,
+                                                      ),
                                                     ),
                                                   ),
-                                                  TextButton.icon(
-                                                    style: TextButton.styleFrom(
-                                                      padding:
-                                                          const EdgeInsets.all(
-                                                            16,
-                                                          ),
+                                                  Expanded(
+                                                    child: TextButton.icon(
+                                                      style: TextButton.styleFrom(
+                                                        padding:
+                                                            const EdgeInsets.all(
+                                                              16,
+                                                            ),
+                                                      ),
+                                                      icon: const Icon(
+                                                        Icons.check_outlined,
+                                                      ),
+                                                      onPressed:
+                                                          controller.joinChat,
+                                                      label: Text(
+                                                        L10n.of(context).accept,
+                                                      ),
                                                     ),
-                                                    icon: const Icon(
-                                                      Icons.forum_outlined,
+                                                  ),
+                                                ],
+                                              )
+                                            : controller
+                                                      .room
+                                                      .isAbandonedDMRoom ==
+                                                  true
+                                            ? Row(
+                                                children: [
+                                                  Expanded(
+                                                    child: TextButton.icon(
+                                                      style: TextButton.styleFrom(
+                                                        padding:
+                                                            const EdgeInsets.all(
+                                                              16,
+                                                            ),
+                                                        foregroundColor: theme
+                                                            .colorScheme
+                                                            .error,
+                                                      ),
+                                                      icon: const Icon(
+                                                        Icons.archive_outlined,
+                                                      ),
+                                                      onPressed:
+                                                          controller.leaveChat,
+                                                      label: Text(
+                                                        L10n.of(context).leave,
+                                                      ),
                                                     ),
-                                                    onPressed:
-                                                        controller.recreateChat,
-                                                    label: Text(
-                                                      L10n.of(
-                                                        context,
-                                                      ).reopenChat,
+                                                  ),
+                                                  Expanded(
+                                                    child: TextButton.icon(
+                                                      style: TextButton.styleFrom(
+                                                        padding:
+                                                            const EdgeInsets.all(
+                                                              16,
+                                                            ),
+                                                      ),
+                                                      icon: const Icon(
+                                                        Icons.forum_outlined,
+                                                      ),
+                                                      onPressed: controller
+                                                          .recreateChat,
+                                                      label: Text(
+                                                        L10n.of(
+                                                          context,
+                                                        ).reopenChat,
+                                                      ),
                                                     ),
                                                   ),
                                                 ],
@@ -446,8 +516,7 @@ class ChatView extends StatelessWidget {
                                                   ChatEmojiPicker(controller),
                                                 ],
                                               ),
-                                      )
-                                    : SizedBox.shrink(),
+                                      ),
                               ),
                             ),
                           ),

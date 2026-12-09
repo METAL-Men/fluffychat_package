@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:fluffychat/config/themes.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 
 class UnreadBubble extends StatelessWidget {
@@ -18,7 +18,7 @@ class UnreadBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final unread = room.isUnread;
+    final unread = room.isUnreadOrInvited;
     final hasNotifications = room.notificationCount > 0;
     // METAL: one size (see bubbleSize). A count wider than one digit stretches
     // the bubble into a pill, but the height stays at bubbleSize so the dots

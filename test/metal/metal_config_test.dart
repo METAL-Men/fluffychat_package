@@ -66,6 +66,15 @@ const recordedSettingKeys = <String, String>{
   'chatFilter': 'chat.fluffy.chat_filter',
   'hideRoomsInSpaces': 'chat.fluffy.hideRoomsInSpaces',
   'showThumbnailsInTimeline': 'chat.fluffy.showThumbnailsInTimeline',
+  // Added by upstream v2.11.6 (fork merge of 2026-12-09).
+  'doubleTapToReact': 'chat.fluffy.double_tap_to_react',
+  'doubleTapReaction': 'chat.fluffy.double_tap_reaction',
+  'benchmarksInLogs': 'chat.fluffy.benchmarks_in_logs',
+  'autoSendErrorReports': 'chat.fluffy.auto_send_eror_reports',
+  'knownErrorHashes': 'chat.fluffy.known_crash_hashes',
+  'checkForUpdates': 'chat.fluffy.check_for_updates',
+  'lastUpdateCheckDate': 'chat.fluffy.last_update_check_date',
+  'fallbackLiveKitInstance': 'chat.fluffy.fallback_live_kit_instance',
 };
 
 void main() {

@@ -10,8 +10,8 @@
 import 'package:fluffychat/metal/metal_app_shell.dart';
 import 'package:fluffychat/widgets/fluffy_chat_app.dart';
 import 'package:fluffychat/widgets/matrix.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../integration_test/utils/app_matrix.dart';
 import '../helpers/fake_client.dart';
