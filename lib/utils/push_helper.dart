@@ -12,6 +12,7 @@ import 'package:collection/collection.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/metal/utils/incoming_call_gate.dart';
 import 'package:fluffychat/utils/call_kit_params.dart';
 import 'package:fluffychat/utils/client_manager.dart';
 import 'package:fluffychat/utils/matrix_live_kit_calls/matrix_live_kit_call.dart';
@@ -173,10 +174,23 @@ Future<void> _tryPushHelper(
     return;
   }
 
-  if (event.type == RtcNotificationContent.eventType &&
-      event.tryParseRtcNotificationContent()?.notificationType == .ring &&
-      PlatformInfos.isMobile) {
-    _showIncomingCall(event, l10n);
+  final isRingNotification =
+      event.type == RtcNotificationContent.eventType &&
+      event.tryParseRtcNotificationContent()?.notificationType == .ring;
+  if (isRingNotification && PlatformInfos.isMobile) {
+    // METAL: calls are off (homeserver advertises no rtc_foci) and the app
+    // manifest removes callkit's call permissions, so Accept would crash on
+    // Android 14+. Show nothing: a ring cannot be answered here, and the
+    // rtc-notification body is not a readable chat message.
+    if (metalShouldShowIncomingCall(
+      isRingNotification: isRingNotification,
+      isMobile: PlatformInfos.isMobile,
+      callsAvailable: await metalCallsAvailable(client),
+    )) {
+      _showIncomingCall(event, l10n);
+    } else {
+      Logs().i('Push helper: ring ignored, calls are off.');
+    }
     return;
   }
 

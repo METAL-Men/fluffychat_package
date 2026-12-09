@@ -180,4 +180,11 @@ if [ -z "$bad" ]; then ok "Matrix constructions outside FluffyChatApp are passiv
 else fail "Matrix constructions outside FluffyChatApp are passive" "add listensToClients: false:
 $bad"; fi
 
+# Calls are off: a ring-type RTC push must go through the METAL gate before
+# it can reach callkit, or Accept crashes once the app manifest removes the
+# call permissions (startForeground phoneCall type, Android 14+).
+check_code_has "CALLS-1 push_helper imports the incoming-call gate" lib/utils/push_helper.dart "import 'package:fluffychat/metal/utils/incoming_call_gate.dart';"
+check_code_has "CALLS-1 push_helper gates the ring on metalShouldShowIncomingCall" lib/utils/push_helper.dart "if (metalShouldShowIncomingCall("
+check_code_has "CALLS-1 push_helper asks metalCallsAvailable" lib/utils/push_helper.dart "callsAvailable: await metalCallsAvailable(client),"
+
 exit $FAILED
