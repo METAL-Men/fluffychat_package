@@ -223,4 +223,6 @@ if [ -z "$bad" ]; then ok "IOS-GROUP no upstream app group literal"
 else fail "IOS-GROUP no upstream app group literal" "use AppConfig.iosAppGroupId:
 $bad"; fi
 
+check_code_has "ENC-1 unverified-devices notice hidden while canEncrypt is off" lib/pages/chat/encryption_info.dart "if (!AppConfig.canEncrypt || !room.encrypted) return 0;"
+
 exit $FAILED

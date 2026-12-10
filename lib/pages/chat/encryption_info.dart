@@ -17,7 +17,10 @@ class EncryptionInfo extends StatelessWidget {
   const EncryptionInfo({super.key, required this.room});
 
   Future<int> _unverifiedDevices() async {
-    if (!room.encrypted) return 0;
+    // METAL: encryption is off product-wide (AppConfig.canEncrypt), like the
+    // other encryption UI; old encrypted chats would otherwise show a
+    // "N unverified devices" notice linking to hidden encryption settings.
+    if (!AppConfig.canEncrypt || !room.encrypted) return 0;
     final users = await room.requestParticipants();
     final devicesKeysLists = users
         .map((user) => room.client.userDeviceKeys[user.id])
