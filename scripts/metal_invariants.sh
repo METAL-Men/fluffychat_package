@@ -226,5 +226,8 @@ $bad"; fi
 check_code_has "ENC-1 unverified-devices notice hidden while canEncrypt is off" lib/pages/chat/encryption_info.dart "if (!AppConfig.canEncrypt || !room.encrypted) return 0;"
 check_code_has "CI-FCM test app pins the Firebase BoM for fcm_shared_isolate" android/app/build.gradle.kts 'implementation(platform("com.google.firebase:firebase-bom:'
 check_code_has "CI-SDK test app raises plugins below compileSdk 34" android/build.gradle.kts 'library.compileSdk = 36'
+check_code_has "CI-CLIENTS each integration test disposes the app's clients" integration_test/mobile_test.dart 'await disposeAppClients();'
+check_code_has "CI-TIMEOUT integration tests have a per-test timeout" integration_test/mobile_test.dart 'binding.defaultTestTimeout = const Timeout('
+check_code_has "CI-LOG integration step lines stream live" .github/workflows/metal_ci.yaml 'flutter test integration_test/mobile_test.dart --reporter expanded'
 
 exit $FAILED

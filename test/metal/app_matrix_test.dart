@@ -47,4 +47,38 @@ void main() {
       expect(tester.state<MatrixState>(findAppMatrix()), same(pageMatrix));
     },
   );
+
+  testWidgetsThenUnmount(
+    'disposeAppClients stops the client both Matrix widgets hold, once',
+    (tester) async {
+      final client = await pumpLoggedInClient(tester);
+      final store = await initFakeAppSettings();
+
+      await tester.pumpWidget(
+        metalAppShell(
+          clients: [client],
+          store: store,
+          router: FluffyChatApp.router,
+          app: FluffyChatApp(
+            clients: [client],
+            store: store,
+            appLockSettings: (pincode: null, useBiometrics: false),
+            testWidget: const SizedBox(),
+          ),
+        ),
+      );
+      await pumpL10n(tester);
+      expect(find.byType(Matrix), findsNWidgets(2));
+
+      final disposed = await tester.runAsync(disposeAppClients);
+      expect(disposed, {client});
+    },
+  );
+
+  testWidgets('disposeAppClients does nothing without a Matrix', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const SizedBox());
+    expect(await tester.runAsync(disposeAppClients), isEmpty);
+  });
 }
