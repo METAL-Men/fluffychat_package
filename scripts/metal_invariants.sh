@@ -215,4 +215,12 @@ done
 if [ -z "$missing" ]; then ok "L10N every locale l10n.dart imports is committed"
 else fail "L10N every locale l10n.dart imports is committed" "git add -f$missing"; fi
 
+# iOS keeps the database and its keychain key in METAL's app group; upstream's
+# group.im.fluffychat.app is not in METAL's entitlements (black screen on 2.11.6).
+check_code_has "IOS-GROUP AppConfig names METAL's app group" lib/config/app_config.dart "static const String iosAppGroupId = 'group.men.metal.connect';"
+bad=$(grep -rn "'group\.im\.fluffychat\.app'" lib --include=*.dart || true)
+if [ -z "$bad" ]; then ok "IOS-GROUP no upstream app group literal"
+else fail "IOS-GROUP no upstream app group literal" "use AppConfig.iosAppGroupId:
+$bad"; fi
+
 exit $FAILED

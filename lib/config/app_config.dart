@@ -22,6 +22,12 @@ abstract class AppConfig {
   static const bool allowOtherHomeservers = true;
   static const bool enableRegistration = true;
 
+  // METAL: iOS app group shared by Runner and the Notification Service
+  // Extension (app ios/*.entitlements). Upstream hard-codes
+  // group.im.fluffychat.app for the database and its keychain key; iOS
+  // refuses a group the app is not entitled to, and startup stops.
+  static const String iosAppGroupId = 'group.men.metal.connect';
+
   static const double spaceBorderRadius = 11.0;
 
   static const Color primaryColor = Color(0xFFC61130);
