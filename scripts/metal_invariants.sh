@@ -204,4 +204,15 @@ if [ -z "$bad" ]; then ok "CALLS-2 no other callkit entry point"
 else fail "CALLS-2 no other callkit entry point" "gate it on kMetalCallsPermissionsPresent:
 $bad"; fi
 
+
+# The fork is consumed as a git dependency, so every generated localization
+# file that l10n.dart imports must be committed (lib/l10n/*.dart is ignored,
+# so a newly added upstream locale is easy to miss: l10n_la.dart in 2.11.6).
+missing=""
+for f in $(grep -oE "^import 'l10n_[A-Za-z_]+\.dart'" lib/l10n/l10n.dart | tr -d '\r' | sed -E "s/import '(.*)'/\1/"); do
+  git ls-files --error-unmatch "lib/l10n/$f" >/dev/null 2>&1 || missing="$missing lib/l10n/$f"
+done
+if [ -z "$missing" ]; then ok "L10N every locale l10n.dart imports is committed"
+else fail "L10N every locale l10n.dart imports is committed" "git add -f$missing"; fi
+
 exit $FAILED
