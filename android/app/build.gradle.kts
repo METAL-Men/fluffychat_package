@@ -14,6 +14,10 @@ if (file("google-services.json").exists()) {
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4") // For flutter_local_notifications // Workaround for: https://github.com/MaikuB/flutter_local_notifications/issues/2286
     implementation("androidx.core:core-ktx:1.17.0") // For Android Auto
+    // METAL: fcm_shared_isolate exposes firebase-messaging without a version
+    // (its BoM is implementation-only). With AGP 9 the app's classpath must
+    // resolve it, so pin the BoM firebase_core 2.32.0 uses (FirebaseSDKVersion).
+    implementation(platform("com.google.firebase:firebase-bom:32.8.0"))
 }
 
 

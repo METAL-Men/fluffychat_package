@@ -224,5 +224,6 @@ else fail "IOS-GROUP no upstream app group literal" "use AppConfig.iosAppGroupId
 $bad"; fi
 
 check_code_has "ENC-1 unverified-devices notice hidden while canEncrypt is off" lib/pages/chat/encryption_info.dart "if (!AppConfig.canEncrypt || !room.encrypted) return 0;"
+check_code_has "CI-FCM test app pins the Firebase BoM for fcm_shared_isolate" android/app/build.gradle.kts 'implementation(platform("com.google.firebase:firebase-bom:'
 
 exit $FAILED
