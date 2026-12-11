@@ -6,6 +6,7 @@
 import 'package:fluffychat/main.dart' as app;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show Dialog, SnackBar; // METAL
 
 extension type FluffyChatTester(WidgetTester tester) {
   static int _printCounter = 1;
@@ -13,6 +14,32 @@ extension type FluffyChatTester(WidgetTester tester) {
   void _print(String message) {
     debugPrint(
       '[INTEGRATION TEST] ${DateTime.now().toIso8601String()} | Step ${_printCounter++} -  $message',
+    );
+  }
+
+  /// METAL: prints what is on screen, for a failed wait. CI saves no
+  /// screenshots, so this is the only record of where a flow got stuck.
+  /// Lists the open routes' dialogs and SnackBars and every on-screen text;
+  /// offstage widgets (routes below an opaque page) are left out.
+  void dumpScreen() {
+    final texts = find
+        .byWidgetPredicate((w) => w is Text || w is RichText)
+        .evaluate()
+        .map(
+          (e) => switch (e.widget) {
+            final Text t => t.data ?? t.textSpan?.toPlainText() ?? '',
+            final RichText r => r.text.toPlainText(),
+            _ => '',
+          },
+        )
+        .map((s) => s.trim().replaceAll('\n', ' '))
+        .where((s) => s.isNotEmpty)
+        .toSet();
+    debugPrint(
+      '[INTEGRATION TEST] SCREEN: '
+      '${find.byType(Dialog).evaluate().length} dialog(s), '
+      '${find.byType(SnackBar).evaluate().length} SnackBar(s), '
+      '${texts.length} text(s): ${texts.join(' | ')}',
     );
   }
 
@@ -38,6 +65,7 @@ extension type FluffyChatTester(WidgetTester tester) {
     final end = DateTime.now().add(timeout);
     while (object.toFinder().evaluate().isEmpty) {
       if (DateTime.now().isAfter(end)) {
+        dumpScreen(); // METAL
         throw Exception('⏱️ Timed out waiting for "$object"!');
       }
       await tester.pump(const Duration(milliseconds: 500));

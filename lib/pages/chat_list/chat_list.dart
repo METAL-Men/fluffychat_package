@@ -3,11 +3,14 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// ignore_for_file: experimental_member_use
+
 import 'dart:async';
 
 import 'package:collection/collection.dart';
 import 'package:cross_file/cross_file.dart';
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/metal/utils/metal_utils.dart'; // METAL
 import 'package:fluffychat/pages/chat_list/chat_list_view.dart';
@@ -22,10 +25,13 @@ import 'package:fluffychat/widgets/adaptive_dialogs/show_text_input_dialog.dart'
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/share_scaffold_dialog.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_callkit_incoming/entities/entities.dart';
+import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
 import 'package:flutter_shortcuts_new/flutter_shortcuts_new.dart';
 import 'package:go_router/go_router.dart';
+import 'package:livekit_client/livekit_client.dart' as lk;
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart' as sdk;
 import 'package:matrix/matrix.dart';
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
@@ -76,14 +82,22 @@ class ChatListController extends State<ChatList>
 
   StreamSubscription? _intentFileStreamSubscription;
 
+  StreamSubscription? _callEventSubscription;
+
   late ActiveFilter activeFilter;
   String? activeTag;
 
   String? _activeSpaceId;
+
   String? get activeSpaceId => _activeSpaceId;
 
   Future<void> setActiveSpace(String spaceId) async {
     await Matrix.of(context).client.getRoomById(spaceId)!.postLoad();
+    if (!mounted) return;
+    if (!FluffyThemes.isColumnMode(context) &&
+        !AppSettings.displayNavigationRail.value) {
+      await AppSettings.displayNavigationRail.setItem(true);
+    }
 
     setState(() {
       _activeSpaceId = spaceId;
@@ -94,33 +108,35 @@ class ChatListController extends State<ChatList>
     _activeSpaceId = null;
   });
 
+  Future<void> _onCallEvent(CallEvent? event) async {
+    switch (event) {
+      case CallEventActionCallAccept():
+        _joinCallWith(event.callKitParams);
+        break;
+      case CallEventActionCallEnded():
+        final roomId = event.callKitParams.extra?.tryGet<String>('roomId');
+        if (roomId != null &&
+            Matrix.of(context).activeCallRoomId.value == roomId) {
+          Matrix.of(context).activeCallRoomId.value = null;
+        }
+        break;
+      case CallEventActionCallIncoming() || CallEventActionCallStart()
+          when PlatformInfos.isIOS:
+        // To have audio session correctly configured on iOS:
+        lk.AudioManager.instance.setEngineAvailability(.none);
+        break;
+      case CallEventActionCallToggleAudioSession() when PlatformInfos.isIOS:
+        // To have audio session correctly configured on iOS:
+        await lk.AudioManager.instance.setEngineAvailability(
+          event.isActive ? .defaultAvailability : .none,
+        );
+        break;
+      default:
+        break;
+    }
+  }
+
   Future<void> onChatTap(Room room) async {
-    final l10n = L10n.of(context);
-    final scaffoldMessenger = ScaffoldMessenger.of(context);
-    if (room.membership == Membership.invite) {
-      final joinResult = await showFutureLoadingDialog(
-        context: context,
-        future: () async {
-          final waitForRoom = room.client.waitForRoomInSync(
-            room.id,
-            join: true,
-          );
-          await room.join();
-          await waitForRoom;
-        },
-        exceptionContext: ExceptionContext.joinRoom,
-      );
-      if (joinResult.error != null) return;
-    }
-    if (!mounted) return;
-
-    if (room.membership == Membership.ban) {
-      scaffoldMessenger.showSnackBar(
-        SnackBar(content: Text(l10n.youHaveBeenBannedFromThisChat)),
-      );
-      return;
-    }
-
     if (room.membership == Membership.leave) {
       // METAL: addressed by id, not alias: /rooms/archive/:roomid is a path
       // segment, and an alias '#' collapses the path on reload. See
@@ -129,7 +145,7 @@ class ChatListController extends State<ChatList>
       return;
     }
 
-    if (room.isSpace) {
+    if (room.membership == .join && room.isSpace) {
       setActiveSpace(room.id);
       return;
     }
@@ -380,7 +396,9 @@ class ChatListController extends State<ChatList>
   // and app deep links are left out. Upstream shares them all in one dialog.
   void _processIncomingSharedMedia(List<SharedMediaFile> files) {
     files.removeWhere(
-      (file) => file.path.startsWith(AppConfig.deepLinkPrefix) == true,
+      (file) =>
+          file.path.startsWith(AppConfig.deepLinkPrefix) ||
+          Uri.tryParse(file.path)?.scheme == 'matrix',
     );
     if (files.isEmpty) return;
 
@@ -479,25 +497,58 @@ class ChatListController extends State<ChatList>
     }
   }
 
+  void _joinCallWith(CallKitParams params) {
+    final roomId = params.extra?.tryGet<String>('roomId');
+    final clientName = params.extra?.tryGet<String>('clientName');
+    if (roomId != null) {
+      context.go('/rooms/$roomId?client=$clientName&action=call');
+    }
+  }
+
   StreamSubscription? _onRoomTagUpdate;
+
+  @override
+  void didUpdateWidget(covariant ChatList oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.activeSpace != null &&
+        widget.activeSpace != oldWidget.activeSpace) {
+      setActiveSpace(widget.activeSpace!);
+    }
+  }
 
   @override
   void initState() {
     _initReceiveSharingIntent();
-    _activeSpaceId = widget.activeSpace;
 
     scrollController.addListener(_onScroll);
     _waitForFirstSync();
-    Matrix.of(context).voipPlugin?.context = context;
+    if (PlatformInfos.isMobile) {
+      _callEventSubscription = FlutterCallkitIncoming.onEvent.listen(
+        _onCallEvent,
+      );
+      // To have audio session correctly configured on iOS:
+      lk.AudioManager.instance.setAudioSessionManagementMode(
+        lk.AudioSessionManagementMode.externalCallSystem,
+      );
+      FlutterCallkitIncoming.activeCalls().then((calls) {
+        final params = calls.firstOrNull;
+        if (params == null) return;
+        _joinCallWith(params);
+      });
+    }
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       // METAL: guarded. The callback can run after the page is gone, and an
       // error here must not take the app down.
       try {
+        if (widget.activeSpace != null) {
+          setActiveSpace(widget.activeSpace!);
+        }
         if (mounted) {
           searchServer = Matrix.of(
             context,
           ).store.getString(_serverStoreNamespace);
-          Matrix.of(context).backgroundPush?.setupPush();
+          Matrix.of(context).backgroundPush?.setupPush(context);
           // METAL: upstream's "app has been updated" popup is not shown here.
           // Its actions open fluffy.chat's changelog and FluffyChat's donation
           // page, which do not belong in this app. Upstream has renamed the
@@ -554,6 +605,7 @@ class ChatListController extends State<ChatList>
     _coolDown?.cancel();
     _intentDataStreamSubscription?.cancel();
     _intentFileStreamSubscription?.cancel();
+    _callEventSubscription?.cancel();
     _onRoomTagUpdate?.cancel();
     scrollController.removeListener(_onScroll);
     searchController.dispose();
@@ -565,6 +617,7 @@ class ChatListController extends State<ChatList>
   }
 
   void _processPushHelperCrashReport() {
+    if (AppSettings.autoSendErrorReports.value != true) return;
     final store = Matrix.of(context).store;
     final report = store.getStringList(AppConfig.pushHelperCrashReportKey);
     if (report == null) return;
@@ -836,10 +889,8 @@ class ChatListController extends State<ChatList>
         );
         return;
       case ChatContextAction.block:
-        final inviteEvent = room.getState(
-          EventTypes.RoomMember,
-          room.client.userID!,
-        );
+        final inviteEvent = await room.requestUser(room.client.userID!);
+        if (!mounted) return;
         context.go(
           '/rooms/settings/security/ignorelist',
           extra: inviteEvent?.senderId,

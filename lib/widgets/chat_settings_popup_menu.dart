@@ -9,21 +9,13 @@ import 'package:fluffychat/config/app_config.dart'; // METAL
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 
 import 'matrix.dart';
 
-enum ChatPopupMenuActions {
-  details,
-  mute,
-  unmute,
-  encryption,
-  emote,
-  leave,
-  search,
-}
+enum ChatPopupMenuActions { details, encryption, leave, search }
 
 class ChatSettingsPopupMenu extends StatefulWidget {
   final Room room;
@@ -43,9 +35,6 @@ class ChatSettingsPopupMenuState extends State<ChatSettingsPopupMenu> {
     notificationChangeSub?.cancel();
     super.dispose();
   }
-
-  void goToEmoteSettings() =>
-      context.push('/rooms/${widget.room.id}/details/emotes');
 
   @override
   Widget build(BuildContext context) {
@@ -88,35 +77,19 @@ class ChatSettingsPopupMenuState extends State<ChatSettingsPopupMenu> {
                 }
 
                 break;
-              case ChatPopupMenuActions.mute:
-                await showFutureLoadingDialog(
-                  context: context,
-                  future: () =>
-                      widget.room.setPushRuleState(PushRuleState.mentionsOnly),
-                );
-                break;
-              case ChatPopupMenuActions.unmute:
-                await showFutureLoadingDialog(
-                  context: context,
-                  future: () =>
-                      widget.room.setPushRuleState(PushRuleState.notify),
-                );
-                break;
               case ChatPopupMenuActions.details:
                 _showChatDetails();
                 break;
               case ChatPopupMenuActions.search:
                 context.go('/rooms/${widget.room.id}/search');
                 break;
-              case ChatPopupMenuActions.emote:
-                goToEmoteSettings();
               case ChatPopupMenuActions.encryption:
                 context.go('/rooms/${widget.room.id}/encryption');
                 break;
             }
           },
           itemBuilder: (BuildContext context) => [
-            if (widget.displayChatDetails)
+            if (widget.displayChatDetails && widget.room.membership == .join)
               PopupMenuItem<ChatPopupMenuActions>(
                 value: ChatPopupMenuActions.details,
                 child: Row(
@@ -127,62 +100,32 @@ class ChatSettingsPopupMenuState extends State<ChatSettingsPopupMenu> {
                   ],
                 ),
               ),
-            if (widget.room.pushRuleState == PushRuleState.notify)
+            if (widget.room.membership case .join || .leave)
               PopupMenuItem<ChatPopupMenuActions>(
-                value: ChatPopupMenuActions.mute,
+                value: ChatPopupMenuActions.search,
                 child: Row(
                   children: [
-                    const Icon(Icons.notifications_off_outlined),
+                    const Icon(Icons.search_outlined),
                     const SizedBox(width: 12),
-                    Text(L10n.of(context).muteChat),
-                  ],
-                ),
-              )
-            else
-              PopupMenuItem<ChatPopupMenuActions>(
-                value: ChatPopupMenuActions.unmute,
-                child: Row(
-                  children: [
-                    const Icon(Icons.notifications_on_outlined),
-                    const SizedBox(width: 12),
-                    Text(L10n.of(context).unmuteChat),
+                    Text(L10n.of(context).search),
                   ],
                 ),
               ),
-            PopupMenuItem<ChatPopupMenuActions>(
-              value: ChatPopupMenuActions.search,
-              child: Row(
-                children: [
-                  const Icon(Icons.search_outlined),
-                  const SizedBox(width: 12),
-                  Text(L10n.of(context).search),
-                ],
-              ),
-            ),
             // METAL: only if encryption is on. METAL ships with encryption
             // off; upstream shows the entry unconditionally, which let a
             // member turn E2EE on for a room from the ⋮ menu.
             if (AppConfig.canEncrypt)
-              PopupMenuItem<ChatPopupMenuActions>(
-                value: ChatPopupMenuActions.encryption,
-                child: Row(
-                  children: [
-                    const Icon(Icons.lock_outlined),
-                    const SizedBox(width: 12),
-                    Text(L10n.of(context).encryption),
-                  ],
+              if (widget.room.membership case .join || .leave)
+                PopupMenuItem<ChatPopupMenuActions>(
+                  value: ChatPopupMenuActions.encryption,
+                  child: Row(
+                    children: [
+                      const Icon(Icons.lock_outlined),
+                      const SizedBox(width: 12),
+                      Text(L10n.of(context).encryption),
+                    ],
+                  ),
                 ),
-              ),
-            PopupMenuItem<ChatPopupMenuActions>(
-              value: ChatPopupMenuActions.emote,
-              child: Row(
-                children: [
-                  const Icon(Icons.emoji_emotions_outlined),
-                  const SizedBox(width: 12),
-                  Text(L10n.of(context).emoteSettings),
-                ],
-              ),
-            ),
             PopupMenuItem<ChatPopupMenuActions>(
               value: ChatPopupMenuActions.leave,
               child: Row(

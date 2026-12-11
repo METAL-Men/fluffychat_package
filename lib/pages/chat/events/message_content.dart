@@ -13,8 +13,8 @@ import 'package:fluffychat/metal/services/link_preview_service.dart';
 import 'package:fluffychat/pages/chat/events/poll.dart';
 import 'package:fluffychat/pages/chat/events/video_player.dart';
 import 'package:fluffychat/widgets/matrix.dart'; // METAL
-import 'package:flutter/material.dart';
 import 'package:html_unescape/html_unescape.dart'; // METAL
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 
 import '../../../config/app_config.dart';
@@ -67,6 +67,8 @@ class _MessageContentState extends State<MessageContent> {
       builder: (_) => Matrix(
         clients: matrixWidget.widget.clients,
         store: matrixWidget.store,
+        // METAL: passive; the app's own Matrix handles the clients.
+        listensToClients: false,
         child: ImageViewerWrapper(
           widget.event,
           timeline: widget.timeline,
@@ -127,11 +129,8 @@ class _MessageContentState extends State<MessageContent> {
           case MessageTypes.Audio:
             if (PlatformInfos.isMobile ||
                 PlatformInfos.isMacOS ||
-                PlatformInfos.isWeb
-            // Disabled until https://github.com/bleonard252/just_audio_mpv/issues/3
-            // is fixed
-            //   || PlatformInfos.isLinux
-            ) {
+                PlatformInfos.isWeb ||
+                PlatformInfos.isLinux) {
               return AudioPlayerWidget(
                 widget.event,
                 color: widget.textColor,

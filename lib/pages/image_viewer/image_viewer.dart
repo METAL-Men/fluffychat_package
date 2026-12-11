@@ -11,8 +11,8 @@ import 'package:fluffychat/utils/platform_infos.dart';
 // METAL: show_scaffold_dialog and share_scaffold_dialog imports removed;
 // forwardAction no longer opens ShareScaffoldDialog.
 import 'package:fluffychat/widgets/matrix.dart'; // METAL
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 
 import '../../utils/matrix_sdk_extensions/event_extension.dart';
@@ -65,10 +65,10 @@ class ImageViewerController extends State<ImageViewer> {
 
   void onKeyEvent(KeyEvent event) {
     switch (event.logicalKey) {
-      case LogicalKeyboardKey.arrowUp:
+      case LogicalKeyboardKey.arrowLeft:
         if (canGoBack) prevImage();
         break;
-      case LogicalKeyboardKey.arrowDown:
+      case LogicalKeyboardKey.arrowRight:
         if (canGoNext) nextImage();
         break;
     }

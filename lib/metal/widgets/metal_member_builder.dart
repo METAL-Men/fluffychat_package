@@ -4,7 +4,7 @@
 
 import 'package:fluffychat/metal/models/metal_member.dart';
 import 'package:fluffychat/metal/services/metal_api.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MetalMemberBuilder extends StatelessWidget {
   final Widget Function(BuildContext context, MetalMember? metalMember) builder;

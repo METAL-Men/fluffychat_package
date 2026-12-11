@@ -21,12 +21,14 @@ import 'package:collection/collection.dart';
 import 'package:cross_file/cross_file.dart';
 import 'package:fluffychat/pages/chat/events/image_bubble.dart';
 import 'package:fluffychat/pages/chat/send_file_dialog.dart';
+import 'package:fluffychat/pages/chat/sticker_picker_dialog.dart';
 import 'package:fluffychat/pages/chat_list/chat_list.dart';
 import 'package:fluffychat/utils/client_manager.dart';
 import 'package:fluffychat/widgets/fluffy_chat_app.dart';
 import 'package:fluffychat/widgets/matrix.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -51,6 +53,18 @@ Future<void> metalGroupImage(WidgetTester widgetTester) =>
 /// CHAT-18: react to a message.
 Future<void> metalReaction(WidgetTester widgetTester) =>
     widgetTester.startFluffyChatTest().then((tester) => tester._reaction());
+
+/// CHAT-19: invite a user from the invite screen, the user sees the invite.
+Future<void> metalInviteScreen(WidgetTester widgetTester) =>
+    widgetTester.startFluffyChatTest().then((tester) => tester._inviteScreen());
+
+/// CHAT-20: the sticker tab of the reaction picker.
+Future<void> metalStickerTab(WidgetTester widgetTester) =>
+    widgetTester.startFluffyChatTest().then((tester) => tester._stickerTab());
+
+/// CHAT-21: rotate an image in the editor of the send dialog and send it.
+Future<void> metalImageEditor(WidgetTester widgetTester) =>
+    widgetTester.startFluffyChatTest().then((tester) => tester._imageEditor());
 
 /// A valid 1x1 PNG. Sent through the app's send-file path, so no native file
 /// picker is needed.
@@ -236,6 +250,18 @@ extension on FluffyChatTester {
       await body(user2);
     } finally {
       // Cleanup only: failures here must not hide the real test result.
+      try {
+        // router.go does not dismiss modals on the root navigator (dialogs
+        // and bottom sheets), so a failure with one open would cascade.
+        final anyContext = tester.element(find.byType(Scaffold).first);
+        Navigator.of(
+          anyContext,
+          rootNavigator: true,
+        ).popUntil((route) => route is! PopupRoute);
+        await tester.pumpAndSettle();
+      } catch (e) {
+        debugPrint('[INTEGRATION TEST] closing popups failed: $e');
+      }
       try {
         await _goToChatList();
       } catch (e) {
@@ -603,6 +629,255 @@ extension on FluffyChatTester {
         (onUser2.content['m.relates_to'] as Map)['event_id'],
         target.eventId,
         reason: 'the reaction must relate to the message that was reacted to',
+      );
+    });
+  }
+
+  /// Opens the app's own [SendFileDialog] (the dialog every picker path ends
+  /// in) over the open chat with [files], since the native file picker cannot
+  /// be driven by integration_test. Everything is resolved before the dialog
+  /// is shown: its builder runs during tester.pumpAndSettle, and a guarded
+  /// tester API (such as the tester.state behind _appClient) called there
+  /// conflicts with it.
+  Future<void> _openSendFileDialog(Room room, List<XFile> files) async {
+    final chatContext = tester.element(find.byKey(Key('chat_input_field')));
+    final appRoom = _appClient.getRoomById(room.id)!;
+    // ignore: unawaited_futures
+    showAdaptiveDialog(
+      context: chatContext,
+      builder: (_) => SendFileDialog(
+        room: appRoom,
+        files: files,
+        outerContext: chatContext,
+        threadRootEventId: null,
+        threadLastEventId: null,
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  /// CHAT-19: the invite screen. User 1 creates a group, invites user 2 from
+  /// the invite screen (lib/pages/invitation_selection) and user 2 sees the
+  /// invite. User 2 does not accept, so the invite itself is what is checked.
+  Future<void> _inviteScreen() async {
+    await _withUser2((user2) async {
+      final user2Id = user2.userID!;
+      final groupName =
+          'METAL InviteScr ${DateTime.now().millisecondsSinceEpoch}';
+
+      await tapOn(FloatingActionButton);
+      await tapOn('Create group');
+      await enterText(TextField, groupName);
+      await scrollUntilVisible('Create a group and invite users');
+      await tapOn('Create a group and invite users');
+
+      // The invite screen: title "Invite contact", a search field, and a
+      // tile with an "Invite" button for every result.
+      await waitFor('Invite contact');
+      await enterText(TextField, user2Id, index: 0);
+      final inviteTile = find.widgetWithText(ListTile, user2Id);
+      await waitFor(inviteTile);
+      final inviteButton = find.descendant(
+        of: inviteTile,
+        matching: find.text('Invite'),
+      );
+      expect(inviteButton, findsOneWidget);
+      await tapOn(inviteButton);
+
+      // The screen confirms the invite ...
+      await waitFor('Contact has been invited to the group');
+
+      // ... user 2 sees a pending invite to the new group ...
+      final room = await _eventually<Room>(
+        () async =>
+            _appClient.rooms.firstWhereOrNull((r) => r.name == groupName),
+        'group "$groupName" in the app client',
+      );
+      final invited = await _eventually<Room>(() async {
+        final r = user2.getRoomById(room.id);
+        return r != null && r.membership == Membership.invite ? r : null;
+      }, 'invite to "$groupName" on user 2');
+      expect(invited.membership, Membership.invite);
+      expect(
+        room.getState(EventTypes.RoomMember, user2Id)?.content['membership'],
+        Membership.invite.name,
+        reason: 'user 1 must record user 2 as invited, not joined',
+      );
+
+      // ... and the invite screen now lists user 2 as a participant, whose
+      // button is disabled so a second invite cannot be sent.
+      await waitFor(
+        find.descendant(of: inviteTile, matching: find.text('Participant')),
+      );
+    });
+  }
+
+  /// CHAT-20: the sticker tab of the reaction picker. Long press a message,
+  /// open the custom reaction sheet (the "more reactions" button of the quick
+  /// reaction bar), and select its "Stickers" tab. METAL's Synapse users have
+  /// no sticker pack, so the tab shows its empty state; a pack, if there ever
+  /// is one, must show the pack grid instead.
+  Future<void> _stickerTab() async {
+    await _withUser2((user2) async {
+      final groupName =
+          'METAL Sticker ${DateTime.now().millisecondsSinceEpoch}';
+      final room = await _createGroupWithUser2(user2, groupName);
+      final text = 'METAL sticker ${DateTime.now().microsecondsSinceEpoch}';
+      await _sendTextInOpenChat(text);
+
+      await tester.longPress(find.text(text));
+      await tester.pumpAndSettle();
+      final customReaction = find.byTooltip('Custom reaction');
+      if (!await isVisible(customReaction)) {
+        // Fallback for layouts where a tap selects the message.
+        await tester.tap(find.text(text));
+        await tester.pumpAndSettle();
+      }
+      await waitFor(customReaction);
+      // The quick reaction bar scrolls sideways; the button is its last item.
+      await tester.ensureVisible(customReaction);
+      await tester.pumpAndSettle();
+      await tapOn(customReaction);
+
+      // The sheet has an "Emojis" and a "Stickers" tab.
+      final emojisTab = find.widgetWithText(Tab, 'Emojis');
+      final stickersTab = find.widgetWithText(Tab, 'Stickers');
+      await waitFor(stickersTab);
+      expect(emojisTab, findsOneWidget);
+      expect(stickersTab, findsOneWidget);
+      await tapOn(stickersTab);
+      await waitFor(StickerPickerDialog);
+
+      final packs = _appClient
+          .getRoomById(room.id)!
+          .getImagePacks(ImagePackUsage.emoticon);
+      if (packs.isEmpty) {
+        // No pack configured: the empty state of the tab.
+        await waitFor('No emotes found. 😕');
+        expect(find.text('Discover'), findsOneWidget);
+      } else {
+        expect(
+          find.descendant(
+            of: find.byType(StickerPickerDialog),
+            matching: find.byType(GridView),
+          ),
+          findsWidgets,
+        );
+      }
+
+      // Close the sheet without reacting. The long press selected the
+      // message and closing the sheet keeps it selected, so the input row
+      // shows forward/reply buttons until the selection is cleared with the
+      // app bar's "Close" button.
+      await tapOn(find.byType(CloseButton));
+      await _eventually<bool>(
+        () async =>
+            find.byType(StickerPickerDialog).evaluate().isEmpty ? true : null,
+        'the sticker sheet to close',
+      );
+      await tapOn(find.byTooltip('Close'));
+      await waitFor(Key('chat_input_field'));
+    });
+  }
+
+  /// CHAT-21: the image editor. Open the send dialog with an image, open the
+  /// editor from it, rotate the image once, save, send. User 2 receives an
+  /// `m.image` whose pixels are the rotated image.
+  Future<void> _imageEditor() async {
+    await _withUser2((user2) async {
+      final groupName = 'METAL Editor ${DateTime.now().millisecondsSinceEpoch}';
+      final room = await _createGroupWithUser2(user2, groupName);
+      final fileName =
+          'metal_edit_${DateTime.now().microsecondsSinceEpoch}.png';
+
+      // A 40x20 image, so a rotation by a quarter turn changes its size to
+      // 20x40.
+      final source = img.Image(width: 40, height: 20);
+      img.fill(source, color: img.ColorRgb8(255, 0, 0));
+      img.fillRect(
+        source,
+        x1: 20,
+        y1: 0,
+        x2: 39,
+        y2: 19,
+        color: img.ColorRgb8(0, 0, 255),
+      );
+      final sourcePng = img.encodePng(source);
+      final files = [
+        XFile.fromData(
+          sourcePng,
+          path: fileName,
+          name: fileName,
+          mimeType: 'image/png',
+        ),
+      ];
+      expect(files.single.name, fileName);
+
+      await _openSendFileDialog(room, files);
+      await waitFor('Send image');
+
+      // The edit button on the preview opens the editor. The rotate buttons
+      // only appear once the editor has decoded the image.
+      await tapOn(find.byTooltip('Edit image'));
+      final rotateRight = find.byTooltip('Rotate right');
+      await waitFor(rotateRight);
+      await tapOn(rotateRight);
+      await tapOn(find.byTooltip('Save'));
+
+      // Saving composes the PNG asynchronously, then pops the editor.
+      await _eventually<bool>(
+        () async => rotateRight.evaluate().isEmpty ? true : null,
+        'the image editor to close after saving',
+      );
+      await tester.pumpAndSettle();
+      await waitFor('Send image');
+
+      // Compression would re-encode the PNG; keep the bytes for the check.
+      await tapOn(find.byType(Switch));
+      await tapOn('Send');
+
+      // The fresh room holds this one image only, so it is found by type,
+      // sender and sync status; the body is asserted separately below.
+      final appClient = _appClient;
+      bool isImage(Event e) =>
+          e.type == EventTypes.Message &&
+          e.messageType == MessageTypes.Image &&
+          e.senderId == appClient.userID &&
+          e.status.isSynced;
+
+      final Event sent;
+      try {
+        sent = await _eventually<Event>(
+          () => _findEvent(appClient, room.id, isImage),
+          'synced edited image in the timeline of user 1',
+        );
+      } on TestFailure catch (e) {
+        throw TestFailure(
+          '${e.message}; '
+          '${await _imageSendDiagnostics(appClient, appClient.getRoomById(room.id)!, fileName)}',
+        );
+      }
+      expect(sent.senderId, appClient.userID);
+      // An edited image keeps its file name (an empty body was a product bug).
+      expect(sent.content['body'], fileName);
+
+      final received = await _eventually<Event>(
+        () => _findEvent(user2, room.id, isImage),
+        'edited image in the timeline of user 2',
+      );
+      expect(received.senderId, appClient.userID);
+      expect(received.messageType, MessageTypes.Image);
+      expect(received.content['body'], fileName);
+      expect(received.content['url'], startsWith('mxc://'));
+
+      // The editor re-encodes to PNG and the rotation turned 40x20 into 20x40.
+      final downloaded = await received.downloadAndDecryptAttachment();
+      final result = img.decodePng(downloaded.bytes);
+      expect(result, isNotNull, reason: 'the sent image must be a PNG');
+      expect(
+        [result!.width, result.height],
+        [20, 40],
+        reason: 'one rotation by a quarter turn swaps width and height',
       );
     });
   }

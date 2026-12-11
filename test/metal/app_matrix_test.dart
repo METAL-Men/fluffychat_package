@@ -10,8 +10,8 @@
 import 'package:fluffychat/metal/metal_app_shell.dart';
 import 'package:fluffychat/widgets/fluffy_chat_app.dart';
 import 'package:fluffychat/widgets/matrix.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../integration_test/utils/app_matrix.dart';
 import '../helpers/fake_client.dart';
@@ -47,4 +47,38 @@ void main() {
       expect(tester.state<MatrixState>(findAppMatrix()), same(pageMatrix));
     },
   );
+
+  testWidgetsThenUnmount(
+    'disposeAppClients stops the client both Matrix widgets hold, once',
+    (tester) async {
+      final client = await pumpLoggedInClient(tester);
+      final store = await initFakeAppSettings();
+
+      await tester.pumpWidget(
+        metalAppShell(
+          clients: [client],
+          store: store,
+          router: FluffyChatApp.router,
+          app: FluffyChatApp(
+            clients: [client],
+            store: store,
+            appLockSettings: (pincode: null, useBiometrics: false),
+            testWidget: const SizedBox(),
+          ),
+        ),
+      );
+      await pumpL10n(tester);
+      expect(find.byType(Matrix), findsNWidgets(2));
+
+      final disposed = await tester.runAsync(disposeAppClients);
+      expect(disposed, {client});
+    },
+  );
+
+  testWidgets('disposeAppClients does nothing without a Matrix', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const SizedBox());
+    expect(await tester.runAsync(disposeAppClients), isEmpty);
+  });
 }

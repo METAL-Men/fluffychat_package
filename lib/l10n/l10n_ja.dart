@@ -9,6 +9,36 @@ class L10nJa extends L10n {
   L10nJa([String locale = 'ja']) : super(locale);
 
   @override
+  String get editImage => 'Edit image';
+
+  @override
+  String get rotateLeft => 'Rotate left';
+
+  @override
+  String get rotateRight => 'Rotate right';
+
+  @override
+  String get mirror => 'Mirror';
+
+  @override
+  String get save => '保存';
+
+  @override
+  String get draw => 'Draw';
+
+  @override
+  String get undo => '取り消し';
+
+  @override
+  String get clear => 'クリア';
+
+  @override
+  String get eraser => '消しゴム';
+
+  @override
+  String get crop => '切り抜き';
+
+  @override
   String get repeatPassword => 'パスワードを繰り返そ';
 
   @override
@@ -50,6 +80,9 @@ class L10nJa extends L10n {
 
   @override
   String get account => 'アカウント';
+
+  @override
+  String get accountsAndSettings => 'アカウントと設定';
 
   @override
   String activatedEndToEndEncryption(String username) {
@@ -124,13 +157,13 @@ class L10nJa extends L10n {
   String get archive => 'アーカイブ';
 
   @override
-  String get areGuestsAllowedToJoin => 'ゲストユーザーの参加を許可する';
+  String get areGuestsAllowedToJoin => 'ゲストユーザーの参加は許可されていますか？';
 
   @override
   String get areYouSure => 'これでよろしいですか？';
 
   @override
-  String get discardEdits => 'You have unsaved changes. Discard your edits?';
+  String get discardEdits => '保存されていない変更があります。編集内容を破棄しますか？';
 
   @override
   String get areYouSureYouWantToLogout => 'ログアウトしてよろしいですか？';
@@ -506,9 +539,6 @@ class L10nJa extends L10n {
   String get emoteKeyboardNoRecents => '最近使われた絵文字がここに表示されます…';
 
   @override
-  String get emoteSettings => 'Emote設定';
-
-  @override
   String get globalChatId => 'グローバルチャットID';
 
   @override
@@ -517,9 +547,6 @@ class L10nJa extends L10n {
   @override
   String get accessAndVisibilityDescription =>
       '誰がこのチャットに参加できて、どのように発見することができるか。';
-
-  @override
-  String get calls => '通話';
 
   @override
   String get customEmojisAndStickers => 'カスタム絵文字とステッカー';
@@ -933,9 +960,6 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get directChat => 'ダイレクトチャット';
-
-  @override
   String redactedByBecause(String username, String reason) {
     return '$usernameによって削除済み。理由:「$reason」';
   }
@@ -978,7 +1002,15 @@ class L10nJa extends L10n {
   String get roomHasBeenUpgraded => '部屋はアップグレードされました';
 
   @override
+  String sendingFilesDoNotExit(int count) {
+    return 'Sending $count files... Please do not exit!';
+  }
+
+  @override
   String get roomVersion => 'ルームバージョン';
+
+  @override
+  String get compressingVideo => '動画を圧縮しています...';
 
   @override
   String get saveFile => 'ファイルを保存';
@@ -1186,9 +1218,6 @@ class L10nJa extends L10n {
   String get verifyTitle => '他のアカウントを確認中';
 
   @override
-  String get videoCall => '音声通話';
-
-  @override
   String get visibilityOfTheChatHistory => 'チャット履歴の表示';
 
   @override
@@ -1222,7 +1251,7 @@ class L10nJa extends L10n {
   String get whoIsAllowedToJoinThisGroup => '誰がこのチャットに入れますか';
 
   @override
-  String get whyDoYouWantToReportThis => 'これを通報する理由';
+  String get whyDoYouWantToReportThis => 'なぜこれを報告したいのですか？';
 
   @override
   String get withTheseAddressesRecoveryDescription =>
@@ -1239,9 +1268,6 @@ class L10nJa extends L10n {
 
   @override
   String get youAreNoLongerParticipatingInThisChat => 'あなたはもうこのチャットの参加者ではありません';
-
-  @override
-  String get youHaveBeenBannedFromThisChat => 'チャットからBANされてしまいました';
 
   @override
   String get yourPublicKey => 'あなたの公開鍵';
@@ -1282,24 +1308,11 @@ class L10nJa extends L10n {
   String get emojis => '絵文字';
 
   @override
-  String get placeCall => '電話をかける';
-
-  @override
-  String get voiceCall => '音声通話';
-
-  @override
   String get unsupportedAndroidVersion => 'サポートされていないAndroidのバージョン';
 
   @override
   String get unsupportedAndroidVersionLong =>
       'この機能を利用するには、より新しいAndroidのバージョンが必要です。アップデートまたはLineage OSのサポートをご確認ください。';
-
-  @override
-  String get videoCallsBetaWarning =>
-      'ビデオ通話は、現在ベータ版であることにご注意ください。すべてのプラットフォームで期待通りに動作しない、あるいはまったく動作しない可能性があります。';
-
-  @override
-  String get experimentalVideoCalls => '実験的なビデオ通話';
 
   @override
   String get youRejectedTheInvitation => '招待を拒否しました';
@@ -1383,23 +1396,14 @@ class L10nJa extends L10n {
   String get custom => 'カスタム';
 
   @override
-  String get foregroundServiceRunning => 'この通知は、フォアグラウンド サービスの実行中に表示されます。';
-
-  @override
-  String get screenSharingTitle => '画面共有';
-
-  @override
-  String get screenSharingDetail => 'FuffyChatで画面を共有しています';
-
-  @override
-  String get whyIsThisMessageEncrypted => 'このメッセージが読めない理由';
+  String get whyIsThisMessageEncrypted => 'なぜこのメッセージは読めないのですか？';
 
   @override
   String get noKeyForThisMessage =>
       'This can happen if the message was sent before you have signed in to your account at this device.\n\nIt is also possible that the sender has blocked your device or something went wrong with the internet connection.\n\nAre you able to read the message on another session? Then you can transfer the message from it! Go to Settings > Devices and make sure that your devices have verified each other. When you open the room the next time and both sessions are in the foreground, the keys will be transmitted automatically.\n\nDo you not want to lose the keys when logging out or switching devices? Make sure that you have enabled the chat backup in the settings.';
 
   @override
-  String get newSpace => '新しいスペース';
+  String get newSpace => '新規スペース';
 
   @override
   String get doNotShowAgain => '今後表示しない';
@@ -1411,7 +1415,7 @@ class L10nJa extends L10n {
 
   @override
   String get newSpaceDescription =>
-      'Spaces allows you to consolidate your chats and build private or public communities.';
+      'スペースを使えば、チャットを集約し、プライベートまたはパブリックなコミュニティを作成できます。';
 
   @override
   String get encryptThisChat => 'このチャットを暗号化する';
@@ -1460,7 +1464,7 @@ class L10nJa extends L10n {
       '😭 おっと。問題が発生しました。必要があれば、このバグを開発者に報告することができます。';
 
   @override
-  String get report => 'report';
+  String get report => 'レポート';
 
   @override
   String get setColorTheme => 'カラーテーマの設定：';
@@ -1546,8 +1550,7 @@ class L10nJa extends L10n {
   String get groupCanBeFoundViaSearch => 'グループは検索で見つけることができます';
 
   @override
-  String get wrongRecoveryKey =>
-      'Sorry... this does not seem to be the correct recovery key.';
+  String get wrongRecoveryKey => '申し訳ありません。これは正しい回復キーではないようです。';
 
   @override
   String get commandHint_sendraw => '生のJSONを送信する';
@@ -1577,7 +1580,7 @@ class L10nJa extends L10n {
   String get pleaseChooseAStrongPassword => '強力なパスワードを選択してください';
 
   @override
-  String get passwordsDoNotMatch => 'Passwords do not match';
+  String get passwordsDoNotMatch => 'パスワードが一致しません';
 
   @override
   String get passwordIsWrong => 'Your entered password is wrong';
@@ -1589,7 +1592,7 @@ class L10nJa extends L10n {
   String get createNewAddress => 'Create new address';
 
   @override
-  String get joinSpace => 'Join space';
+  String get joinSpace => 'スペースに参加する';
 
   @override
   String get publicSpaces => 'Public spaces';
@@ -1612,10 +1615,10 @@ class L10nJa extends L10n {
   String get searchMore => 'Search more...';
 
   @override
-  String get gallery => 'Gallery';
+  String get gallery => 'ギャラリー';
 
   @override
-  String get files => 'Files';
+  String get files => 'ファイル';
 
   @override
   String sessionLostBody(String url, String error) {
@@ -1628,7 +1631,7 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get sendReadReceipts => 'Send read receipts';
+  String get sendReadReceipts => '既読通知を送信';
 
   @override
   String get sendTypingNotificationsDescription =>
@@ -1693,7 +1696,7 @@ class L10nJa extends L10n {
   String get incomingMessages => 'Incoming messages';
 
   @override
-  String get stickers => 'Stickers';
+  String get stickers => 'ステッカー';
 
   @override
   String get discover => 'Discover';
@@ -1714,7 +1717,7 @@ class L10nJa extends L10n {
       'Database encryption is not supported on this platform';
 
   @override
-  String thereAreCountUsersBlocked(Object count) {
+  String thereAreCountUsersBlocked(num count) {
     return 'Right now there are $count users blocked.';
   }
 
@@ -1777,6 +1780,14 @@ class L10nJa extends L10n {
   String get changelog => '変更履歴';
 
   @override
+  String updateAvailable(String version) {
+    return 'Update $version available';
+  }
+
+  @override
+  String get download => 'Download';
+
+  @override
   String get sendCanceled => '送信を取り消しました';
 
   @override
@@ -1784,13 +1795,10 @@ class L10nJa extends L10n {
 
   @override
   String get doesNotSeemToBeAValidHomeserver =>
-      'Doesn\'t seem to be a compatible homeserver. Wrong URL?';
+      '互換性のあるホームサーバーではないようです。正しいURLですか？';
 
   @override
   String get calculatingFileSize => 'ファイルサイズを計算しています…';
-
-  @override
-  String get sendingAttachment => '添付ファイルを送信しています…';
 
   @override
   String get oneOfYourDevicesIsNotVerified => 'いずれかのデバイスが認証されていません';
@@ -1818,7 +1826,7 @@ class L10nJa extends L10n {
   String get noContactInformationProvided => 'サーバーから有効な連絡先情報が提供されていません';
 
   @override
-  String get contactServerAdmin => 'Contact server admin';
+  String get contactServerAdmin => 'サーバー管理者に連絡';
 
   @override
   String get contactServerSecurity => 'Contact server security';
@@ -2015,7 +2023,7 @@ class L10nJa extends L10n {
       'Notifies the user about messages in one-to-one rooms.';
 
   @override
-  String get notificationRuleMessage => 'Message';
+  String get notificationRuleMessage => 'メッセージ';
 
   @override
   String get notificationRuleMessageDescription =>
@@ -2067,7 +2075,7 @@ class L10nJa extends L10n {
       'Which devices should be trusted so that they can read along your messages in encrypted chats?';
 
   @override
-  String get allDevices => 'All devices';
+  String get allDevices => 'すべてのデバイス';
 
   @override
   String get crossVerifiedDevicesIfEnabled =>
@@ -2161,10 +2169,10 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get startPoll => 'Start poll';
+  String get startPoll => '投票を開始する';
 
   @override
-  String get endPoll => 'End poll';
+  String get endPoll => '投票を終了する';
 
   @override
   String get answersVisible => 'Answers visible';
@@ -2214,13 +2222,13 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get thread => 'Thread';
+  String get thread => 'スレッド';
 
   @override
-  String get backToMainChat => 'Back to main chat';
+  String get backToMainChat => 'メインチャットに戻る';
 
   @override
-  String get saveChanges => 'Save changes';
+  String get saveChanges => '変更を保存';
 
   @override
   String get createSticker => 'Create sticker or emoji';
@@ -2285,28 +2293,27 @@ class L10nJa extends L10n {
   String get advancedConfigurations => 'Advanced configurations';
 
   @override
-  String get signIn => 'Sign in';
+  String get signIn => 'ログイン';
 
   @override
-  String get createNewAccount => 'Create new account';
+  String get createNewAccount => 'アカウントを作成';
 
   @override
   String get signUpGreeting =>
-      'FluffyChat is decentralized! Select a server where you want to create your account and let\'s go!';
+      'FluffyChatは分散型です！アカウントを作成したいサーバーを選択して、さあ始めましょう！';
 
   @override
   String get signInGreeting =>
       'You already have an account in Matrix? Welcome back! Select your homeserver and sign in.';
 
   @override
-  String get theProcessWasCanceled => 'The process was canceled.';
+  String get theProcessWasCanceled => '処理はキャンセルされました。';
 
   @override
   String get join => '参加';
 
   @override
-  String get searchOrEnterHomeserverAddress =>
-      'Search or enter homeserver address';
+  String get searchOrEnterHomeserverAddress => 'ホームサーバーのアドレスを検索、または入力する';
 
   @override
   String get matrixId => 'Matrix ID';
@@ -2361,16 +2368,16 @@ class L10nJa extends L10n {
   String get playSoundOnNotification => 'Play sound on notification';
 
   @override
-  String get addTag => 'Add tag';
+  String get addTag => 'タグを追加';
 
   @override
-  String get removeTag => 'Remove tag';
+  String get removeTag => 'タグを削除';
 
   @override
-  String get tagName => 'Tag name';
+  String get tagName => 'タグ名';
 
   @override
-  String get createNewTag => 'Create new tag';
+  String get createNewTag => '新規タグ';
 
   @override
   String get hideRoomsInSpaces => 'Hide rooms that are in a space';
@@ -2380,7 +2387,7 @@ class L10nJa extends L10n {
       'This release was only possible thanks to your support. FluffyChat remains free, open-source, and entirely community-driven.';
 
   @override
-  String get showThumbnailsInTimeline => 'Show thumbnails of images and videos';
+  String get showThumbnailsInTimeline => '画像と動画のサムネイルを表示';
 
   @override
   String get appSubtitle => 'Secure [matrix] Communication';
@@ -2402,10 +2409,10 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get encryptedMessage => 'Encrypted message';
+  String get encryptedMessage => '暗号化されたメッセージ';
 
   @override
-  String get unencryptedMessage => 'Unencrypted message';
+  String get unencryptedMessage => '暗号化されていないメッセージ';
 
   @override
   String get messageCanOnlyBeReadByUser =>
@@ -2432,7 +2439,7 @@ class L10nJa extends L10n {
       'Please pick one of your other devices, to verify this session:';
 
   @override
-  String get resetAccount => 'Reset account';
+  String get resetAccount => 'アカウントをリセット';
 
   @override
   String get restoreCryptoIdentity => 'Restore Crypto Identity';
@@ -2454,7 +2461,7 @@ class L10nJa extends L10n {
   String get unlock => 'Unlock';
 
   @override
-  String get openFile => 'Open file';
+  String get openFile => 'ファイルを開く';
 
   @override
   String get resetAccountWarning =>
@@ -2465,10 +2472,10 @@ class L10nJa extends L10n {
       'FluffyChat uses end to end encryption. To not lose your messages, please choose a strong passphrase to secure your crypto identity and your encrypted message backup.';
 
   @override
-  String get newPassphrase => 'New passphrase';
+  String get newPassphrase => '新しいパスフレーズ';
 
   @override
-  String get repeatPassphrase => 'Repeat passphrase';
+  String get repeatPassphrase => 'パスフレーズの再入力';
 
   @override
   String get passphrasesMatch => 'Passphrases match';
@@ -2492,10 +2499,10 @@ class L10nJa extends L10n {
       'Please note down your recovery key to be able to restore your encrypted messages and your crypto identity on.';
 
   @override
-  String get saveAsFile => 'Save as file';
+  String get saveAsFile => 'ファイルを保存';
 
   @override
-  String get youAreReadyToStart => 'You are ready to start!';
+  String get youAreReadyToStart => '準備完了です！';
 
   @override
   String get noUserKeyFound => 'No user key found';
@@ -2515,34 +2522,34 @@ class L10nJa extends L10n {
   String get noCurve25519KeyFound => 'No curve25519 key found';
 
   @override
-  String get messageNotDecryptable => 'Message not decryptable';
+  String get messageNotDecryptable => 'メッセージを復号できません';
 
   @override
   String get today => '今日';
 
   @override
-  String get sending => 'Sending';
+  String get sending => '送信中';
 
   @override
-  String get generatingThumbnail => 'Generating thumbnail';
+  String get generatingThumbnail => 'サムネイル生成中';
 
   @override
-  String get encrypting => 'Encrypting';
+  String get encrypting => '暗号化しています';
 
   @override
-  String get uploading => 'Uploading';
+  String get uploading => 'アップロード中';
 
   @override
-  String get edited => '(edited)';
+  String get edited => '（編集済）';
 
   @override
-  String get couldNotBeSent => 'Could not be sent';
+  String get couldNotBeSent => '送信できませんでした';
 
   @override
   String get yesterday => '昨日';
 
   @override
-  String get resetRecoveryKey => 'Reset recovery key';
+  String get resetRecoveryKey => '回復キーのリセット';
 
   @override
   String get pleaseEnter6Digits =>
@@ -2556,10 +2563,10 @@ class L10nJa extends L10n {
       'Are you sure you want to disable the app lock?';
 
   @override
-  String get enableBiometrics => 'Enable biometric authentication';
+  String get enableBiometrics => '生体認証を有効にする';
 
   @override
-  String get disableBiometrics => 'Disable biometric authentication';
+  String get disableBiometrics => '生体認証を無効にする';
 
   @override
   String get biometricsDescription =>
@@ -2569,7 +2576,7 @@ class L10nJa extends L10n {
   String get useAppLock => 'Use app lock';
 
   @override
-  String get unlockWithBiometrics => 'Unlock with biometric authentication';
+  String get unlockWithBiometrics => '生体認証でロック解除';
 
   @override
   String get resetPin => 'Reset pin';
@@ -2583,5 +2590,153 @@ class L10nJa extends L10n {
       one: 'one message',
     );
     return 'Forward $_temp0?';
+  }
+
+  @override
+  String get loadingMessages => 'メッセージを読み込み中...';
+
+  @override
+  String get buildDoesNotSupportFirebase =>
+      'This build does not support firebase cloud messaging.';
+
+  @override
+  String get unableToRegisterDeviceForFirebase =>
+      'Unable to register device for firebase cloud messaging.';
+
+  @override
+  String get unifiedPushDistributors => 'Unified Push distributors:';
+
+  @override
+  String get doubleTapToReact => 'Double-tap to react';
+
+  @override
+  String get doubleTapToReactDescription =>
+      'Double-tap a message to react instead of selecting text';
+
+  @override
+  String get doubleTapReaction => 'Double-tap reaction';
+
+  @override
+  String get shareCrashReports => 'Share crash reports';
+
+  @override
+  String get shareCrashReportsDescription =>
+      'Automatically share crash reports with the developers?';
+
+  @override
+  String countActiveCallMembers(int count) {
+    return '$count active call members';
+  }
+
+  @override
+  String get enterCall => 'Enter call';
+
+  @override
+  String get videoCallsBetaWarning =>
+      'ビデオ通話はベータ版の機能です。不具合や予期しない動作を生じる可能性があります。フィードバックをお待ちしております。';
+
+  @override
+  String get noDevicesFound => 'デバイスが見つかりません';
+
+  @override
+  String get incomingCall => '着信';
+
+  @override
+  String get videoCall => 'ビデオ通話';
+
+  @override
+  String get voiceCall => '音声通話';
+
+  @override
+  String get missedCall => '不在着信';
+
+  @override
+  String get callBack => 'かけ直す';
+
+  @override
+  String get hangUp => 'Hang up';
+
+  @override
+  String get waitingForParticipant => 'Waiting for participant...';
+
+  @override
+  String get decline => 'Decline';
+
+  @override
+  String get startCall => '通話開始';
+
+  @override
+  String get selectCamera => 'カメラを選択';
+
+  @override
+  String get selectMicrophone => 'マイクを選択';
+
+  @override
+  String get selectSpeaker => 'スピーカーを選択';
+
+  @override
+  String get toggleMicrophone => 'Toggle microphone';
+
+  @override
+  String get toggleCamera => 'Toggle camera';
+
+  @override
+  String get startScreensharing => 'Start screensharing';
+
+  @override
+  String get stopScreensharing => 'Stop screensharing';
+
+  @override
+  String get raiseHand => '挙手する';
+
+  @override
+  String get stopRaiseHand => 'Stop raise hand';
+
+  @override
+  String get preferSpeaker => 'Prefer speaker';
+
+  @override
+  String unexpectedErrorOccurded(String msg) {
+    return 'Unfortunately, an unexpected error has occurred: $msg';
+  }
+
+  @override
+  String incomingCallFrom(String user) {
+    return 'Incoming call from $user';
+  }
+
+  @override
+  String serverRespondedWithError(String error) {
+    return 'The server has replied with an error message: $error';
+  }
+
+  @override
+  String get sharedLocation => 'Shared location';
+
+  @override
+  String get pasteImage => 'Paste image';
+
+  @override
+  String get noImageInClipboard => 'No image in clipboard';
+
+  @override
+  String get doYouAlsoWantToBlock => 'Do you also want to block this user?';
+
+  @override
+  String get declineAndBlock => 'Decline and block';
+
+  @override
+  String senderHasInvitedYouToTheChat(String sender, String nameOrAlias) {
+    return '$sender has invited you to the chat \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderHasInvitedYouToTheSpace(String sender, String nameOrAlias) {
+    return '$sender has invited you to the space \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderMessage(String sender, String message) {
+    return '$sender: $message';
   }
 }

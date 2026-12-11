@@ -11,10 +11,11 @@ list(APPEND FLUTTER_PLUGIN_LIST
   flutter_secure_storage_linux
   flutter_webrtc
   handy_window
+  livekit_client
+  media_kit_libs_linux
   pasteboard
   record_linux
   screen_retriever_linux
-  sqlcipher_flutter_libs
   url_launcher_linux
   webcrypto
   window_manager

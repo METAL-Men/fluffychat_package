@@ -6,6 +6,7 @@
 import 'dart:convert';
 
 import 'package:fluffychat/config/setting_keys.dart';
+import 'package:fluffychat/metal/utils/post_login_route.dart';
 import 'package:fluffychat/pages/intro/intro_page.dart';
 import 'package:fluffychat/pages/sign_in/view_model/model/public_homeserver_data.dart';
 import 'package:fluffychat/utils/localized_exception_extension.dart';
@@ -13,8 +14,8 @@ import 'package:fluffychat/utils/matrix_sdk_extensions/oidc_session_json_extensi
 import 'package:fluffychat/utils/sign_in_flows/check_homeserver.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix_api_lite/utils/logs.dart';
 import 'package:matrix/msc_extensions/msc_2964_oidc_login_flow/msc_2964_oidc_login_flow.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -81,7 +82,8 @@ class _IntroPagePresenterState extends State<IntroPagePresenter> {
       await client.checkHomeserver(homeserverUrl);
       await client.oidcLogin(session: session, code: code, state: state);
       if (!mounted) return;
-      context.go('/backup');
+      // METAL: no chat backup screen while encryption is off; see metalPostLoginRoute.
+      context.go(metalPostLoginRoute());
     } catch (e, s) {
       Logs().w('Unable to login via OIDC', e, s);
       if (mounted) {

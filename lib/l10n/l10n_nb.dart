@@ -9,6 +9,36 @@ class L10nNb extends L10n {
   L10nNb([String locale = 'nb']) : super(locale);
 
   @override
+  String get editImage => 'Rediger bilde';
+
+  @override
+  String get rotateLeft => 'Roter til venstre';
+
+  @override
+  String get rotateRight => 'Roter til høyre';
+
+  @override
+  String get mirror => 'Speil';
+
+  @override
+  String get save => 'Lagre';
+
+  @override
+  String get draw => 'Tegn';
+
+  @override
+  String get undo => 'Angre';
+
+  @override
+  String get clear => 'Tøm';
+
+  @override
+  String get eraser => 'Viskelær';
+
+  @override
+  String get crop => 'Beskjær';
+
+  @override
   String get repeatPassword => 'Gjenta passord';
 
   @override
@@ -52,8 +82,11 @@ class L10nNb extends L10n {
   String get account => 'Konto';
 
   @override
+  String get accountsAndSettings => 'Kontoer og innstillinger';
+
+  @override
   String activatedEndToEndEncryption(String username) {
-    return '$username skrudde på ende-til-ende -kryptering';
+    return '$username skrudde på ende-til-ende-kryptering';
   }
 
   @override
@@ -69,7 +102,7 @@ class L10nNb extends L10n {
   }
 
   @override
-  String get addToSpace => 'Legg til område';
+  String get addToSpace => 'Legg til romgruppe';
 
   @override
   String get admin => 'Administrator';
@@ -133,7 +166,8 @@ class L10nNb extends L10n {
   String get areYouSure => 'Er du sikker?';
 
   @override
-  String get discardEdits => 'You have unsaved changes. Discard your edits?';
+  String get discardEdits =>
+      'Du har endringer som ikke er lagret. Vil du forkaste endringene?';
 
   @override
   String get areYouSureYouWantToLogout => 'Er du sikker på at du vil logge ut?';
@@ -180,7 +214,7 @@ class L10nNb extends L10n {
   String get unread => 'Ulest';
 
   @override
-  String get space => 'Område';
+  String get space => 'Romgruppe';
 
   @override
   String get banFromChat => 'Bannlys fra sludring';
@@ -431,7 +465,13 @@ class L10nNb extends L10n {
 
   @override
   String countParticipants(int count) {
-    return '$count deltagere';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count deltakere',
+      one: '1 deltaker',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -451,7 +491,7 @@ class L10nNb extends L10n {
   String get createGroup => 'Opprett gruppe';
 
   @override
-  String get createNewSpace => 'Nytt område';
+  String get createNewSpace => 'Ny romgruppe';
 
   @override
   String get currentlyActive => 'Aktiv nå';
@@ -520,9 +560,6 @@ class L10nNb extends L10n {
   String get emoteKeyboardNoRecents => 'Nylig brukte emotes vil vises her ...';
 
   @override
-  String get emoteSettings => 'Smilefjes-innstillinger';
-
-  @override
   String get globalChatId => 'Global chat-ID';
 
   @override
@@ -531,9 +568,6 @@ class L10nNb extends L10n {
   @override
   String get accessAndVisibilityDescription =>
       'Hvem som har lov til å bli med i denne chatten og hvordan chatten kan oppdages.';
-
-  @override
-  String get calls => 'Anrop';
 
   @override
   String get customEmojisAndStickers =>
@@ -701,7 +735,7 @@ class L10nNb extends L10n {
   }
 
   @override
-  String get isTyping => 'skriver…';
+  String get isTyping => 'skriver';
 
   @override
   String joinedTheChat(String username) {
@@ -852,7 +886,7 @@ class L10nNb extends L10n {
   }
 
   @override
-  String get obtainingLocation => 'Henter sted …';
+  String get obtainingLocation => 'Henter lokasjon…';
 
   @override
   String get ok => 'Ok';
@@ -960,9 +994,6 @@ class L10nNb extends L10n {
   }
 
   @override
-  String get directChat => 'Direkte chat';
-
-  @override
   String redactedByBecause(String username, String reason) {
     return 'Redigert av $username fordi: «$reason»';
   }
@@ -1005,7 +1036,15 @@ class L10nNb extends L10n {
   String get roomHasBeenUpgraded => 'Rommet har blitt oppgradert';
 
   @override
+  String sendingFilesDoNotExit(int count) {
+    return 'Sender $count filer... Ikke avslutt!';
+  }
+
+  @override
   String get roomVersion => 'Rom versjon';
+
+  @override
+  String get compressingVideo => 'Komprimerer video...';
 
   @override
   String get saveFile => 'Lagre fil';
@@ -1092,7 +1131,7 @@ class L10nNb extends L10n {
 
   @override
   String sharedTheLocation(String username) {
-    return '$username delte posisjonen';
+    return '$username delte sin lokasjon';
   }
 
   @override
@@ -1105,10 +1144,10 @@ class L10nNb extends L10n {
   String get sourceCode => 'Kildekode';
 
   @override
-  String get spaceIsPublic => 'Området er offentlig';
+  String get spaceIsPublic => 'Romgruppen er offentlig';
 
   @override
-  String get spaceName => 'Navn på område';
+  String get spaceName => 'Navn på romgruppe';
 
   @override
   String startedACall(String senderName) {
@@ -1214,9 +1253,6 @@ class L10nNb extends L10n {
   String get verifyTitle => 'Bekrefter annen konto';
 
   @override
-  String get videoCall => 'Videosamtale';
-
-  @override
   String get visibilityOfTheChatHistory => 'Sludrehistorikkens synlighet';
 
   @override
@@ -1275,10 +1311,6 @@ class L10nNb extends L10n {
       'Du deltar ikke lenger i denne sludringen';
 
   @override
-  String get youHaveBeenBannedFromThisChat =>
-      'Du har blitt bannlyst fra denne sludringen';
-
-  @override
   String get yourPublicKey => 'Din offentlige nøkkel';
 
   @override
@@ -1294,7 +1326,7 @@ class L10nNb extends L10n {
   String get openGallery => 'Åpne galleri';
 
   @override
-  String get removeFromSpace => 'Fjern fra området';
+  String get removeFromSpace => 'Fjern fra romgruppe';
 
   @override
   String get markAsRead => 'Marker som lest';
@@ -1318,24 +1350,11 @@ class L10nNb extends L10n {
   String get emojis => 'Emojier';
 
   @override
-  String get placeCall => 'Ringe opp';
-
-  @override
-  String get voiceCall => 'Taleanrop';
-
-  @override
   String get unsupportedAndroidVersion => 'Usupportert Android-versjon';
 
   @override
   String get unsupportedAndroidVersionLong =>
       'Denne funksjonen krever en nyere Android-versjon. Se etter oppdateringer eller støtte for Lineage OS.';
-
-  @override
-  String get videoCallsBetaWarning =>
-      'Vær oppmerksom på at videosamtaler for øyeblikket er i betaversjon. Det fungerer kanskje ikke som forventet eller i det hele tatt.';
-
-  @override
-  String get experimentalVideoCalls => 'Eksperimentelle videoanrop';
 
   @override
   String get youRejectedTheInvitation => 'Du har avvist invitasjonen';
@@ -1419,16 +1438,6 @@ class L10nNb extends L10n {
   String get custom => 'Egendefinert';
 
   @override
-  String get foregroundServiceRunning =>
-      'Denne varslingen vises når forgrunnstjenesten kjører.';
-
-  @override
-  String get screenSharingTitle => 'skjermdeling';
-
-  @override
-  String get screenSharingDetail => 'Du deler skjermen din i FuffyChat';
-
-  @override
   String get whyIsThisMessageEncrypted =>
       'Hvorfor er denne meldingen uleselig?';
 
@@ -1437,7 +1446,7 @@ class L10nNb extends L10n {
       'Dette kan skje hvis meldingen ble sendt før du logget inn på kontoen din på denne enheten.\n\nDet er også mulig at senderen har blokkert enheten din, eller at noe gikk galt med internettforbindelsen.\n\nEr du i stand til å lese meldingen i en annen sesjon? Da kan du overføre meldingen fra den! Gå til Innstillinger > Enheter og sørg for at enhetene dine har verifisert hverandre. Neste gang du åpner rommet og begge sesjonene er i forgrunnen, vil nøklene bli overført automatisk.\n\nVil du unngå å miste nøklene når du logger ut eller bytter enhet? Sørg for at du har aktivert sikkerhetskopiering av chat i innstillingene.';
 
   @override
-  String get newSpace => 'Nytt område';
+  String get newSpace => 'Ny romgruppe';
 
   @override
   String get doNotShowAgain => 'Ikke vis igjen';
@@ -1449,7 +1458,7 @@ class L10nNb extends L10n {
 
   @override
   String get newSpaceDescription =>
-      'Områder lar deg samle chattene dine og bygge private eller offentlige fellesskap.';
+      'Romgrupper lar deg samle chattene dine og bygge private eller offentlige fellesskap.';
 
   @override
   String get encryptThisChat => 'Krypter denne chatten';
@@ -1633,13 +1642,13 @@ class L10nNb extends L10n {
   String get createNewAddress => 'Opprett ny adresse';
 
   @override
-  String get joinSpace => 'Bli med i området';
+  String get joinSpace => 'Bli med i romgruppe';
 
   @override
-  String get publicSpaces => 'Offentlige områder';
+  String get publicSpaces => 'Offentlige romgrupper';
 
   @override
-  String get addChatOrSubSpace => 'Legg til chat eller underområde';
+  String get addChatOrSubSpace => 'Add chat or sub space';
 
   @override
   String get thisDevice => 'Denne enheten:';
@@ -1759,13 +1768,13 @@ class L10nNb extends L10n {
       'Databasekryptering støttes ikke på denne plattformen';
 
   @override
-  String thereAreCountUsersBlocked(Object count) {
+  String thereAreCountUsersBlocked(num count) {
     return 'Akkurat nå er det $count blokkerte brukere.';
   }
 
   @override
   String goToSpace(Object space) {
-    return 'Gå til område: $space';
+    return 'Gå til romgruppe: $space';
   }
 
   @override
@@ -1822,6 +1831,14 @@ class L10nNb extends L10n {
   String get changelog => 'Endringslogg';
 
   @override
+  String updateAvailable(String version) {
+    return 'Oppdatering $version er tilgjengelig';
+  }
+
+  @override
+  String get download => 'Last ned';
+
+  @override
   String get sendCanceled => 'Sending avbrutt';
 
   @override
@@ -1833,9 +1850,6 @@ class L10nNb extends L10n {
 
   @override
   String get calculatingFileSize => 'Beregner filstørrelse...';
-
-  @override
-  String get sendingAttachment => 'Sender vedlegg...';
 
   @override
   String get oneOfYourDevicesIsNotVerified =>
@@ -2172,10 +2186,10 @@ class L10nNb extends L10n {
   String get moreEvents => 'Flere hendelser';
 
   @override
-  String get showMore => 'Show more';
+  String get showMore => 'Vis mer';
 
   @override
-  String get showLess => 'Show less';
+  String get showLess => 'Vis mindre';
 
   @override
   String get declineInvitation => 'Avslå invitasjon';
@@ -2195,7 +2209,7 @@ class L10nNb extends L10n {
 
   @override
   String get removeFromSpaceDescription =>
-      'Chatten blir fjernet fra området, men vises fortsatt i chatlisten din.';
+      'Chatten blir fjernet fra romgruppen, men vises fortsatt i chatlisten din.';
 
   @override
   String countChats(int chats) {
@@ -2204,12 +2218,12 @@ class L10nNb extends L10n {
 
   @override
   String spaceMemberOf(String spaces) {
-    return 'Områdemedlem av $spaces';
+    return 'Romgruppemedlem av $spaces';
   }
 
   @override
   String spaceMemberOfCanKnock(String spaces) {
-    return 'Et medlem av området $spaces kan banke på';
+    return 'Et medlem av romgruppen $spaces kan banke på';
   }
 
   @override
@@ -2426,215 +2440,364 @@ class L10nNb extends L10n {
   String get createNewTag => 'Opprett ny emneknagg';
 
   @override
-  String get hideRoomsInSpaces => 'Hide rooms that are in a space';
+  String get hideRoomsInSpaces => 'Skjul rom som er med i en romgruppe';
 
   @override
   String get possibleByYou =>
-      'This release was only possible thanks to your support. FluffyChat remains free, open-source, and entirely community-driven.';
+      'Denne versjonen var bare mulig takket være din støtte. FluffyChat forblir gratis, har åpen kildekode og er helt fellesskapsdrevet.';
 
   @override
-  String get showThumbnailsInTimeline => 'Show thumbnails of images and videos';
+  String get showThumbnailsInTimeline =>
+      'Vis miniatyrbilder av bilder og videoer';
 
   @override
-  String get appSubtitle => 'Secure [matrix] Communication';
+  String get appSubtitle => 'Sikker [matrix]-kommunikasjon';
 
   @override
   String get appDescription =>
-      'Communicate encrypted over the decentralized [matrix] network in an easy and accessible way for everyone.';
+      'Kommuniser kryptert over det desentraliserte [matrix]-nettverket på en enkel og tilgjengelig måte for alle.';
 
   @override
-  String get interactiveVerification => 'Interactive verification';
+  String get interactiveVerification => 'Interaktiv verifisering';
 
   @override
   String get interactiveVerificationDescription =>
-      'If you are next to each other or communicate via a secure channel then you can verify all devices at once by comparing a security number or emojis.';
+      'Hvis dere står ved siden av hverandre eller kommuniserer via en sikker kanal, kan dere verifisere alle enhetene samtidig ved å sammenligne et sikkerhetsnummer eller emojier.';
 
   @override
   String countUnverifiedDevices(int count) {
-    return '$count unverified devices in the chat.';
+    return '$count uverifiserte enheter i chatten.';
   }
 
   @override
-  String get encryptedMessage => 'Encrypted message';
+  String get encryptedMessage => 'Kryptert melding';
 
   @override
-  String get unencryptedMessage => 'Unencrypted message';
+  String get unencryptedMessage => 'Ukryptert melding';
 
   @override
   String get messageCanOnlyBeReadByUser =>
-      'Your message is end to end encrypted and can only be read by this user:';
+      'Din melding er ende-til-ende kryptert og kan bare leses av denne brukeren:';
 
   @override
   String get messageCanOnlyBeReadByUsers =>
-      'Your message is end to end encrypted and can only be read by these users:';
+      'Din melding er ende-til-ende kryptert og kan bare leses av disse brukerne:';
 
   @override
   String publicKey(String key) {
-    return 'Public key: $key';
+    return 'Offentlig nøkkel: $key';
   }
 
   @override
-  String get deviceIdentityKey => 'Device identity key';
+  String get deviceIdentityKey => 'Enhetens identitetsnøkkel';
 
   @override
   String get restoreBootstrapEmptyDevicesDescription =>
-      'Please enter your passphrase or recovery key to verify this device and get access to your encrypted message backup.';
+      'Vennligst oppgi passfrasen eller gjenopprettingsnøkkelen din for å verifisere denne enheten og få tilgang til den krypterte sikkerhetskopien av meldingene dine.';
 
   @override
   String get restoreBootstrapDevicesDescription =>
-      'Please pick one of your other devices, to verify this session:';
+      'Vennligst velg en av de andre enhetene dine for å verifisere denne sesjonen:';
 
   @override
-  String get resetAccount => 'Reset account';
+  String get resetAccount => 'Tilbakestill kontoen';
 
   @override
-  String get restoreCryptoIdentity => 'Restore Crypto Identity';
+  String get restoreCryptoIdentity => 'Forny kryptoidentitet';
 
   @override
-  String get resetCryptoIdentity => 'Reset Crypto Identity';
+  String get resetCryptoIdentity => 'Tilbakestill kryptoidentitet';
 
   @override
-  String get setUpCryptoIdentity => 'Set Up Crypto Identity';
+  String get setUpCryptoIdentity => 'Sett opp kryptoidentitet';
 
   @override
   String get waitingForKeys =>
-      'Waiting for keys... Please keep the other device active.';
+      'Venter på nøkler... Vennligst hold den andre enheten aktiv.';
 
   @override
-  String get noKeysTransmitted => 'No keys transmitted. Please try again.';
+  String get noKeysTransmitted =>
+      'Ingen nøkler overført. Vennligst prøv igjen.';
 
   @override
-  String get unlock => 'Unlock';
+  String get unlock => 'Lås opp';
 
   @override
-  String get openFile => 'Open file';
+  String get openFile => 'Åpne fil';
 
   @override
   String get resetAccountWarning =>
-      'When you reset your account you will lose the access to your old messages forever. All your current devices need to be verified again. Please only perform this action when you have no other devices left to verify your session and you have lost your recovery key and passphrase!';
+      'Når du tilbakestiller kontoen din, mister du tilgangen til de gamle meldingene dine for alltid. Alle dine nåværende enheter må verifiseres på nytt. Du bør bare utføre denne handlingen dersom du ikke har noen andre enheter igjen til å verifisere økten din, og du har mistet gjenopprettingsnøkkelen og passordfrasen din!';
 
   @override
   String get newPassphraseDescription =>
-      'FluffyChat uses end to end encryption. To not lose your messages, please choose a strong passphrase to secure your crypto identity and your encrypted message backup.';
+      'FluffyChat bruker ende-til-ende-kryptering. For å ikke miste meldingene dine, vennligst velg et sterkt passord for å sikre din kryptografiske identitet og din krypterte sikkerhetskopi av meldinger.';
 
   @override
-  String get newPassphrase => 'New passphrase';
+  String get newPassphrase => 'Ny passfrase';
 
   @override
-  String get repeatPassphrase => 'Repeat passphrase';
+  String get repeatPassphrase => 'Gjenta passfrase';
 
   @override
-  String get passphrasesMatch => 'Passphrases match';
+  String get passphrasesMatch => 'Passfrasene matcher';
 
   @override
-  String get passphraseLengthRequirement => 'At least 12 characters long.';
+  String get passphraseLengthRequirement => 'Minst 12 tegn langt.';
 
   @override
   String get passphraseUpperAndLowerCaseRequirement =>
-      'Contains uppercase and lowercase characters.';
+      'Inneholder store og små bokstaver.';
 
   @override
   String get passphraseSpecialCharactersRequirement =>
-      'Contains special characters.';
+      'Inneholder spesialtegn.';
 
   @override
-  String get passphraseNumberRequirement => 'Contains one numbers.';
+  String get passphraseNumberRequirement => 'Inneholder ett tall.';
 
   @override
   String get storeRecoveryKeyDescription =>
-      'Please note down your recovery key to be able to restore your encrypted messages and your crypto identity on.';
+      'Vennligst skriv ned gjenopprettingsnøkkelen din for å kunne gjenopprette de krypterte meldingene dine og din kryptoidentitet.';
 
   @override
-  String get saveAsFile => 'Save as file';
+  String get saveAsFile => 'Lagre som en fil';
 
   @override
-  String get youAreReadyToStart => 'You are ready to start!';
+  String get youAreReadyToStart => 'Nå er du klar til å starte!';
 
   @override
-  String get noUserKeyFound => 'No user key found';
+  String get noUserKeyFound => 'Ingen brukernøkkel funnet';
 
   @override
   String knownSince(String date) {
-    return 'Known since: $date';
+    return 'Kjent siden: $date';
   }
 
   @override
-  String get unsignedDevice => 'Unsigned device';
+  String get unsignedDevice => 'Usignert enhet';
 
   @override
-  String get signedDevice => 'Signed device';
+  String get signedDevice => 'Signert enhet';
 
   @override
-  String get noCurve25519KeyFound => 'No curve25519 key found';
+  String get noCurve25519KeyFound => 'Ingen Curve25519-nøkkel funnet';
 
   @override
-  String get messageNotDecryptable => 'Message not decryptable';
+  String get messageNotDecryptable => 'Meldingen kan ikke dekrypteres';
 
   @override
-  String get today => 'Today';
+  String get today => 'I dag';
 
   @override
-  String get sending => 'Sending';
+  String get sending => 'Sender';
 
   @override
-  String get generatingThumbnail => 'Generating thumbnail';
+  String get generatingThumbnail => 'Genererer miniatyrbilde';
 
   @override
-  String get encrypting => 'Encrypting';
+  String get encrypting => 'Krypterer';
 
   @override
-  String get uploading => 'Uploading';
+  String get uploading => 'Laster opp';
 
   @override
-  String get edited => '(edited)';
+  String get edited => '(redgiert)';
 
   @override
-  String get couldNotBeSent => 'Could not be sent';
+  String get couldNotBeSent => 'Kunne ikke sendes';
 
   @override
-  String get yesterday => 'Yesterday';
+  String get yesterday => 'I går';
 
   @override
-  String get resetRecoveryKey => 'Reset recovery key';
+  String get resetRecoveryKey => 'Tilbakestill gjenopprettingsnøkkel';
 
   @override
-  String get pleaseEnter6Digits =>
-      'Please enter 6 digits to enable the app lock.';
+  String get pleaseEnter6Digits => 'Skriv inn 6 sifre for å aktivere applåsen.';
 
   @override
-  String get disableAppLock => 'Disable app lock';
+  String get disableAppLock => 'Deaktiver applåsen';
 
   @override
   String get disableAppLockAreYouSure =>
-      'Are you sure you want to disable the app lock?';
+      'Er du sikker på at du ønsker å deaktivere applåsen?';
 
   @override
-  String get enableBiometrics => 'Enable biometric authentication';
+  String get enableBiometrics => 'Aktiver biometrisk autentisering';
 
   @override
-  String get disableBiometrics => 'Disable biometric authentication';
+  String get disableBiometrics => 'Deaktiver biometrisk autentisering';
 
   @override
   String get biometricsDescription =>
-      'With biometric authentication you can unlock the app with your face or your fingerprint. The capabilities depend on your device.';
+      'Med biometrisk autentisering kan du låse opp appen med ansiktet ditt eller fingeravtrykket ditt. Hvilke funksjoner som er tilgjengelige, avhenger av enheten din.';
 
   @override
-  String get useAppLock => 'Use app lock';
+  String get useAppLock => 'Aktiver applås';
 
   @override
-  String get unlockWithBiometrics => 'Unlock with biometric authentication';
+  String get unlockWithBiometrics => 'Lås opp med biometrisk autentisering';
 
   @override
-  String get resetPin => 'Reset pin';
+  String get resetPin => 'Tilbakestill PIN';
 
   @override
   String forwardCountMessages(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count messages',
-      one: 'one message',
+      other: '$count meldinger',
+      one: 'en melding',
     );
-    return 'Forward $_temp0?';
+    return 'Videresend $_temp0?';
+  }
+
+  @override
+  String get loadingMessages => 'Laster meldinger...';
+
+  @override
+  String get buildDoesNotSupportFirebase =>
+      'Denne versjonen støtter ikke Firebase Cloud Messaging.';
+
+  @override
+  String get unableToRegisterDeviceForFirebase =>
+      'Kan ikke registrere enheten for Firebase Cloud Messaging.';
+
+  @override
+  String get unifiedPushDistributors => 'UnifiedPush-distributører:';
+
+  @override
+  String get doubleTapToReact => 'Dubbelttrykk for å reagere';
+
+  @override
+  String get doubleTapToReactDescription =>
+      'Dobbelt-trykk på en melding for å reagere i stedet for å merke tekst';
+
+  @override
+  String get doubleTapReaction => 'Reaksjon ved dobbelttrykk';
+
+  @override
+  String get shareCrashReports => 'Del krasjrapporter';
+
+  @override
+  String get shareCrashReportsDescription =>
+      'Dele automatisk krasjrapporter med utviklerne?';
+
+  @override
+  String countActiveCallMembers(int count) {
+    return '$count aktive samtaledeltakere';
+  }
+
+  @override
+  String get enterCall => 'Bli med i samtale';
+
+  @override
+  String get videoCallsBetaWarning =>
+      'Videosamtaler er en betafunksjon. Det kan forekomme feil eller uventet oppførsel. Vi vil gjerne høre tilbakemeldingene dine.';
+
+  @override
+  String get noDevicesFound => 'Ingen enheter funnet';
+
+  @override
+  String get incomingCall => 'Innkommende samtale';
+
+  @override
+  String get videoCall => 'Videosamtale';
+
+  @override
+  String get voiceCall => 'Talesamtale';
+
+  @override
+  String get missedCall => 'Tapte anrop';
+
+  @override
+  String get callBack => 'Ring tilbake';
+
+  @override
+  String get hangUp => 'Legg på';
+
+  @override
+  String get waitingForParticipant => 'Venter på deltakere...';
+
+  @override
+  String get decline => 'Avslå';
+
+  @override
+  String get startCall => 'Start samtale';
+
+  @override
+  String get selectCamera => 'Velg kamera';
+
+  @override
+  String get selectMicrophone => 'Velg mikrofon';
+
+  @override
+  String get selectSpeaker => 'Velg høytaler';
+
+  @override
+  String get toggleMicrophone => 'Slå på/av mikrofon';
+
+  @override
+  String get toggleCamera => 'Slå på/av kamera';
+
+  @override
+  String get startScreensharing => 'Start skjermdeling';
+
+  @override
+  String get stopScreensharing => 'Avslutt skjermdeling';
+
+  @override
+  String get raiseHand => 'Hev hånden';
+
+  @override
+  String get stopRaiseHand => 'Senk hånden';
+
+  @override
+  String get preferSpeaker => 'Prioriter taler';
+
+  @override
+  String unexpectedErrorOccurded(String msg) {
+    return 'Det oppstod dessverre en uventet feil: $msg';
+  }
+
+  @override
+  String incomingCallFrom(String user) {
+    return 'Innkommende anrop fra $user';
+  }
+
+  @override
+  String serverRespondedWithError(String error) {
+    return 'Serveren svarte med en feilmelding: $error';
+  }
+
+  @override
+  String get sharedLocation => 'Delt lokasjon';
+
+  @override
+  String get pasteImage => 'Lim inn bilde';
+
+  @override
+  String get noImageInClipboard => 'Ingen bilder i utklippstavlen';
+
+  @override
+  String get doYouAlsoWantToBlock => 'Vil du også blokkere denne brukeren?';
+
+  @override
+  String get declineAndBlock => 'Avslå og blokker';
+
+  @override
+  String senderHasInvitedYouToTheChat(String sender, String nameOrAlias) {
+    return '$sender har invitert deg til chatten \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderHasInvitedYouToTheSpace(String sender, String nameOrAlias) {
+    return '$sender har invitert deg til romgruppen \'$nameOrAlias\'..';
+  }
+
+  @override
+  String senderMessage(String sender, String message) {
+    return '$sender: $message';
   }
 }

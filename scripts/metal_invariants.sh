@@ -156,4 +156,80 @@ check_has "canEncrypt = false" "$AC" "canEncrypt = false"
 check_code_has "CHAT-11 Encryption menu entry behind canEncrypt"   lib/widgets/chat_settings_popup_menu.dart "if (AppConfig.canEncrypt)"
 check_code_has "CHAT-25 DM from the member dialog follows canEncrypt"   lib/widgets/adaptive_dialogs/user_dialog.dart "enableEncryption: AppConfig.canEncrypt,"
 
+# Post-login route: with encryption off, no login path may go to /backup
+# (the "Set up chat backup" screen). Every one goes through
+# metalPostLoginRoute(); only the route table and Settings use '/backup'.
+bad=$(grep -rnE "(go|push)\((\"|')/backup" lib --include=*.dart | tr -d '\r' \
+  | grep -vE '^lib/(config/routes\.dart|pages/settings/|metal/utils/post_login_route\.dart)' || true)
+if [ -z "$bad" ]; then ok "post-login route: no direct go('/backup')"
+else fail "post-login route: no direct go('/backup')" "use metalPostLoginRoute():
+$bad"; fi
+for f in lib/pages/login/login.dart lib/utils/sign_in_flows/check_homeserver.dart lib/pages/intro/intro_page_presenter.dart lib/widgets/matrix.dart; do
+  check_code_has "post-login route: $(basename "$f") uses metalPostLoginRoute" "$f" "metalPostLoginRoute()"
+done
+
+# Only FluffyChatApp's own Matrix listens to the clients. Every other Matrix
+# construction (the metalAppShell outer one, dialog wrappers) is passive, or
+# the clients' events (logout, UIA, key verification, push) are handled twice.
+# A construction counts as passive if `listensToClients: false` appears within
+# its next 8 lines (the arguments come before `child:`).
+bad=$(grep -rnE '(^|[^A-Za-z0-9_.])Matrix\(' lib --include=*.dart | tr -d '\r'   | grep -vE '^lib/(widgets/fluffy_chat_app|widgets/matrix)\.dart:' | while IFS=: read -r f n _; do
+    sed -n "${n},$((n + 8))p" "$f" | tr -d '\r' | grep -q 'listensToClients: false' || echo "$f:$n"
+  done || true)
+if [ -z "$bad" ]; then ok "Matrix constructions outside FluffyChatApp are passive"
+else fail "Matrix constructions outside FluffyChatApp are passive" "add listensToClients: false:
+$bad"; fi
+
+# Calls are off: a ring-type RTC push must go through the METAL gate before
+# it can reach callkit, or Accept crashes once the app manifest removes the
+# call permissions (startForeground phoneCall type, Android 14+).
+check_code_has "CALLS-1 push_helper imports the incoming-call gate" lib/utils/push_helper.dart "import 'package:fluffychat/metal/utils/incoming_call_gate.dart';"
+check_code_has "CALLS-1 push_helper gates the ring on metalShouldShowIncomingCall" lib/utils/push_helper.dart "if (metalShouldShowIncomingCall("
+check_code_has "CALLS-1 push_helper asks metalCallsAvailable" lib/utils/push_helper.dart "callsAvailable: await metalCallsAvailable(client),"
+
+check_code_has "CALLS-2 switch ships off (flip only with the app manifest call permissions)" lib/metal/utils/incoming_call_gate.dart "const bool kMetalCallsPermissionsPresent = false;"
+check_code_has "CALLS-2 gate ANDs the switch" lib/metal/utils/incoming_call_gate.dart "if (!permissionsPresent) return false;"
+check_code_has "CALLS-2 call button uses the gate" lib/pages/chat/chat.dart "if (!await metalCallsAvailable(room.client)) return;"
+check_code_has "CALLS-2 join button gated on supportLiveKitCalls" lib/pages/chat/chat_view.dart "if (hasActiveGroupCall && controller.supportLiveKitCalls)"
+check_code_has "CALLS-2 callkit startCall guarded in call_view_model" lib/pages/call/call_view_model.dart "if (PlatformInfos.isMobile && kMetalCallsPermissionsPresent) {"
+check_code_has "CALLS-1 ring-ignored branch kept" lib/utils/push_helper.dart "Logs().i('Push helper: ring ignored, calls are off.');"
+check_code_has "PUSH-FG foreground notification title is the METAL app name" lib/utils/start_push_foreground_service.dart "notificationTitle: AppConfig.applicationName,"
+if grep -q "notificationTitle: 'FluffyChat'" lib/utils/start_push_foreground_service.dart; then fail "PUSH-FG no literal FluffyChat foreground title" "lib/utils/start_push_foreground_service.dart"; else ok "PUSH-FG no literal FluffyChat foreground title"; fi
+check_code_has "CALLS-2 chat ?action=call gated" lib/pages/chat/chat.dart "if (widget.action == 'call' && await metalCallsAvailable(room.client))"
+check_code_has "CALLS-2 web/desktop ring dialog gated" lib/widgets/local_notifications_extension.dart "kMetalCallsPermissionsPresent) {"
+# Only one place may start callkit's incoming-call UI, and only behind the gate.
+bad=$(grep -rnE "_showIncomingCall\(|FlutterCallkitIncoming\.(startCall|showCallkitIncoming)" lib --include=*.dart | tr -d '\r' \
+  | grep -vE '^lib/(utils/push_helper|pages/call/call_view_model)\.dart:' || true)
+if [ -z "$bad" ]; then ok "CALLS-2 no other callkit entry point"
+else fail "CALLS-2 no other callkit entry point" "gate it on kMetalCallsPermissionsPresent:
+$bad"; fi
+
+
+# The fork is consumed as a git dependency, so every generated localization
+# file that l10n.dart imports must be committed (lib/l10n/*.dart is ignored,
+# so a newly added upstream locale is easy to miss: l10n_la.dart in 2.11.6).
+missing=""
+for f in $(grep -oE "^import 'l10n_[A-Za-z_]+\.dart'" lib/l10n/l10n.dart | tr -d '\r' | sed -E "s/import '(.*)'/\1/"); do
+  git ls-files --error-unmatch "lib/l10n/$f" >/dev/null 2>&1 || missing="$missing lib/l10n/$f"
+done
+if [ -z "$missing" ]; then ok "L10N every locale l10n.dart imports is committed"
+else fail "L10N every locale l10n.dart imports is committed" "git add -f$missing"; fi
+
+# iOS keeps the database and its keychain key in METAL's app group; upstream's
+# group.im.fluffychat.app is not in METAL's entitlements (black screen on 2.11.6).
+check_code_has "IOS-GROUP AppConfig names METAL's app group" lib/config/app_config.dart "static const String iosAppGroupId = 'group.men.metal.connect';"
+bad=$(grep -rn "'group\.im\.fluffychat\.app'" lib --include=*.dart || true)
+if [ -z "$bad" ]; then ok "IOS-GROUP no upstream app group literal"
+else fail "IOS-GROUP no upstream app group literal" "use AppConfig.iosAppGroupId:
+$bad"; fi
+
+check_code_has "ENC-1 unverified-devices notice hidden while canEncrypt is off" lib/pages/chat/encryption_info.dart "if (!AppConfig.canEncrypt || !room.encrypted) return 0;"
+check_code_has "CI-FCM test app pins the Firebase BoM for fcm_shared_isolate" android/app/build.gradle.kts 'implementation(platform("com.google.firebase:firebase-bom:'
+check_code_has "CI-SDK test app raises plugins below compileSdk 34" android/build.gradle.kts 'library.compileSdk = 36'
+check_code_has "CI-CLIENTS each integration test disposes the app's clients" integration_test/mobile_test.dart 'await disposeAppClients();'
+check_code_has "CI-TIMEOUT integration tests have a per-test timeout" integration_test/mobile_test.dart 'binding.defaultTestTimeout = const Timeout('
+check_code_has "CI-LOG integration step lines stream live" .github/workflows/metal_ci.yaml 'flutter test integration_test/mobile_test.dart --reporter expanded'
+check_code_has "CI-INVITES CI lifts the per-user invite rate limit" .github/workflows/metal_ci.yaml 'rc_invites:'
+check_code_has "CI-DUMP a timed-out wait prints the screen" integration_test/utils/fluffy_chat_tester.dart 'dumpScreen(); // METAL'
+
 exit $FAILED

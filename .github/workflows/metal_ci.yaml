@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version-file: .tool_versions.yaml
+          flutter-version-file: .fvmrc
           cache: true
       - run: flutter pub get
       # TODO: tighten to fatal infos/warnings after the P1 consolidation removes the copied files.
@@ -95,7 +95,7 @@ jobs:
             echo "Generated AVD snapshot for caching."
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version-file: .tool_versions.yaml
+          flutter-version-file: .fvmrc
           cache: true
       - uses: dtolnay/rust-toolchain@stable
       - name: Cache Gradle
@@ -138,6 +138,18 @@ jobs:
             remote:
               per_second: 1000
               burst_count: 1000
+          # Every METAL flow invites the same user 2; the default
+          # rc_invites.per_user burst is 5 (429 on the 6th invite).
+          rc_invites:
+            per_room:
+              per_second: 1000
+              burst_count: 1000
+            per_user:
+              per_second: 1000
+              burst_count: 1000
+            per_issuer:
+              per_second: 1000
+              burst_count: 1000
           EOF
       - name: Prepare Homeserver
         run: ./scripts/prepare_integration_test.sh
@@ -155,7 +167,7 @@ jobs:
           ram-size: 4096M
           sdcard-path-or-size: 4096M
           emulator-options: -no-snapshot-save -no-window -wipe-data -accel on -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: flutter test integration_test/mobile_test.dart
+          script: flutter test integration_test/mobile_test.dart --reporter expanded
       # METAL: on failure, show whether the app's requests (e.g. media config
       # and upload) reached the local Synapse started by
       # prepare_integration_test.sh. Its log config logs requests at INFO.

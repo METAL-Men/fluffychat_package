@@ -9,6 +9,36 @@ class L10nKab extends L10n {
   L10nKab([String locale = 'kab']) : super(locale);
 
   @override
+  String get editImage => 'Edit image';
+
+  @override
+  String get rotateLeft => 'Rotate left';
+
+  @override
+  String get rotateRight => 'Rotate right';
+
+  @override
+  String get mirror => 'Mirror';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get draw => 'Draw';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get eraser => 'Eraser';
+
+  @override
+  String get crop => 'Crop';
+
+  @override
   String get repeatPassword => 'Ales awal n uɛeddi';
 
   @override
@@ -50,6 +80,9 @@ class L10nKab extends L10n {
 
   @override
   String get account => 'Amiḍan';
+
+  @override
+  String get accountsAndSettings => 'Accounts and settings';
 
   @override
   String activatedEndToEndEncryption(String username) {
@@ -520,9 +553,6 @@ class L10nKab extends L10n {
       'Izamulen uḥulfu yettwasqedcen melmi kan ad banen dagi…';
 
   @override
-  String get emoteSettings => 'Iɣewwaṛen n uzamul uḥulfu';
-
-  @override
   String get globalChatId => 'Asulay n udiwenni amatu';
 
   @override
@@ -531,9 +561,6 @@ class L10nKab extends L10n {
   @override
   String get accessAndVisibilityDescription =>
       'Anwa i yesɛan turagt ad yernu ɣer udiwenni-agi u amek adiwenni yezmer ad yettwaf.';
-
-  @override
-  String get calls => 'Isawalen';
 
   @override
   String get customEmojisAndStickers => 'Imujiten yugnen akked tcṛeṭ n tesfift';
@@ -959,9 +986,6 @@ class L10nKab extends L10n {
   }
 
   @override
-  String get directChat => 'Adiwenni usrid';
-
-  @override
   String redactedByBecause(String username, String reason) {
     return 'Redacted by $username because: \"$reason\"';
   }
@@ -1004,7 +1028,15 @@ class L10nKab extends L10n {
   String get roomHasBeenUpgraded => 'Taxxamt tettwaleqqem';
 
   @override
+  String sendingFilesDoNotExit(int count) {
+    return 'Sending $count files... Please do not exit!';
+  }
+
+  @override
   String get roomVersion => 'Lqem n texxamt';
+
+  @override
+  String get compressingVideo => 'Compressing video...';
 
   @override
   String get saveFile => 'Sekles afaylu';
@@ -1213,9 +1245,6 @@ class L10nKab extends L10n {
   String get verifyTitle => 'Aselken n imiḍanen nniḍen';
 
   @override
-  String get videoCall => 'Asiwel s tvidyut';
-
-  @override
   String get visibilityOfTheChatHistory => 'Tawalit n uzray n udiwenni';
 
   @override
@@ -1270,9 +1299,6 @@ class L10nKab extends L10n {
       'Ur mazal ara tettekkaḍ deg udiwenni-a';
 
   @override
-  String get youHaveBeenBannedFromThisChat => 'Tettwagedleḍ seg udiwenni-agi';
-
-  @override
   String get yourPublicKey => 'Tasarut-ik·im tazayezt';
 
   @override
@@ -1312,24 +1338,11 @@ class L10nKab extends L10n {
   String get emojis => 'Imujiten';
 
   @override
-  String get placeCall => 'Sɛeddi Asiwel';
-
-  @override
-  String get voiceCall => 'Asiwel n taɣect';
-
-  @override
   String get unsupportedAndroidVersion => 'Lqem Android ur yettwasefrak ara';
 
   @override
   String get unsupportedAndroidVersionLong =>
       'Tamahilt-a tesra lqem Android tamaynut. Ttxil-k·m senqed ileqman neɣ asefrak n Lineage OS.';
-
-  @override
-  String get videoCallsBetaWarning =>
-      'Please note that video calls are currently in beta. They might not work as expected or work at all on all platforms.';
-
-  @override
-  String get experimentalVideoCalls => 'Isawalen uvidya s wudem armitan';
 
   @override
   String get youRejectedTheInvitation => 'Tugiḍ tinnubga';
@@ -1411,16 +1424,6 @@ class L10nKab extends L10n {
 
   @override
   String get custom => 'Yugnen';
-
-  @override
-  String get foregroundServiceRunning =>
-      'Alɣu-agi yettban-d ticki ameẓlu n uɣawas amezwaru iteddu.';
-
-  @override
-  String get screenSharingTitle => 'beṭṭu n ugdil';
-
-  @override
-  String get screenSharingDetail => 'Tbeṭṭuḍ agdil-ik·im deg FluffyChat';
 
   @override
   String get whyIsThisMessageEncrypted => 'Acuɣer izen-agi ur yettwaɣri ara?';
@@ -1750,7 +1753,7 @@ class L10nKab extends L10n {
       'Database encryption is not supported on this platform';
 
   @override
-  String thereAreCountUsersBlocked(Object count) {
+  String thereAreCountUsersBlocked(num count) {
     return 'Right now there are $count users blocked.';
   }
 
@@ -1814,6 +1817,14 @@ class L10nKab extends L10n {
   String get changelog => 'Aɣmis n ibeddilen';
 
   @override
+  String updateAvailable(String version) {
+    return 'Update $version available';
+  }
+
+  @override
+  String get download => 'Download';
+
+  @override
   String get sendCanceled => 'Sending canceled';
 
   @override
@@ -1825,9 +1836,6 @@ class L10nKab extends L10n {
 
   @override
   String get calculatingFileSize => 'Asiḍen n tiddi n ufaylu...';
-
-  @override
-  String get sendingAttachment => 'Sending attachment...';
 
   @override
   String get oneOfYourDevicesIsNotVerified =>
@@ -2625,5 +2633,153 @@ class L10nKab extends L10n {
       one: 'one message',
     );
     return 'Forward $_temp0?';
+  }
+
+  @override
+  String get loadingMessages => 'Loading messages...';
+
+  @override
+  String get buildDoesNotSupportFirebase =>
+      'This build does not support firebase cloud messaging.';
+
+  @override
+  String get unableToRegisterDeviceForFirebase =>
+      'Unable to register device for firebase cloud messaging.';
+
+  @override
+  String get unifiedPushDistributors => 'Unified Push distributors:';
+
+  @override
+  String get doubleTapToReact => 'Double-tap to react';
+
+  @override
+  String get doubleTapToReactDescription =>
+      'Double-tap a message to react instead of selecting text';
+
+  @override
+  String get doubleTapReaction => 'Double-tap reaction';
+
+  @override
+  String get shareCrashReports => 'Share crash reports';
+
+  @override
+  String get shareCrashReportsDescription =>
+      'Automatically share crash reports with the developers?';
+
+  @override
+  String countActiveCallMembers(int count) {
+    return '$count active call members';
+  }
+
+  @override
+  String get enterCall => 'Enter call';
+
+  @override
+  String get videoCallsBetaWarning =>
+      'Video calls are a beta feature. There might be bugs or unexpected behavior. We would be happy to hear about your feedback.';
+
+  @override
+  String get noDevicesFound => 'No devices found';
+
+  @override
+  String get incomingCall => 'Incoming call';
+
+  @override
+  String get videoCall => 'Video call';
+
+  @override
+  String get voiceCall => 'Voice call';
+
+  @override
+  String get missedCall => 'Missed call';
+
+  @override
+  String get callBack => 'Call back';
+
+  @override
+  String get hangUp => 'Hang up';
+
+  @override
+  String get waitingForParticipant => 'Waiting for participant...';
+
+  @override
+  String get decline => 'Decline';
+
+  @override
+  String get startCall => 'Start call';
+
+  @override
+  String get selectCamera => 'Select camera';
+
+  @override
+  String get selectMicrophone => 'Select microphone';
+
+  @override
+  String get selectSpeaker => 'Select speaker';
+
+  @override
+  String get toggleMicrophone => 'Toggle microphone';
+
+  @override
+  String get toggleCamera => 'Toggle camera';
+
+  @override
+  String get startScreensharing => 'Start screensharing';
+
+  @override
+  String get stopScreensharing => 'Stop screensharing';
+
+  @override
+  String get raiseHand => 'Raise hand';
+
+  @override
+  String get stopRaiseHand => 'Stop raise hand';
+
+  @override
+  String get preferSpeaker => 'Prefer speaker';
+
+  @override
+  String unexpectedErrorOccurded(String msg) {
+    return 'Unfortunately, an unexpected error has occurred: $msg';
+  }
+
+  @override
+  String incomingCallFrom(String user) {
+    return 'Incoming call from $user';
+  }
+
+  @override
+  String serverRespondedWithError(String error) {
+    return 'The server has replied with an error message: $error';
+  }
+
+  @override
+  String get sharedLocation => 'Shared location';
+
+  @override
+  String get pasteImage => 'Paste image';
+
+  @override
+  String get noImageInClipboard => 'No image in clipboard';
+
+  @override
+  String get doYouAlsoWantToBlock => 'Do you also want to block this user?';
+
+  @override
+  String get declineAndBlock => 'Decline and block';
+
+  @override
+  String senderHasInvitedYouToTheChat(String sender, String nameOrAlias) {
+    return '$sender has invited you to the chat \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderHasInvitedYouToTheSpace(String sender, String nameOrAlias) {
+    return '$sender has invited you to the space \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderMessage(String sender, String message) {
+    return '$sender: $message';
   }
 }

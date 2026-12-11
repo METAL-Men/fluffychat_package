@@ -9,6 +9,36 @@ class L10nTa extends L10n {
   L10nTa([String locale = 'ta']) : super(locale);
 
   @override
+  String get editImage => 'படத்தை திருத்து';
+
+  @override
+  String get rotateLeft => 'இடப்புறம் சுழற்று';
+
+  @override
+  String get rotateRight => 'வலதுபுறம் சுழற்று';
+
+  @override
+  String get mirror => 'கண்ணாடி';
+
+  @override
+  String get save => 'சேமி';
+
+  @override
+  String get draw => 'வரையவும்';
+
+  @override
+  String get undo => 'செயல்தவிர்';
+
+  @override
+  String get clear => 'தெளிவு';
+
+  @override
+  String get eraser => 'அழிப்பான்';
+
+  @override
+  String get crop => 'பயிர்';
+
+  @override
   String get repeatPassword => 'கடவுச்சொல்லை மீண்டும் இடு';
 
   @override
@@ -50,6 +80,9 @@ class L10nTa extends L10n {
 
   @override
   String get account => 'கணக்கு';
+
+  @override
+  String get accountsAndSettings => 'Accounts and settings';
 
   @override
   String activatedEndToEndEncryption(String username) {
@@ -134,7 +167,8 @@ class L10nTa extends L10n {
   String get areYouSure => 'நீங்கள் உறுதியாக இருக்கிறீர்களா?';
 
   @override
-  String get discardEdits => 'You have unsaved changes. Discard your edits?';
+  String get discardEdits =>
+      'உங்களிடம் சேமிக்கப்படாத மாற்றங்கள் உள்ளன. உங்கள் திருத்தங்களை நிராகரிக்கவா?';
 
   @override
   String get areYouSureYouWantToLogout =>
@@ -435,7 +469,13 @@ class L10nTa extends L10n {
 
   @override
   String countParticipants(int count) {
-    return '$count பங்கேற்பாளர்கள்';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count பங்கேற்பாளர்கள்',
+      one: '1 பங்கேற்பாளர்',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -526,9 +566,6 @@ class L10nTa extends L10n {
       'அண்மைக் காலத்தில் பயன்படுத்தப்பட்ட உணர்ச்சிகள் இங்கே தோன்றும் ...';
 
   @override
-  String get emoteSettings => 'எமோட் அமைப்புகள்';
-
-  @override
   String get globalChatId => 'உலகளாவிய அரட்டை ஐடி';
 
   @override
@@ -537,9 +574,6 @@ class L10nTa extends L10n {
   @override
   String get accessAndVisibilityDescription =>
       'இந்த அரட்டையில் யார் சேர அனுமதிக்கப்படுகிறார்கள், அரட்டையை எவ்வாறு கண்டுபிடிப்பது.';
-
-  @override
-  String get calls => 'அழைப்புகள்';
 
   @override
   String get customEmojisAndStickers =>
@@ -706,7 +740,7 @@ class L10nTa extends L10n {
   }
 
   @override
-  String get isTyping => 'தட்டச்சு செய்கிறது…';
+  String get isTyping => 'தட்டச்சு செய்கிறார்';
 
   @override
   String joinedTheChat(String username) {
@@ -968,9 +1002,6 @@ class L10nTa extends L10n {
   }
 
   @override
-  String get directChat => 'நேரடி அரட்டை';
-
-  @override
   String redactedByBecause(String username, String reason) {
     return '$username ஆல் திருத்தப்பட்டது ஏனெனில்: \"$reason\"';
   }
@@ -1013,7 +1044,15 @@ class L10nTa extends L10n {
   String get roomHasBeenUpgraded => 'அறை மேம்படுத்தப்பட்டுள்ளது';
 
   @override
+  String sendingFilesDoNotExit(int count) {
+    return 'Sending $count files... Please do not exit!';
+  }
+
+  @override
   String get roomVersion => 'அறை பதிப்பு';
+
+  @override
+  String get compressingVideo => 'Compressing video...';
 
   @override
   String get saveFile => 'கோப்பை சேமி';
@@ -1223,9 +1262,6 @@ class L10nTa extends L10n {
   String get verifyTitle => 'பிற கணக்கை சரிபார்க்கிறது';
 
   @override
-  String get videoCall => 'வீடியோ அழைப்பு';
-
-  @override
   String get visibilityOfTheChatHistory => 'அரட்டை வரலாற்றின் தெரிவுநிலை';
 
   @override
@@ -1286,10 +1322,6 @@ class L10nTa extends L10n {
       'இந்த அரட்டையில் நீங்கள் இனி பங்கேற்கவில்லை';
 
   @override
-  String get youHaveBeenBannedFromThisChat =>
-      'இந்த அரட்டையிலிருந்து உங்களுக்கு தடை விதிக்கப்பட்டுள்ளது';
-
-  @override
   String get yourPublicKey => 'உங்கள் பொது விசை';
 
   @override
@@ -1328,24 +1360,11 @@ class L10nTa extends L10n {
   String get emojis => 'ஈமோசிகள்';
 
   @override
-  String get placeCall => 'அழைப்பு இடு';
-
-  @override
-  String get voiceCall => 'குரல் அழைப்பு';
-
-  @override
   String get unsupportedAndroidVersion => 'ஆதரிக்கப்படாத ஆண்ட்ராய்டு பதிப்பு';
 
   @override
   String get unsupportedAndroidVersionLong =>
       'இந்த அம்சத்திற்கு புதிய ஆண்ட்ராய்டு பதிப்பு தேவைப்படுகிறது. புதுப்பிப்புகள் அல்லது பரம்பரை OS ஆதரவை சரிபார்க்கவும்.';
-
-  @override
-  String get videoCallsBetaWarning =>
-      'வீடியோ அழைப்புகள் தற்போது பீட்டாவில் உள்ளன என்பதை நினைவில் கொள்க. அவர்கள் எதிர்பார்த்தபடி வேலை செய்யக்கூடாது அல்லது எல்லா தளங்களிலும் வேலை செய்யக்கூடாது.';
-
-  @override
-  String get experimentalVideoCalls => 'சோதனை வீடியோ அழைப்புகள்';
 
   @override
   String get youRejectedTheInvitation => 'நீங்கள் அழைப்பை நிராகரித்தீர்கள்';
@@ -1429,17 +1448,6 @@ class L10nTa extends L10n {
 
   @override
   String get custom => 'தனிப்பயன்';
-
-  @override
-  String get foregroundServiceRunning =>
-      'முன்புற பணி இயங்கும்போது இந்த அறிவிப்பு தோன்றும்.';
-
-  @override
-  String get screenSharingTitle => 'திரை பகிர்வு';
-
-  @override
-  String get screenSharingDetail =>
-      'உங்கள் திரையை FuffyChat இல் பகிர்கிறீர்கள்';
 
   @override
   String get whyIsThisMessageEncrypted => 'இந்த செய்தி ஏன் படிக்க முடியாதது?';
@@ -1772,7 +1780,7 @@ class L10nTa extends L10n {
       'இந்த மேடையில் தரவுத்தள குறியாக்கம் ஆதரிக்கப்படவில்லை';
 
   @override
-  String thereAreCountUsersBlocked(Object count) {
+  String thereAreCountUsersBlocked(num count) {
     return 'இப்போது $count பயனர்கள் தடுக்கப்பட்டுள்ளனர்.';
   }
 
@@ -1836,6 +1844,14 @@ class L10nTa extends L10n {
   String get changelog => 'மாற்றபதிவு';
 
   @override
+  String updateAvailable(String version) {
+    return 'Update $version available';
+  }
+
+  @override
+  String get download => 'Download';
+
+  @override
   String get sendCanceled => 'அனுப்புதல் கைவிடப்பட்டது';
 
   @override
@@ -1847,9 +1863,6 @@ class L10nTa extends L10n {
 
   @override
   String get calculatingFileSize => 'கோப்பு அளவைக் கணக்கிடுகிறது ...';
-
-  @override
-  String get sendingAttachment => 'இணைப்பை அனுப்புகிறது ...';
 
   @override
   String get oneOfYourDevicesIsNotVerified =>
@@ -2186,10 +2199,10 @@ class L10nTa extends L10n {
   String get moreEvents => 'மேலும் நிகழ்வுகள்';
 
   @override
-  String get showMore => 'Show more';
+  String get showMore => 'மேலும் காட்டு';
 
   @override
-  String get showLess => 'Show less';
+  String get showLess => 'குறைவாகக் காட்டு';
 
   @override
   String get declineInvitation => 'அழைப்பை நிராகரி';
@@ -2411,245 +2424,395 @@ class L10nTa extends L10n {
   String get createNewChat => 'புதிய அரட்டையை உருவாக்கு';
 
   @override
-  String get reset => 'Reset';
+  String get reset => 'மீட்டமை';
 
   @override
-  String get supportFluffyChat => 'Support FluffyChat';
+  String get supportFluffyChat => 'FluffyChat ஐ ஆதரிக்கவும்';
 
   @override
-  String get support => 'Support';
+  String get support => 'உதவி';
 
   @override
-  String get setLowPriority => 'Set low priority';
+  String get setLowPriority => 'குறைந்த முன்னுரிமையை அமைக்கவும்';
 
   @override
-  String get unsetLowPriority => 'Unset low priority';
+  String get unsetLowPriority => 'குறைந்த முன்னுரிமையை அமைக்கவும்';
 
   @override
-  String get playSoundOnNotification => 'Play sound on notification';
+  String get playSoundOnNotification => 'அறிவிப்பில் ஒலியை இயக்கவும்';
 
   @override
-  String get addTag => 'Add tag';
+  String get addTag => 'குறியைச் சேர்க்கவும்';
 
   @override
-  String get removeTag => 'Remove tag';
+  String get removeTag => 'குறிச்சொல்லை அகற்று';
 
   @override
-  String get tagName => 'Tag name';
+  String get tagName => 'குறிச்சொல் பெயர்';
 
   @override
-  String get createNewTag => 'Create new tag';
+  String get createNewTag => 'புதிய குறிச்சொல்லை உருவாக்கவும்';
 
   @override
-  String get hideRoomsInSpaces => 'Hide rooms that are in a space';
+  String get hideRoomsInSpaces => 'ஒரு இடத்தில் இருக்கும் அறைகளை மறைக்கவும்';
 
   @override
   String get possibleByYou =>
-      'This release was only possible thanks to your support. FluffyChat remains free, open-source, and entirely community-driven.';
+      'உங்கள் ஆதரவினால் மட்டுமே இந்த வெளியீடு சாத்தியமானது. பஞ்சுபோன்ற அரட்டை இலவசம், திறந்த மூலமானது மற்றும் முழுமையாக சமூகத்தால் இயக்கப்படுகிறது.';
 
   @override
-  String get showThumbnailsInTimeline => 'Show thumbnails of images and videos';
+  String get showThumbnailsInTimeline =>
+      'படங்கள் மற்றும் வீடியோக்களின் சிறுபடங்களைக் காட்டு';
 
   @override
-  String get appSubtitle => 'Secure [matrix] Communication';
+  String get appSubtitle => 'பாதுகாப்பான [மேட்ரிக்ச்] தொடர்பு';
 
   @override
   String get appDescription =>
-      'Communicate encrypted over the decentralized [matrix] network in an easy and accessible way for everyone.';
+      'பரவலாக்கப்பட்ட [மேட்ரிக்ச்] நெட்வொர்க்கில் மறைகுறியாக்கப்பட்ட தொடர்பு அனைவருக்கும் எளிதாகவும் அணுகக்கூடியதாகவும் உள்ளது.';
 
   @override
-  String get interactiveVerification => 'Interactive verification';
+  String get interactiveVerification => 'ஊடாடும் சரிபார்ப்பு';
 
   @override
   String get interactiveVerificationDescription =>
-      'If you are next to each other or communicate via a secure channel then you can verify all devices at once by comparing a security number or emojis.';
+      'நீங்கள் ஒருவருக்கொருவர் அருகில் இருந்தால் அல்லது பாதுகாப்பான சேனல் மூலம் தொடர்பு கொண்டால், பாதுகாப்பு எண் அல்லது ஈமோசிகளை ஒப்பிடுவதன் மூலம் அனைத்து சாதனங்களையும் ஒரே நேரத்தில் சரிபார்க்கலாம்.';
 
   @override
   String countUnverifiedDevices(int count) {
-    return '$count unverified devices in the chat.';
+    return 'அரட்டையில் சரிபார்க்கப்படாத சாதனங்கள் $count.';
   }
 
   @override
-  String get encryptedMessage => 'Encrypted message';
+  String get encryptedMessage => 'மறைகுறியாக்கப்பட்ட செய்தி';
 
   @override
-  String get unencryptedMessage => 'Unencrypted message';
+  String get unencryptedMessage => 'மறைகுறியாக்கப்படாத செய்தி';
 
   @override
   String get messageCanOnlyBeReadByUser =>
-      'Your message is end to end encrypted and can only be read by this user:';
+      'உங்கள் செய்தி எண்ட் டு என்ட் என்க்ரிப்ட் செய்யப்பட்டு இந்தப் பயனரால் மட்டுமே படிக்க முடியும்:';
 
   @override
   String get messageCanOnlyBeReadByUsers =>
-      'Your message is end to end encrypted and can only be read by these users:';
+      'உங்கள் செய்தி எண்ட் டு என்ட் என்க்ரிப்ட் செய்யப்பட்டு, இந்தப் பயனர்களால் மட்டுமே படிக்க முடியும்:';
 
   @override
   String publicKey(String key) {
-    return 'Public key: $key';
+    return 'பொது விசை: $key';
   }
 
   @override
-  String get deviceIdentityKey => 'Device identity key';
+  String get deviceIdentityKey => 'சாதன அடையாள விசை';
 
   @override
   String get restoreBootstrapEmptyDevicesDescription =>
-      'Please enter your passphrase or recovery key to verify this device and get access to your encrypted message backup.';
+      'இந்தச் சாதனத்தைச் சரிபார்க்க உங்கள் கடவுச்சொற்றொடரை அல்லது மீட்பு விசையை உள்ளிடவும் மற்றும் உங்கள் மறைகுறியாக்கப்பட்ட செய்தி காப்புப்பிரதிக்கான அணுகலைப் பெறவும்.';
 
   @override
   String get restoreBootstrapDevicesDescription =>
-      'Please pick one of your other devices, to verify this session:';
+      'இந்த அமர்வைச் சரிபார்க்க, உங்கள் மற்ற சாதனங்களில் ஒன்றைத் தேர்ந்தெடுக்கவும்:';
 
   @override
-  String get resetAccount => 'Reset account';
+  String get resetAccount => 'கணக்கை மீட்டமைக்கவும்';
 
   @override
-  String get restoreCryptoIdentity => 'Restore Crypto Identity';
+  String get restoreCryptoIdentity => 'மறையீட்டு அடையாளத்தை மீட்டெடுக்கவும்';
 
   @override
-  String get resetCryptoIdentity => 'Reset Crypto Identity';
+  String get resetCryptoIdentity => 'மறையீட்டு அடையாளத்தை மீட்டமைக்கவும்';
 
   @override
-  String get setUpCryptoIdentity => 'Set Up Crypto Identity';
+  String get setUpCryptoIdentity => 'மறையீட்டு அடையாளத்தை அமைக்கவும்';
 
   @override
   String get waitingForKeys =>
-      'Waiting for keys... Please keep the other device active.';
+      'விசைகளுக்காகக் காத்திருக்கிறது... மற்ற சாதனத்தை செயலில் வைத்திருக்கவும்.';
 
   @override
-  String get noKeysTransmitted => 'No keys transmitted. Please try again.';
+  String get noKeysTransmitted =>
+      'விசைகள் எதுவும் அனுப்பப்படவில்லை. மீண்டும் முயற்சிக்கவும்.';
 
   @override
   String get unlock => 'திறக்கவும்';
 
   @override
-  String get openFile => 'Open file';
+  String get openFile => 'கோப்பை திற';
 
   @override
   String get resetAccountWarning =>
-      'When you reset your account you will lose the access to your old messages forever. All your current devices need to be verified again. Please only perform this action when you have no other devices left to verify your session and you have lost your recovery key and passphrase!';
+      'உங்கள் கணக்கை மீட்டமைக்கும்போது, உங்கள் பழைய செய்திகளுக்கான அணுகலை நிரந்தரமாக இழப்பீர்கள். உங்களின் தற்போதைய சாதனங்கள் அனைத்தும் மீண்டும் சரிபார்க்கப்பட வேண்டும். உங்கள் அமர்வைச் சரிபார்க்க வேறு எந்தச் சாதனங்களும் உங்களிடம் இல்லாதபோதும், உங்கள் மீட்பு விசையையும் கடவுச்சொற்றொடரையும் நீங்கள் இழந்திருக்கும்போது மட்டுமே இந்தச் செயலைச் செய்யவும்!';
 
   @override
   String get newPassphraseDescription =>
-      'FluffyChat uses end to end encryption. To not lose your messages, please choose a strong passphrase to secure your crypto identity and your encrypted message backup.';
+      'FluffyChat என்ட் டு என்ட் என்க்ரிப்சனைப் பயன்படுத்துகிறது. உங்கள் செய்திகளை இழக்காமல் இருக்க, உங்கள் மறையீட்டு அடையாளத்தையும் மறைகுறியாக்கப்பட்ட செய்தி காப்புப்பிரதியையும் பாதுகாக்க வலுவான கடவுச்சொற்றொடரைத் தேர்வு செய்யவும்.';
 
   @override
-  String get newPassphrase => 'New passphrase';
+  String get newPassphrase => 'புதிய கடவுச்சொற்றொடர்';
 
   @override
-  String get repeatPassphrase => 'Repeat passphrase';
+  String get repeatPassphrase => 'கடவுச்சொற்றொடரை மீண்டும் செய்யவும்';
 
   @override
-  String get passphrasesMatch => 'Passphrases match';
+  String get passphrasesMatch => 'கடவுச்சொற்கள் பொருந்தும்';
 
   @override
-  String get passphraseLengthRequirement => 'At least 12 characters long.';
+  String get passphraseLengthRequirement => 'குறைந்தது 12 எழுத்துகள் நீளம்.';
 
   @override
   String get passphraseUpperAndLowerCaseRequirement =>
-      'Contains uppercase and lowercase characters.';
+      'பெரிய எழுத்து மற்றும் சிறிய எழுத்துகளைக் கொண்டுள்ளது.';
 
   @override
   String get passphraseSpecialCharactersRequirement =>
-      'Contains special characters.';
+      'சிறப்பு எழுத்துக்களைக் கொண்டுள்ளது.';
 
   @override
-  String get passphraseNumberRequirement => 'Contains one numbers.';
+  String get passphraseNumberRequirement => 'ஒரு எண்களைக் கொண்டுள்ளது.';
 
   @override
   String get storeRecoveryKeyDescription =>
-      'Please note down your recovery key to be able to restore your encrypted messages and your crypto identity on.';
+      'உங்கள் மறைகுறியாக்கப்பட்ட செய்திகளையும் உங்கள் மறையீட்டு அடையாளத்தையும் மீட்டமைக்க, உங்கள் மீட்பு விசையைக் குறித்துக் கொள்ளவும்.';
 
   @override
-  String get saveAsFile => 'Save as file';
+  String get saveAsFile => 'கோப்பாக சேமிக்கவும்';
 
   @override
-  String get youAreReadyToStart => 'You are ready to start!';
+  String get youAreReadyToStart => 'நீங்கள் தொடங்கத் தயாராக உள்ளீர்கள்!';
 
   @override
-  String get noUserKeyFound => 'No user key found';
+  String get noUserKeyFound => 'பயனர் விசை எதுவும் இல்லை';
 
   @override
   String knownSince(String date) {
-    return 'Known since: $date';
+    return 'அறியப்பட்டது: $date';
   }
 
   @override
-  String get unsignedDevice => 'Unsigned device';
+  String get unsignedDevice => 'கையொப்பமிடப்படாத சாதனம்';
 
   @override
-  String get signedDevice => 'Signed device';
+  String get signedDevice => 'கையொப்பமிடப்பட்ட சாதனம்';
 
   @override
-  String get noCurve25519KeyFound => 'No curve25519 key found';
+  String get noCurve25519KeyFound => 'வளைவு25519 விசை இல்லை';
 
   @override
-  String get messageNotDecryptable => 'Message not decryptable';
+  String get messageNotDecryptable => 'செய்தியை மறைகுறியாக்க முடியாது';
 
   @override
-  String get today => 'Today';
+  String get today => 'இன்று';
 
   @override
-  String get sending => 'Sending';
+  String get sending => 'அனுப்புகிறது';
 
   @override
-  String get generatingThumbnail => 'Generating thumbnail';
+  String get generatingThumbnail => 'சிறுபடத்தை உருவாக்குகிறது';
 
   @override
-  String get encrypting => 'Encrypting';
+  String get encrypting => 'குறியாக்கம்';
 
   @override
-  String get uploading => 'Uploading';
+  String get uploading => 'பதிவேற்றுகிறது';
 
   @override
-  String get edited => '(edited)';
+  String get edited => '(திருத்தப்பட்டது)';
 
   @override
-  String get couldNotBeSent => 'Could not be sent';
+  String get couldNotBeSent => 'அனுப்ப முடியவில்லை';
 
   @override
-  String get yesterday => 'Yesterday';
+  String get yesterday => 'நேற்று';
 
   @override
-  String get resetRecoveryKey => 'Reset recovery key';
+  String get resetRecoveryKey => 'மீட்பு விசையை மீட்டமைக்கவும்';
 
   @override
   String get pleaseEnter6Digits =>
-      'Please enter 6 digits to enable the app lock.';
+      'ஆப்ச் பூட்டை இயக்க, 6 இலக்கங்களை உள்ளிடவும்.';
 
   @override
-  String get disableAppLock => 'Disable app lock';
+  String get disableAppLock => 'பயன்பாட்டு பூட்டை முடக்கு';
 
   @override
   String get disableAppLockAreYouSure =>
-      'Are you sure you want to disable the app lock?';
+      'ஆப்ச் பூட்டை நிச்சயமாக முடக்க விரும்புகிறீர்களா?';
 
   @override
-  String get enableBiometrics => 'Enable biometric authentication';
+  String get enableBiometrics => 'பயோமெட்ரிக் அங்கீகாரத்தை இயக்கு';
 
   @override
-  String get disableBiometrics => 'Disable biometric authentication';
+  String get disableBiometrics => 'பயோமெட்ரிக் அங்கீகாரத்தை முடக்கு';
 
   @override
   String get biometricsDescription =>
-      'With biometric authentication you can unlock the app with your face or your fingerprint. The capabilities depend on your device.';
+      'பயோமெட்ரிக் அங்கீகாரத்துடன் உங்கள் முகம் அல்லது கைரேகை மூலம் பயன்பாட்டைத் திறக்கலாம். திறன்கள் உங்கள் சாதனத்தைப் பொறுத்தது.';
 
   @override
-  String get useAppLock => 'Use app lock';
+  String get useAppLock => 'பயன்பாட்டு பூட்டைப் பயன்படுத்தவும்';
 
   @override
-  String get unlockWithBiometrics => 'Unlock with biometric authentication';
+  String get unlockWithBiometrics => 'பயோமெட்ரிக் அங்கீகாரத்துடன் திறக்கவும்';
 
   @override
-  String get resetPin => 'Reset pin';
+  String get resetPin => 'பின்னை மீட்டமைக்கவும்';
 
   @override
   String forwardCountMessages(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count messages',
-      one: 'one message',
+      other: '$count செய்திகளை',
+      one: 'செய்தியை',
     );
-    return 'Forward $_temp0?';
+    return '$_temp0அனுப்பவா?';
+  }
+
+  @override
+  String get loadingMessages => 'செய்திகளை ஏற்றுகிறது...';
+
+  @override
+  String get buildDoesNotSupportFirebase =>
+      'இந்த பில்ட் ஃபயர்பேச் முகில் மெசேசிங்கை ஆதரிக்காது.';
+
+  @override
+  String get unableToRegisterDeviceForFirebase =>
+      'ஃபயர்பேச் முகில் மெசேசிங்கிற்கான சாதனத்தைப் பதிவு செய்ய முடியவில்லை.';
+
+  @override
+  String get unifiedPushDistributors => 'ஒருங்கிணைந்த புச் விநியோகச்தர்கள்:';
+
+  @override
+  String get doubleTapToReact => 'Double-tap to react';
+
+  @override
+  String get doubleTapToReactDescription =>
+      'Double-tap a message to react instead of selecting text';
+
+  @override
+  String get doubleTapReaction => 'Double-tap reaction';
+
+  @override
+  String get shareCrashReports => 'Share crash reports';
+
+  @override
+  String get shareCrashReportsDescription =>
+      'Automatically share crash reports with the developers?';
+
+  @override
+  String countActiveCallMembers(int count) {
+    return '$count active call members';
+  }
+
+  @override
+  String get enterCall => 'Enter call';
+
+  @override
+  String get videoCallsBetaWarning =>
+      'Video calls are a beta feature. There might be bugs or unexpected behavior. We would be happy to hear about your feedback.';
+
+  @override
+  String get noDevicesFound => 'No devices found';
+
+  @override
+  String get incomingCall => 'Incoming call';
+
+  @override
+  String get videoCall => 'Video call';
+
+  @override
+  String get voiceCall => 'Voice call';
+
+  @override
+  String get missedCall => 'Missed call';
+
+  @override
+  String get callBack => 'Call back';
+
+  @override
+  String get hangUp => 'Hang up';
+
+  @override
+  String get waitingForParticipant => 'Waiting for participant...';
+
+  @override
+  String get decline => 'Decline';
+
+  @override
+  String get startCall => 'Start call';
+
+  @override
+  String get selectCamera => 'Select camera';
+
+  @override
+  String get selectMicrophone => 'Select microphone';
+
+  @override
+  String get selectSpeaker => 'Select speaker';
+
+  @override
+  String get toggleMicrophone => 'Toggle microphone';
+
+  @override
+  String get toggleCamera => 'Toggle camera';
+
+  @override
+  String get startScreensharing => 'Start screensharing';
+
+  @override
+  String get stopScreensharing => 'Stop screensharing';
+
+  @override
+  String get raiseHand => 'Raise hand';
+
+  @override
+  String get stopRaiseHand => 'Stop raise hand';
+
+  @override
+  String get preferSpeaker => 'Prefer speaker';
+
+  @override
+  String unexpectedErrorOccurded(String msg) {
+    return 'Unfortunately, an unexpected error has occurred: $msg';
+  }
+
+  @override
+  String incomingCallFrom(String user) {
+    return 'Incoming call from $user';
+  }
+
+  @override
+  String serverRespondedWithError(String error) {
+    return 'The server has replied with an error message: $error';
+  }
+
+  @override
+  String get sharedLocation => 'Shared location';
+
+  @override
+  String get pasteImage => 'Paste image';
+
+  @override
+  String get noImageInClipboard => 'No image in clipboard';
+
+  @override
+  String get doYouAlsoWantToBlock => 'Do you also want to block this user?';
+
+  @override
+  String get declineAndBlock => 'Decline and block';
+
+  @override
+  String senderHasInvitedYouToTheChat(String sender, String nameOrAlias) {
+    return '$sender has invited you to the chat \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderHasInvitedYouToTheSpace(String sender, String nameOrAlias) {
+    return '$sender has invited you to the space \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderMessage(String sender, String message) {
+    return '$sender: $message';
   }
 }

@@ -17,9 +17,9 @@ import 'package:fluffychat/main.dart';
 import 'package:fluffychat/utils/notification_background_handler.dart';
 import 'package:fluffychat/utils/push_helper.dart';
 import 'package:fluffychat/widgets/fluffy_chat_app.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:http/http.dart' as http;
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 import 'package:unifiedpush/unifiedpush.dart';
 import 'package:unifiedpush_ui/unifiedpush_ui.dart';
@@ -35,10 +35,13 @@ class BackgroundPush {
       FlutterLocalNotificationsPlugin();
 
   List<Client> _clients;
+
   List<Client> get clients => matrix?.widget.clients ?? _clients;
 
   MatrixState? matrix;
   String? _fcmToken;
+
+  String? get fcmToken => _fcmToken;
   void Function(String errorMsg, {Uri? link})? onFcmError;
   L10n? l10n;
 
@@ -145,7 +148,7 @@ class BackgroundPush {
 
   factory BackgroundPush(
     MatrixState matrix, {
-    final void Function(String errorMsg, {Uri? link})? onFcmError,
+    void Function(String errorMsg, {Uri? link})? onFcmError,
   }) {
     final instance = BackgroundPush.clientOnly(matrix.widget.clients);
     instance.matrix = matrix;
@@ -160,12 +163,13 @@ class BackgroundPush {
     required Client client,
     String? gatewayUrl,
     String? token,
+    // METAL: see the app id below.
     bool useDeviceSpecificAppId = false,
   }) async {
     if (PlatformInfos.isIOS) {
       await firebase.requestPermission();
     }
-    if (PlatformInfos.isAndroid) {
+    if (PlatformInfos.isAndroid && !isIntegrationTest) {
       _flutterLocalNotificationsPlugin
           .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin
@@ -181,6 +185,11 @@ class BackgroundPush {
         })) ??
         [];
 
+    // METAL: the pusher's app id stays as existing installs registered it,
+    // the ids METAL's Sygnal is configured for: the plain app id, plus
+    // '.data_message' on Android; the device-specific id only for
+    // UnifiedPush. Upstream v2.11.6 registers every pusher under
+    // '<app id>.<device id>' instead.
     // Just the plain app id, we add the .data_message suffix later
     var appId = AppConfig.pushNotificationsAppId;
     // we need the deviceAppId to remove potential legacy UP pusher
@@ -214,20 +223,23 @@ class BackgroundPush {
           currentPusher.data.additionalProperties['data_message'] ==
               pusherDataMessageFormat,
     )) {
-      Logs().i('[Push] Pusher already set for ${client.clientName}');
+      Logs().i('[Push] Pusher already set for ${client.deviceID}');
       return;
     }
 
     if (!client.isLogged()) return;
 
+    // METAL: only this device's pusher (same pushkey). Upstream v2.11.6 also
+    // removes every pusher with this app id, which is safe for its per-device
+    // app ids but would unregister the member's other devices here.
     final legacyPushers = pushers.where((pusher) => pusher.pushkey == token);
     for (final pusher in legacyPushers) {
       try {
         await client.deletePusher(pusher);
-        Logs().i('[Push] Removed legacy pusher for ${client.clientName}');
+        Logs().i('[Push] Removed legacy pusher for ${client.deviceID}');
       } catch (err) {
         Logs().w(
-          '[Push] Failed to remove old pusher for ${client.clientName}',
+          '[Push] Failed to remove old pusher for ${client.deviceID}',
           err,
         );
       }
@@ -259,6 +271,8 @@ class BackgroundPush {
     }
   }
 
+  // METAL: the 'data_message' pusher property keeps its values ('android',
+  // 'ios' or none). Upstream v2.11.6 sends a bool.
   final pusherDataMessageFormat = Platform.isAndroid
       ? 'android'
       : Platform.isIOS
@@ -267,11 +281,9 @@ class BackgroundPush {
 
   static bool _wentToRoomOnStartup = false;
 
-  Future<void> setupPush() async {
-    final context = matrix?.context;
+  Future<void> setupPush(BuildContext context) async {
     if (PlatformInfos.isAndroid &&
         (await UnifiedPush.getDistributors()).isNotEmpty &&
-        context != null &&
         context.mounted) {
       await UnifiedPushUi(
         context: context,
@@ -298,7 +310,11 @@ class BackgroundPush {
         await setupFirebase(client);
       }
     }
+    openRoomFromNotification();
+  }
 
+  void openRoomFromNotification({bool newActivity = false}) {
+    if (newActivity) _wentToRoomOnStartup = false;
     // ignore: unawaited_futures
     _flutterLocalNotificationsPlugin.getNotificationAppLaunchDetails().then((
       details,
@@ -414,7 +430,7 @@ class BackgroundPush {
         client: client,
         gatewayUrl: endpoint,
         token: newEndpoint,
-        useDeviceSpecificAppId: true,
+        useDeviceSpecificAppId: true, // METAL: see setupPusher
       );
     }
     await AppSettings.unifiedPushEndpoint.setItem(newEndpoint);
@@ -431,7 +447,6 @@ class BackgroundPush {
   }
 
   Future<void> _onUpMessage(PushMessage pushMessage, String i) async {
-    Logs().wtf('Push Notification from UP received', pushMessage);
     final message = pushMessage.content;
     upAction = true;
     final data = Map<String, dynamic>.from(
@@ -445,8 +460,6 @@ class BackgroundPush {
       l10n: l10n,
       activeRoomId: matrix?.activeRoomId,
       flutterLocalNotificationsPlugin: _flutterLocalNotificationsPlugin,
-      useNotificationActions:
-          false, // Buggy with UP: https://codeberg.org/UnifiedPush/flutter-connector/issues/34
     );
   }
 }

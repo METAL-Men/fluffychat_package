@@ -6,8 +6,8 @@ import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/metal/widgets/tap_to_open_link_widget.dart';
 import 'package:fluffychat/utils/url_launcher.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TapToProfileManagerWidget extends StatelessWidget {
   const TapToProfileManagerWidget({super.key, required this.child});

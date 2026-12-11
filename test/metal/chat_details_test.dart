@@ -12,8 +12,8 @@ import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pages/chat_details/chat_details.dart';
 import 'package:fluffychat/widgets/chat_settings_popup_menu.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../helpers/fake_rooms.dart';
 import '../helpers/pump_matrix.dart';
@@ -48,10 +48,9 @@ void main() {
           .map((item) => item.value)
           .toList();
       // No "Chat details" either: the page is the chat details.
+      // (Upstream v2.11.6 took "Mute" and "Emote settings" out of this menu.)
       expect(entries, [
-        ChatPopupMenuActions.mute,
         ChatPopupMenuActions.search,
-        ChatPopupMenuActions.emote,
         ChatPopupMenuActions.leave,
       ]);
       expect(find.text(l10n.encryption), findsNothing);
