@@ -138,6 +138,18 @@ jobs:
             remote:
               per_second: 1000
               burst_count: 1000
+          # Every METAL flow invites the same user 2; the default
+          # rc_invites.per_user burst is 5 (429 on the 6th invite).
+          rc_invites:
+            per_room:
+              per_second: 1000
+              burst_count: 1000
+            per_user:
+              per_second: 1000
+              burst_count: 1000
+            per_issuer:
+              per_second: 1000
+              burst_count: 1000
           EOF
       - name: Prepare Homeserver
         run: ./scripts/prepare_integration_test.sh

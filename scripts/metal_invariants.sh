@@ -229,5 +229,7 @@ check_code_has "CI-SDK test app raises plugins below compileSdk 34" android/buil
 check_code_has "CI-CLIENTS each integration test disposes the app's clients" integration_test/mobile_test.dart 'await disposeAppClients();'
 check_code_has "CI-TIMEOUT integration tests have a per-test timeout" integration_test/mobile_test.dart 'binding.defaultTestTimeout = const Timeout('
 check_code_has "CI-LOG integration step lines stream live" .github/workflows/metal_ci.yaml 'flutter test integration_test/mobile_test.dart --reporter expanded'
+check_code_has "CI-INVITES CI lifts the per-user invite rate limit" .github/workflows/metal_ci.yaml 'rc_invites:'
+check_code_has "CI-DUMP a timed-out wait prints the screen" integration_test/utils/fluffy_chat_tester.dart 'dumpScreen(); // METAL'
 
 exit $FAILED
