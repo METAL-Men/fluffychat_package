@@ -8,7 +8,7 @@ import 'package:fluffychat/l10n/l10n.dart'; // METAL
 import 'package:fluffychat/metal/pages/room_selection_dialog.dart'; // METAL
 import 'package:fluffychat/pages/image_viewer/image_viewer_view.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
-// METAL: show_scaffold_dialog and share_scaffold_dialog imports removed;
+// METAL: show_scaffold_dialog and share_scaffold_dialog imports removed.
 // forwardAction no longer opens ShareScaffoldDialog.
 import 'package:fluffychat/widgets/matrix.dart'; // METAL
 import 'package:flutter/services.dart';

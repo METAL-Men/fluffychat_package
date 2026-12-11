@@ -247,6 +247,8 @@ class SettingsSecurityView extends StatelessWidget {
   }
 }
 
+// METAL: unused while the key-sharing setting is hidden.
+// ignore: unused-code
 extension on ShareKeysWith {
   // METAL: only the hidden key-sharing setting uses this.
   // ignore: unused_element

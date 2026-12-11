@@ -3,6 +3,9 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+// METAL: the update notifier is not called (it links to fluffy.chat).
+// ignore_for_file: unused-code, unused-files
+
 import 'dart:convert';
 
 import 'package:fluffychat/config/app_config.dart';

@@ -87,8 +87,8 @@ class PublicRoomDialog extends StatelessWidget {
     final l10n = L10n.of(context);
     final chunk = this.chunk;
     if (chunk != null) return chunk;
-    // METAL: a room id is looked up in the server's public-room list by id;
-    // upstream only searches by alias. From here to the end of the method.
+    // METAL: a room id is looked up in the server's public-room list by id.
+    // Upstream only searches by alias. From here to the end of the method.
     final roomAlias = this.roomAlias;
     final client = Matrix.of(context).client;
     if (roomAlias != null && roomAlias.startsWith('!')) {
@@ -368,8 +368,8 @@ class PublicRoomDialog extends StatelessWidget {
                   AdaptiveDialogInkWell(
                     onTap: () => _joinRoom(context),
                     child: Text(
-                      // METAL: "Knock" unless the member has joined;
-                      // upstream: unless the client knows the room at all.
+                      // METAL: "Knock" unless the member has joined.
+                      // Upstream: unless the client knows the room at all.
                       chunk?.joinRule == 'knock' &&
                               (Matrix.of(context).client
                                       .getRoomById(chunk!.roomId)

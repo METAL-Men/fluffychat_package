@@ -552,7 +552,7 @@ class ChatListController extends State<ChatList>
           // METAL: upstream's "app has been updated" popup is not shown here.
           // Its actions open fluffy.chat's changelog and FluffyChat's donation
           // page, which do not belong in this app. Upstream has renamed the
-          // call before (snackbar -> dialog), so a merge can bring it back;
+          // call before (snackbar -> dialog), so a merge can bring it back.
           // scripts/metal_invariants.sh (LIST-5) guards it.
         }
 

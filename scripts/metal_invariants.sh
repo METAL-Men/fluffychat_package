@@ -36,6 +36,10 @@ check_has() {
 code_lines() {
   local f
   for f in "$@"; do
+    # YAML has no /* */ comments, and globs like lib/*.arb would open one.
+    case "$f" in *.yaml|*.yml)
+      tr -d '\r' < "$f" | awk -v F="$f" '{ print F ":" NR ":" $0 }'; continue ;;
+    esac
     tr -d '\r' < "$f" | awk -v F="$f" '
       {
         line = $0
@@ -231,5 +235,7 @@ check_code_has "CI-TIMEOUT integration tests have a per-test timeout" integratio
 check_code_has "CI-LOG integration step lines stream live" .github/workflows/metal_ci.yaml 'flutter test integration_test/mobile_test.dart --reporter expanded'
 check_code_has "CI-INVITES CI lifts the per-user invite rate limit" .github/workflows/metal_ci.yaml 'rc_invites:'
 check_code_has "CI-DUMP a timed-out wait prints the screen" integration_test/utils/fluffy_chat_tester.dart 'dumpScreen(); // METAL'
+check_code_has "CI-L10N-KEEP keys of removed upstream UI pass the unused-key check" .github/workflows/integrate.yaml "sweeper check --keep"
+check_code_has "CI-GOLDEN upstream's App Store goldens are skipped" .github/workflows/integrate.yaml "! -path 'test/screenshots/*'"
 
 exit $FAILED

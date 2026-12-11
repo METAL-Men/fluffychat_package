@@ -345,7 +345,7 @@ class MatrixState extends State<Matrix> {
   // METAL: a desktop host that is also the build *target*. `flutter test` on
   // a desktop host targets Android, and the notifications plugin then throws
   // on its desktop settings. Real desktop builds target their host, so app
-  // behaviour is unchanged. (Upstream v2.8.0 had this check for Linux only;
+  // behaviour is unchanged. (Upstream v2.8.0 had this check for Linux only.
   // v2.11.6 widened it to every desktop and moved the plugin's initialize()
   // into initMatrix.)
   bool get _desktopHostIsTarget =>

@@ -31,8 +31,7 @@ class NewPrivateChatView extends StatelessWidget {
     final theme = Theme.of(context);
 
     final searchResponse = controller.searchResponse;
-    // METAL: only the hidden QR code used the id.
-    // final userId = Matrix.of(context).client.userID!;
+    // METAL: upstream's userId local is removed (only the hidden QR code used it).
     return Scaffold(
       appBar: AppBar(
         scrolledUnderElevation: 0,

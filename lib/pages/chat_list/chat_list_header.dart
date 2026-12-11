@@ -125,8 +125,8 @@ class ChatListHeader extends StatelessWidget implements PreferredSizeWidget {
                             ),
                           )
                         : TextButton.icon(
-                            // METAL: members cannot change the search server;
-                            // the button only shows the homeserver.
+                            // METAL: members cannot change the search server.
+                            // The button only shows the homeserver.
                             onPressed: () => {},
                             style: TextButton.styleFrom(
                               shape: RoundedRectangleBorder(

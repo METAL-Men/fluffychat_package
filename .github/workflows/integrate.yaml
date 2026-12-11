@@ -35,7 +35,9 @@ jobs:
       - name: Check for unused translations
         run: |
           dart pub global activate sweeper
-          dart pub global run sweeper check
+          # METAL: these keys are only used by upstream UI that METAL removed or
+          # commented out; they stay in the .arb files so upstream merges stay clean.
+          dart pub global run sweeper check --keep 'accountsAndSettings,changeYourAvatar,hideRedactedMessagesBody,oneOfYourDevicesIsNotVerified,removeYourAvatar'
       - run: flutter analyze
       - name: Search unused dependencies
         run: |
@@ -67,7 +69,9 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - run: flutter pub get
       - run: dart run golden_screenshot:download_apple_fonts
-      - run: flutter test
+      # METAL: test/screenshots compares against upstream's own App Store images
+      # (metadata/); METAL re-themes the chat list, so those goldens are skipped.
+      - run: flutter test $(find test -name '*_test.dart' ! -path 'test/screenshots/*' | sort)
 
   build_debug_apk:
     needs: [ code_tests ]
