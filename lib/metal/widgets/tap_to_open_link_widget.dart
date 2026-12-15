@@ -24,7 +24,7 @@ class TapToOpenLinkWidget extends StatelessWidget {
       child: GestureDetector(
         onTap:
             onTap ??
-            () async {
+            () {
               UrlLauncher(context, url).launchUrl();
             },
         child: child,

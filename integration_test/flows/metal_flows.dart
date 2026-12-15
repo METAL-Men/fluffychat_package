@@ -821,7 +821,16 @@ extension on FluffyChatTester {
       await tapOn(find.byTooltip('Edit image'));
       final rotateRight = find.byTooltip('Rotate right');
       await waitFor(rotateRight);
-      await tapOn(rotateRight);
+      // The invite page's "Contact has been invited to the group" SnackBar
+      // can still cover the button for about 4 s, and a tap on it is lost
+      // (see _sendTextInOpenChat). Wait until the button is hit-testable.
+      await _eventually<bool>(
+        () async =>
+            rotateRight.hitTestable().evaluate().isNotEmpty ? true : null,
+        'the Rotate right button to be hit-testable',
+        timeout: const Duration(seconds: 30),
+      );
+      await tapOn(rotateRight.hitTestable());
       await tapOn(find.byTooltip('Save'));
 
       // Saving composes the PNG asynchronously, then pops the editor.

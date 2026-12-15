@@ -309,7 +309,7 @@ class LinkPreviewService {
                 _extractMetaContent(html, 'twitter:image');
 
             if (title != null || description != null || imageUrl != null) {
-              final previewData = LinkPreviewData(
+              return LinkPreviewData(
                 link: url,
                 title: title ?? '',
                 description: description ?? '',
@@ -317,11 +317,10 @@ class LinkPreviewService {
                     ? LinkPreviewImage(url: imageUrl, width: 400, height: 300)
                     : null,
               );
-              return previewData;
             }
           }
         } catch (e) {
-          _logger.w('Proxy ${proxy.split('?')[0]} failed: $e');
+          _logger.w('Proxy ${proxy.split('?').first} failed: $e');
           continue; // Try next proxy
         }
       }

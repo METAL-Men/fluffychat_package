@@ -22,6 +22,9 @@ Future<void> initMetalHive() async {
   }
 }
 
+// METAL: a function, not a widget class, because main() calls it once to
+// wrap the app; it has no state or rebuilds of its own.
+// ignore: avoid-returning-widgets
 /// Puts `Matrix` and the GoRouter above [app]. `FluffyChatApp` has its own
 /// `Matrix`, under a Navigator that dialogs open on; those dialogs find
 /// `Matrix` and the router only through these.

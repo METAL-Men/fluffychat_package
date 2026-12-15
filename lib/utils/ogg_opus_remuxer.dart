@@ -110,6 +110,8 @@ int _serialFromHead(Uint8List data) =>
 
 /// Number of 48 kHz samples in an Opus packet, see RFC 6716 section 3.1.
 int _opusPacketSamples(Uint8List packet) {
+  // METAL: upstream line, left as it is so upstream merges stay clean.
+  // ignore: prefer-first
   final toc = packet[0];
   final config = toc >> 3;
   final int frameSize;

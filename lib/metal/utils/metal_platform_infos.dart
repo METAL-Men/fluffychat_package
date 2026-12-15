@@ -8,9 +8,7 @@ abstract class MetalPlatformInfos {
   static Future<String> getVersionAndBuild() async {
     try {
       final result = await PackageInfo.fromPlatform();
-      final versionAndBuild = '${result.version}(${result.buildNumber})';
-
-      return versionAndBuild;
+      return '${result.version}(${result.buildNumber})';
     } catch (e) {
       return 'Not Available';
     }

@@ -137,6 +137,8 @@ class _ShareScaffoldDialogState extends State<ShareScaffoldDialog> {
     Widget content;
     try {
       final matrix = Matrix.of(context);
+      // METAL: _buildContent is upstream's build, kept whole for merges.
+      // ignore: avoid-returning-widgets
       content = _buildContent(matrix.client);
     } catch (e) {
       // If Matrix.of(context) fails, use the provided clients/store

@@ -10,7 +10,7 @@ import 'package:material_ui/material_ui.dart';
 Future<T?> showMatrixDialog<T>({
   required BuildContext context,
   required WidgetBuilder builder,
-}) async {
+}) {
   final matrixWidget = Matrix.of(context);
 
   return showDialog<T>(

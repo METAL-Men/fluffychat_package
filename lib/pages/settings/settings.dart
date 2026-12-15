@@ -135,17 +135,24 @@ class SettingsController extends State<Settings> {
     final client = Matrix.of(context).client;
     if (!client.encryptionEnabled) return;
     if (!client.isLogged()) return;
-    await client.accountDataLoading;
-    await client.userDeviceKeysLoading;
-    if (client.prevBatch == null) {
-      await client.onSync.stream.first;
-    }
+    // METAL: a logout while this check runs invalidates the access token, and
+    // the request that then fails (M_UNKNOWN_TOKEN) was an uncaught error.
+    // Upstream has no try here. To the end of the method.
+    try {
+      await client.accountDataLoading;
+      await client.userDeviceKeysLoading;
+      if (client.prevBatch == null) {
+        await client.onSync.stream.first;
+      }
 
-    final state = await client.getCryptoIdentityState();
-    if (!mounted) return;
-    setState(() {
-      cryptoIdentityConnected = state.initialized && state.connected;
-    });
+      final state = await client.getCryptoIdentityState();
+      if (!mounted) return;
+      setState(() {
+        cryptoIdentityConnected = state.initialized && state.connected;
+      });
+    } catch (e, s) {
+      Logs().w('Could not check the chat backup state', e, s);
+    }
   }
 
   bool? cryptoIdentityConnected;
