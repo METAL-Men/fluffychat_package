@@ -69,7 +69,10 @@ class InvitationSelectionController extends State<InvitationSelection> {
       future: () => room.invite(id),
     );
     if (success.error == null) {
-      if (!context.mounted) return;
+      // METAL: the page's mounted, not the tapped row's: the member update
+      // can rebuild the list first, and then the confirmation never showed.
+      // Upstream: context.mounted.
+      if (!mounted) return;
       scaffoldMessenger.showSnackBar(
         SnackBar(content: Text(l10n.contactHasBeenInvitedToTheGroup)),
       );
