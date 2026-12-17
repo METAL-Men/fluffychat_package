@@ -233,7 +233,11 @@ check_code_has "CI-SDK test app raises plugins below compileSdk 34" android/buil
 check_code_has "CI-CLIENTS each integration test disposes the app's clients" integration_test/mobile_test.dart 'await disposeAppClients();'
 check_code_has "CI-TIMEOUT integration tests have a per-test timeout" integration_test/mobile_test.dart 'binding.defaultTestTimeout = const Timeout('
 check_code_has "CI-LOG integration step lines stream live" .github/workflows/metal_ci.yaml 'flutter test integration_test/mobile_test.dart --reporter expanded'
-check_code_has "CI-INVITES CI lifts the per-user invite rate limit" .github/workflows/metal_ci.yaml 'rc_invites:'
+check_code_has "CI-INVITES CI lifts the per-user invite rate limit" scripts/metal_relax_synapse_limits.sh 'rc_invites:'
+check_code_has "CI-LIMITS METAL CI lifts Synapse's rate limits" .github/workflows/metal_ci.yaml 'run: bash scripts/metal_relax_synapse_limits.sh'
+check_code_has "CI-LIMITS upstream's integration job lifts them too" .github/workflows/integrate.yaml 'run: bash scripts/metal_relax_synapse_limits.sh'
+check_code_has "CI-CMAKE the Windows build accepts firebase_core's old CMake minimum" .github/workflows/integrate.yaml "CMAKE_POLICY_VERSION_MINIMUM: '3.5'"
+check_code_has "CI-TAP taps wait until the target is hit-testable" integration_test/utils/fluffy_chat_tester.dart 'await _waitUntilHitTestable(finder); // METAL'
 check_code_has "CI-DUMP a timed-out wait prints the screen" integration_test/utils/fluffy_chat_tester.dart 'dumpScreen(); // METAL'
 check_code_has "CI-L10N-KEEP keys of removed upstream UI pass the unused-key check" .github/workflows/integrate.yaml "sweeper check --keep"
 check_code_has "CI-GOLDEN upstream's App Store goldens are skipped" .github/workflows/integrate.yaml "! -path 'test/screenshots/*'"

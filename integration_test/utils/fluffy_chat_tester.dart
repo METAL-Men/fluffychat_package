@@ -72,6 +72,23 @@ extension type FluffyChatTester(WidgetTester tester) {
     }
   }
 
+  /// METAL: a tap whose center is covered (a SnackBar, a page or list still
+  /// settling) is lost with only a warning, and the flow fails later. Wait up
+  /// to [timeout] until [finder] is hit-testable; then tap anyway, as before.
+  Future<void> _waitUntilHitTestable(
+    Finder finder, {
+    Duration timeout = const Duration(seconds: 10),
+  }) async {
+    final end = DateTime.now().add(timeout);
+    while (finder.hitTestable().evaluate().isEmpty) {
+      if (DateTime.now().isAfter(end)) {
+        _print('⚠️ "$finder" is still not hit-testable; tapping anyway');
+        return;
+      }
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+  }
+
   Future<Finder> _ensureVisible(Object object, {int? index}) async {
     var finder = object.toFinder();
     if (finder.evaluate().isEmpty) await waitFor(object);
@@ -98,6 +115,7 @@ extension type FluffyChatTester(WidgetTester tester) {
     bool pumpAndSettle = true,
   }) async {
     final finder = await _ensureVisible(object, index: index);
+    await _waitUntilHitTestable(finder); // METAL
 
     _print('👆 Tapping on "$object"');
     await tester.tap(finder);

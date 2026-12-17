@@ -192,7 +192,11 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - run: choco install innosetup -y
       - run: flutter pub get
+      # METAL: fcm_shared_isolate brings in firebase_core's Windows C++ SDK, whose
+      # CMakeLists asks for a CMake minimum below what the runner's CMake accepts.
       - run: flutter build windows --debug
+        env:
+          CMAKE_POLICY_VERSION_MINIMUM: '3.5'
       - run: ./scripts/package-windows.ps1 -BuildMode Debug
       - name: Upload Debug Installer
         uses: actions/upload-artifact@v7
@@ -268,6 +272,10 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: gradle-${{ runner.os }}-
+      # METAL: integration_test/mobile_test.dart runs the METAL flows too, and
+      # they need Synapse's rate limits lifted; see the script.
+      - name: METAL relax Synapse rate limits
+        run: bash scripts/metal_relax_synapse_limits.sh
       - name: Prepare Homeserver
         run: ./scripts/prepare_integration_test.sh
       - name: Integration tests
