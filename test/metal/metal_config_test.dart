@@ -110,6 +110,12 @@ void main() {
       expect(AppSettings.enableMatrixNativeOIDC.defaultValue, isFalse);
     });
 
+    test('CFG-23 soft logout (refresh tokens) is off by default', () {
+      // 2.8 never asked for refresh tokens. With them, two web tabs share one
+      // session and race on the rotating token, and the loser is logged out.
+      expect(AppSettings.enableSoftLogout.defaultValue, isFalse);
+    });
+
     test('CFG-7 redacted events are hidden by default', () {
       expect(AppSettings.hideRedactedEvents.defaultValue, isTrue);
     });

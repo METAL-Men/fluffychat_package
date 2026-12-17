@@ -101,6 +101,11 @@ if [ -f "$SK" ] && code "$SK" | grep -E "enableMatrixNativeOIDC<bool>\(.*, *fals
   ok "enableMatrixNativeOIDC default false"
 else fail "enableMatrixNativeOIDC default false" "enableMatrixNativeOIDC<bool>(..., false) not found in $SK"; fi
 
+# CFG-23: soft logout off, so no refresh tokens are requested (as in 2.8)
+if [ -f "$SK" ] && code "$SK" | grep -E "enableSoftLogout<bool>\(.*, *false\)" >/dev/null; then
+  ok "CFG-23 enableSoftLogout default false"
+else fail "CFG-23 enableSoftLogout default false" "enableSoftLogout<bool>(..., false) not found in $SK"; fi
+
 # CFG-22: fallbackLiveKitInstance defaults to '' (skipped while absent)
 if [ ! -f "$SK" ]; then
   fail "CFG-22 fallbackLiveKitInstance empty" "missing file $SK"

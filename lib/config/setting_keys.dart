@@ -61,7 +61,9 @@ enum AppSettings<T> {
   // colorSchemeSeed stored as ARGB int
   colorSchemeSeedInt<int>('chat.fluffy.color_scheme_seed', 0xFF5625BA),
   emojiSuggestionLocale<String>('emoji_suggestion_locale', ''),
-  enableSoftLogout<bool>('chat.fluffy.enable_soft_logout', true),
+  // METAL: no refresh tokens, as in 2.8 (upstream: true). Two web tabs share
+  // one session and race on the rotating refresh token; the loser is logged out.
+  enableSoftLogout<bool>('chat.fluffy.enable_soft_logout', false),
   spellCheck<bool>('chat.metalconnect.spell_check', false),
   // METAL: sign-in is Auth0 SSO, so native OIDC stays off (upstream: true).
   enableMatrixNativeOIDC<bool>('chat.fluffy.enable_matrix_native_oidc', false),
