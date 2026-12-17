@@ -17,8 +17,8 @@ import 'package:fluffychat/pages/chat_list/navigation_rail.dart'; // METAL
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart' hide Result;
 import 'package:url_launcher/url_launcher.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -71,6 +71,10 @@ class SettingsView extends StatelessWidget {
                     Matrix.of(context).client.userID ?? L10n.of(context).user;
                 final displayname =
                     profile?.displayName ?? mxid.localpart ?? mxid;
+                // METAL: METAL's header (avatar left, name and id beside it).
+                // Upstream v2.11.6 centres the header and adds an avatar
+                // menu; the avatar and name cannot be changed here, so its
+                // avatarActions / avatarButtonStyle locals are left out.
                 return Row(
                   children: [
                     Padding(
@@ -154,6 +158,8 @@ class SettingsView extends StatelessWidget {
                 );
               },
             ),
+            // METAL: no chat backup switch (encryption is off). Upstream
+            // v2.11.6 has it here, above "manage account".
             FutureBuilder(
               future: Result.capture(
                 Matrix.of(context).client.getAuthMetadata(),
@@ -174,17 +180,8 @@ class SettingsView extends StatelessWidget {
                 );
               },
             ),
-            // METAL: no chat backup switch (encryption is off); thin dividers.
+            // METAL: thin dividers.
             Divider(height: 1, color: theme.dividerColor),
-            /*
-            SwitchListTile.adaptive(
-              controlAffinity: ListTileControlAffinity.trailing,
-              value: controller.cryptoIdentityConnected == true,
-              secondary: const Icon(Icons.backup_outlined),
-              title: Text(L10n.of(context).chatBackup),
-              onChanged: controller.firstRunBootstrapAction,
-            ),
-            */
             Divider(height: 1, color: theme.dividerColor), // METAL
             ListTile(
               leading: const Icon(Icons.format_paint_outlined),

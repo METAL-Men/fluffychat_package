@@ -10,8 +10,8 @@
 // ignore_for_file: depend_on_referenced_packages
 
 import 'package:fluffychat/pages/chat_list/unread_bubble.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 
 import '../helpers/fake_rooms.dart';

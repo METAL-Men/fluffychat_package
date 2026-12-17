@@ -5,19 +5,20 @@
 
 import 'dart:io';
 
+import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/utils/client_manager.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:matrix/matrix.dart';
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:path_provider_foundation/path_provider_foundation.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:universal_html/html.dart' as html;
 
 import 'cipher.dart';
-import 'sqlcipher_stub.dart'
-    if (dart.library.io) 'package:sqlcipher_flutter_libs/sqlcipher_flutter_libs.dart';
 
 Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(String clientName) async {
   try {
@@ -49,6 +50,30 @@ Future<DatabaseApi> flutterMatrixSdkDatabaseBuilder(String clientName) async {
   }
 }
 
+Future<Directory?> getFileStorageLocation() async {
+  try {
+    late final Directory temporaryDirectory;
+    if (PlatformInfos.isIOS) {
+      final containerPath = await PathProviderFoundation().getContainerPath(
+        appGroupIdentifier: AppConfig.iosAppGroupId, // METAL
+      );
+      temporaryDirectory = Directory(containerPath!);
+    } else if (PlatformInfos.isLinux) {
+      temporaryDirectory = await getApplicationCacheDirectory();
+    } else {
+      temporaryDirectory = await getTemporaryDirectory();
+    }
+    return await Directory(
+      join(temporaryDirectory.path, 'fluffychat_download_cache'),
+    ).create(recursive: true);
+  } on MissingPlatformDirectoryException catch (_) {
+    Logs().w(
+      'No temporary directory for file cache available on this platform.',
+    );
+  }
+  return null;
+}
+
 Future<MatrixSdkDatabase> _constructDatabase(String clientName) async {
   if (kIsWeb) {
     html.window.navigator.storage?.persist();
@@ -57,28 +82,12 @@ Future<MatrixSdkDatabase> _constructDatabase(String clientName) async {
 
   final cipher = await getDatabaseCipher();
 
-  Directory? fileStorageLocation;
-  try {
-    final temporaryDirectory = PlatformInfos.isLinux
-        ? await getApplicationCacheDirectory()
-        : await getTemporaryDirectory();
-    fileStorageLocation = await Directory(
-      join(temporaryDirectory.path, 'fluffychat_download_cache'),
-    ).create(recursive: true);
-  } on MissingPlatformDirectoryException catch (_) {
-    Logs().w(
-      'No temporary directory for file cache available on this platform.',
-    );
-  }
+  final fileStorageLocation = await getFileStorageLocation();
 
   final path = await _getDatabasePath(clientName);
 
-  // fix dlopen for old Android
-  await applyWorkaroundToOpenSqlCipherOnOldAndroidVersions();
   // import the SQLite / SQLCipher shared objects / dynamic libraries
-  final factory = createDatabaseFactoryFfi(
-    ffiInit: SQfLiteEncryptionHelper.ffiInit,
-  );
+  final factory = createDatabaseFactoryFfi();
 
   // required for [getDatabasesPath]
   databaseFactory = factory;
@@ -95,14 +104,25 @@ Future<MatrixSdkDatabase> _constructDatabase(String clientName) async {
   // check whether the DB is already encrypted and otherwise do so
   await helper?.ensureDatabaseFileEncrypted();
 
-  final database = await factory.openDatabase(
-    path,
-    options: OpenDatabaseOptions(
-      version: 1,
-      // most important : apply encryption when opening the DB
-      onConfigure: helper?.applyPragmaKey,
-    ),
+  final openDatabaseOptions = OpenDatabaseOptions(
+    version: 1,
+    // most important : apply encryption when opening the DB
+    onConfigure: (db) =>
+        helper?.applyPragmaKey(db, ensureIncrementalAutoVacuum: true),
   );
+
+  late final Database database;
+  try {
+    database = await factory.openDatabase(path, options: openDatabaseOptions);
+  } catch (e, s) {
+    Logs().wtf('Unable to open database! Delete file and try again...', e, s);
+    await File(path).delete();
+    database = await openDatabase(path, options: openDatabaseOptions);
+  }
+
+  final secureStorage = cipher == null
+      ? null
+      : FlutterSecureStorage(iOptions: iosOptions);
 
   return await MatrixSdkDatabase.init(
     clientName,
@@ -110,15 +130,37 @@ Future<MatrixSdkDatabase> _constructDatabase(String clientName) async {
     maxFileSize: 1000 * 1000 * 10,
     fileStorageLocation: fileStorageLocation?.uri,
     deleteFilesAfterDuration: const Duration(days: 30),
+    secureStorage: secureStorage == null
+        ? null
+        : (
+            read: (key) => secureStorage.read(key: key),
+            write: (key, value) => secureStorage.write(key: key, value: value),
+            delete: (key) => secureStorage.delete(key: key),
+          ),
   );
 }
 
-Future<String> _getDatabasePath(String clientName) async {
-  final databaseDirectory = PlatformInfos.isIOS || PlatformInfos.isMacOS
-      ? await getLibraryDirectory()
-      : await getApplicationSupportDirectory();
+Future<String> _getDatabaseDirectory() async {
+  if (PlatformInfos.isIOS) {
+    final containerPath = await PathProviderFoundation().getContainerPath(
+      appGroupIdentifier: AppConfig.iosAppGroupId, // METAL
+    );
+    if (containerPath == null) {
+      Logs().w('No container path found for iOS app!');
+      return (await getLibraryDirectory()).path;
+    }
+    return containerPath;
+  }
+  if (PlatformInfos.isMacOS) {
+    return (await getLibraryDirectory()).path;
+  }
+  return (await getApplicationSupportDirectory()).path;
+}
 
-  return join(databaseDirectory.path, '$clientName.sqlite');
+Future<String> _getDatabasePath(String clientName) async {
+  final databaseDirectory = await _getDatabaseDirectory();
+
+  return join(databaseDirectory, '$clientName.sqlite');
 }
 
 Future<void> _migrateLegacyLocation(
@@ -127,9 +169,11 @@ Future<void> _migrateLegacyLocation(
 ) async {
   final oldPath = PlatformInfos.isDesktop
       ? (await getApplicationSupportDirectory()).path
+      : PlatformInfos.isIOS
+      ? (await getLibraryDirectory()).path
       : await getDatabasesPath();
 
-  final oldFilePath = join(oldPath, clientName);
+  final oldFilePath = join(oldPath, '$clientName.sqlite');
   if (oldFilePath == sqlFilePath) return;
 
   final maybeOldFile = File(oldFilePath);

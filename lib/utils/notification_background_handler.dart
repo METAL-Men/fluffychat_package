@@ -150,11 +150,7 @@ Future<void> notificationTap(
             .waitForRoomInSync(roomId)
             .timeout(const Duration(seconds: 30));
       }
-      router.go(
-        client.getRoomById(roomId)?.membership == Membership.invite
-            ? '/rooms?client=${client.clientName}'
-            : '/rooms/$roomId?client=${client.clientName}',
-      );
+      router.go('/rooms/$roomId?client=${client.clientName}');
     case NotificationResponseType.selectedNotificationAction:
       final actionType = FluffyChatNotificationActions.values.singleWhereOrNull(
         (action) => action.name == notificationResponse.actionId,
@@ -198,20 +194,13 @@ Future<void> notificationTap(
         case FluffyChatNotificationActions.mute:
           await room.setPushRuleState(PushRuleState.mentionsOnly);
         case FluffyChatNotificationActions.open:
-          router?.go(
-            client.getRoomById(roomId)?.membership == Membership.invite
-                ? '/rooms?client=${client.clientName}'
-                : '/rooms/$roomId?client=${client.clientName}',
-          );
+          router?.go('/rooms/$roomId?client=${client.clientName}');
+        case FluffyChatNotificationActions.enterCall:
+          router?.go('/rooms/$roomId?client=${client.clientName}&action=call');
       }
-    // flutter_local_notifications_platform_interface 12.1 added
-    // NotificationResponseType.notificationDismissed. Naming it explicitly
-    // would not compile against 12.0, so keep a default: nothing needs doing
-    // for a dismissal — the summary notification was refreshed above.
-    // ignore: unreachable_switch_default
-    default:
-      Logs().v('Ignore notification response', payload.roomId);
+    case NotificationResponseType.notificationDismissed:
+      return;
   }
 }
 
-enum FluffyChatNotificationActions { markAsRead, reply, mute, open }
+enum FluffyChatNotificationActions { markAsRead, reply, mute, open, enterCall }

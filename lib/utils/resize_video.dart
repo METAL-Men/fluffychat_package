@@ -7,13 +7,11 @@ import 'dart:async'; // METAL
 
 import 'package:cross_file/cross_file.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
+import 'package:light_compressor_v2/light_compressor_v2.dart';
 import 'package:matrix/matrix.dart';
-import 'package:video_compress/video_compress.dart';
+import 'package:mime/mime.dart';
 
 extension ResizeImage on XFile {
-  static const int max = 1200;
-  static const int quality = 40;
-
   // METAL: compression can hang indefinitely on some devices for large
   // gallery-sourced videos (camera-captured clips are capped much smaller),
   // which used to leave the send dialog looking permanently frozen. Bail out
@@ -22,33 +20,51 @@ extension ResizeImage on XFile {
 
   Future<MatrixVideoFile> getVideoInfo({bool compress = true}) async {
     MediaInfo? mediaInfo;
+    String? destinationPath;
     try {
-      if (PlatformInfos.isMobile) {
-        // will throw an error e.g. on Android SDK < 18
+      if (PlatformInfos.isMobile || PlatformInfos.isMacOS) {
+        if (compress) {
+          // METAL: with a timeout (see _compressionTimeout).
+          final result = await LightCompressor()
+              .compressVideo(
+                path: path,
+                videoQuality: VideoQuality.medium,
+                android: AndroidConfig(isSharedStorage: false),
+                ios: IOSConfig(saveInGallery: false),
+                video: Video(videoName: name, targetSizeMb: 5),
+              )
+              .timeout(_compressionTimeout);
+          if (result is OnFailure) {
+            Logs().e('Failed to compress video!', result);
+          }
+          if (result is OnSuccess) {
+            destinationPath = result.destinationPath;
+          }
+        }
         // METAL: with a timeout (see _compressionTimeout).
-        mediaInfo =
-            await (compress
-                    ? VideoCompress.compressVideo(path, deleteOrigin: true)
-                    : VideoCompress.getMediaInfo(path))
-                .timeout(_compressionTimeout);
+        mediaInfo = await LightCompressor()
+            .getMediaInfo(destinationPath ?? path)
+            .timeout(_compressionTimeout);
       }
     } catch (e, s) {
       Logs().w('Error while fetching video media info', e, s);
       // METAL: stop a compression that timed out.
       if (compress) {
-        unawaited(VideoCompress.cancelCompression());
+        unawaited(LightCompressor().cancelCompression());
       }
     }
 
     return MatrixVideoFile(
-      bytes: (await mediaInfo?.file?.readAsBytes()) ?? await readAsBytes(),
+      bytes: destinationPath != null
+          ? await XFile(destinationPath).readAsBytes()
+          : await readAsBytes(),
       name: name,
-      mimeType: mimeType,
-      // on Android width and height is reversed:
-      // https://github.com/jonataslaw/VideoCompress/issues/172
-      width: PlatformInfos.isAndroid ? mediaInfo?.height : mediaInfo?.width,
-      height: PlatformInfos.isAndroid ? mediaInfo?.width : mediaInfo?.height,
-      duration: mediaInfo?.duration?.round(),
+      mimeType: destinationPath != null
+          ? lookupMimeType(destinationPath)
+          : mimeType,
+      width: mediaInfo?.width,
+      height: mediaInfo?.height,
+      duration: mediaInfo?.duration?.inMilliseconds,
     );
   }
 
@@ -57,10 +73,10 @@ extension ResizeImage on XFile {
 
     try {
       // METAL: with a timeout (see _compressionTimeout).
-      final bytes = await VideoCompress.getByteThumbnail(
-        path,
-      ).timeout(_compressionTimeout);
-      if (bytes == null) return null;
+      final thumbnailPath = await LightCompressor()
+          .getVideoThumbnail(path)
+          .timeout(_compressionTimeout);
+      final bytes = await XFile(thumbnailPath).readAsBytes();
       return MatrixImageFile(bytes: bytes, name: name);
     } catch (e, s) {
       Logs().w('Error while compressing video', e, s);

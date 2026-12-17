@@ -4,7 +4,7 @@
 
 import 'package:fluffychat/pages/image_viewer/image_viewer.dart';
 import 'package:fluffychat/widgets/matrix.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 
 /// Wrapper to ensure ImageViewer has access to Matrix context
@@ -29,6 +29,7 @@ class ImageViewerWrapper extends StatelessWidget {
     return Matrix(
       clients: matrixWidget.widget.clients,
       store: matrixWidget.store,
+      listensToClients: false,
       child: Builder(
         builder: (matrixContext) =>
             ImageViewer(event, outerContext: outerContext, timeline: timeline),

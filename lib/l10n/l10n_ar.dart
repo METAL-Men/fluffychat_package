@@ -9,6 +9,36 @@ class L10nAr extends L10n {
   L10nAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get editImage => 'تعديل الصورة';
+
+  @override
+  String get rotateLeft => 'تدوير إلى اليسار';
+
+  @override
+  String get rotateRight => 'تدوير إلى اليمين';
+
+  @override
+  String get mirror => 'عكس‫';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get draw => 'رسم';
+
+  @override
+  String get undo => 'تراجع';
+
+  @override
+  String get clear => 'مسح';
+
+  @override
+  String get eraser => 'ممسحة';
+
+  @override
+  String get crop => 'قص';
+
+  @override
   String get repeatPassword => 'كرّر كلمة السر';
 
   @override
@@ -52,6 +82,9 @@ class L10nAr extends L10n {
   String get account => 'الحساب';
 
   @override
+  String get accountsAndSettings => 'الحسابات والإعدادات';
+
+  @override
   String activatedEndToEndEncryption(String username) {
     return '🔐 تم تنشيط $username التشفير من طرف إلى طرف';
   }
@@ -82,7 +115,7 @@ class L10nAr extends L10n {
 
   @override
   String get commandHint_roomupgrade =>
-      'Upgrade this room to the given room version';
+      'قم بترقية هذه الغرفة إلى إصدار الغرفة المحدد';
 
   @override
   String get commandHint_googly => 'أرسل بعض عيون googly';
@@ -132,7 +165,7 @@ class L10nAr extends L10n {
   String get areYouSure => 'أمتأكد؟';
 
   @override
-  String get discardEdits => 'You have unsaved changes. Discard your edits?';
+  String get discardEdits => 'لديك تغييرات غير محفوظة. هل تريد تجاهل تعديلاتك؟';
 
   @override
   String get areYouSureYouWantToLogout => 'أمتأكد من الخروج؟';
@@ -214,12 +247,12 @@ class L10nAr extends L10n {
 
   @override
   String changedTheChatDescription(Object username) {
-    return '$username changed the chat description';
+    return '$usernameتم تغيير وصف المحادثة';
   }
 
   @override
   String changedTheChatName(Object username) {
-    return '$username changed the chat name';
+    return '$usernameتم تغيير اسم المحادثة';
   }
 
   @override
@@ -419,16 +452,22 @@ class L10nAr extends L10n {
   }
 
   @override
-  String get checkList => 'Check list';
+  String get checkList => 'قائمة التحقق';
 
   @override
   String countParticipants(int count) {
-    return '$count منتسبا';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count participants',
+      one: '1 participant',
+    );
+    return '$_temp0';
   }
 
   @override
   String countInvited(int count) {
-    return '$count invited';
+    return '$countتمت دعوتهم';
   }
 
   @override
@@ -513,9 +552,6 @@ class L10nAr extends L10n {
       'التعبيرات المستخدمة مؤخرًا ستظهر هنا ...';
 
   @override
-  String get emoteSettings => 'اعدادات الانفعالات';
-
-  @override
   String get globalChatId => 'معرف المحادثة العامة';
 
   @override
@@ -524,9 +560,6 @@ class L10nAr extends L10n {
   @override
   String get accessAndVisibilityDescription =>
       'من المسموح له بالانضمام إلى هذه المحادثة وكيف يمكن اكتشاف المحادثة.';
-
-  @override
-  String get calls => 'المكالمات';
 
   @override
   String get customEmojisAndStickers => 'الرموز التعبيرية والملصقات المخصصة';
@@ -947,9 +980,6 @@ class L10nAr extends L10n {
   }
 
   @override
-  String get directChat => 'محادثة مباشرة';
-
-  @override
   String redactedByBecause(String username, String reason) {
     return 'تم حجبه بواسطة $username بسبب: \"$reason\"';
   }
@@ -992,7 +1022,15 @@ class L10nAr extends L10n {
   String get roomHasBeenUpgraded => 'رُقيّت الغرفة';
 
   @override
+  String sendingFilesDoNotExit(int count) {
+    return 'جاري إرسال $count من الملفات... يُرجى عدم الخروج!';
+  }
+
+  @override
   String get roomVersion => 'إصدار الغرفة';
+
+  @override
+  String get compressingVideo => 'جاري ضغط الفيديو...';
 
   @override
   String get saveFile => 'احفظ الملف';
@@ -1116,7 +1154,7 @@ class L10nAr extends L10n {
 
   @override
   String synchronizingPleaseWaitCounter(String percentage) {
-    return ' Synchronizing… ($percentage%)';
+    return ' جارٍ المزامنة... $percentage%';
   }
 
   @override
@@ -1200,9 +1238,6 @@ class L10nAr extends L10n {
   String get verifyTitle => 'يتحقق من الحساب الآخر';
 
   @override
-  String get videoCall => 'مكالمة فيديو';
-
-  @override
   String get visibilityOfTheChatHistory => 'مرئية تأريخ المحادثة';
 
   @override
@@ -1256,9 +1291,6 @@ class L10nAr extends L10n {
       'لم تعد منتسبا لهذه المحادثة';
 
   @override
-  String get youHaveBeenBannedFromThisChat => 'حُظرت من هذه المحادثة';
-
-  @override
   String get yourPublicKey => 'مفتاحك العمومي';
 
   @override
@@ -1298,24 +1330,11 @@ class L10nAr extends L10n {
   String get emojis => 'إيموجي';
 
   @override
-  String get placeCall => 'إجراء مكالمة';
-
-  @override
-  String get voiceCall => 'مكالمة صوتية';
-
-  @override
   String get unsupportedAndroidVersion => 'نسخة أندرويد غير مدعومة';
 
   @override
   String get unsupportedAndroidVersionLong =>
       'تتطلب هذه الميزة إصدار Android أحدث. يرجى التحقق من وجود تحديثات أو دعم Lineage OS.';
-
-  @override
-  String get videoCallsBetaWarning =>
-      'يرجى ملاحظة أن مكالمات الفيديو حالياً في مرحلة تجريبية. قد لا تعمل كما هو متوقع أو تعمل على الإطلاق على جميع المنصات.';
-
-  @override
-  String get experimentalVideoCalls => 'مكالمات الفيديو التجريبية';
 
   @override
   String get youRejectedTheInvitation => 'لقد رفضت الدعوة';
@@ -1397,16 +1416,6 @@ class L10nAr extends L10n {
 
   @override
   String get custom => 'مُخصّص';
-
-  @override
-  String get foregroundServiceRunning =>
-      'يظهر هذا الإشعار عند تشغيل الخدمة الأمامية.';
-
-  @override
-  String get screenSharingTitle => 'مشاركة الشاشة';
-
-  @override
-  String get screenSharingDetail => 'أنت تشارك شاشتك في FuffyChat';
 
   @override
   String get whyIsThisMessageEncrypted =>
@@ -1734,7 +1743,7 @@ class L10nAr extends L10n {
       'تشفير قاعدة البيانات غير مدعوم على هذا النظام الأساسي';
 
   @override
-  String thereAreCountUsersBlocked(Object count) {
+  String thereAreCountUsersBlocked(num count) {
     return 'يوجد حاليًا $count من المستخدمين المحظورين.';
   }
 
@@ -1796,6 +1805,14 @@ class L10nAr extends L10n {
   String get changelog => 'سجل التغييرات';
 
   @override
+  String updateAvailable(String version) {
+    return 'التحديث $version متاح';
+  }
+
+  @override
+  String get download => 'تحميل';
+
+  @override
   String get sendCanceled => 'تم إلغاء الإرسال';
 
   @override
@@ -1807,9 +1824,6 @@ class L10nAr extends L10n {
 
   @override
   String get calculatingFileSize => 'جارٍ حساب حجم الملف...';
-
-  @override
-  String get sendingAttachment => 'جارٍ إرسال المرفق...';
 
   @override
   String get oneOfYourDevicesIsNotVerified => 'لم يتم التحقق من أحد أجهزتك';
@@ -1892,320 +1906,317 @@ class L10nAr extends L10n {
 
   @override
   String appWantsToUseForLogin(String server) {
-    return 'Use \'$server\' to log in';
+    return 'استخدم \'$server\' لتسجيل الدخول';
   }
 
   @override
   String get appWantsToUseForLoginDescription =>
-      'You hereby allow the app and website to share information about you.';
+      'أنت بذلك تسمح للتطبيق والموقع الإلكتروني بمشاركة معلومات عنك.';
 
   @override
-  String get open => 'Open';
+  String get open => 'مفتوح';
 
   @override
-  String get waitingForServer => 'Waiting for server...';
+  String get waitingForServer => 'في انتظار الخادم...';
 
   @override
-  String get newChatRequest => '📩 New chat request';
+  String get newChatRequest => 'طلب دردشة جديد';
 
   @override
-  String get contentNotificationSettings => 'Content notification settings';
+  String get contentNotificationSettings => 'إعدادات إشعارات المحتوى';
 
   @override
-  String get generalNotificationSettings => 'General notification settings';
+  String get generalNotificationSettings => 'إعدادات الإشعارات العامة';
 
   @override
-  String get roomNotificationSettings => 'Room notification settings';
+  String get roomNotificationSettings => 'إعدادات إشعارات الغرفة';
 
   @override
   String get userSpecificNotificationSettings =>
-      'User specific notification settings';
+      'إعدادات الإشعارات الخاصة بالمستخدم';
 
   @override
-  String get otherNotificationSettings => 'Other notification settings';
+  String get otherNotificationSettings => 'إعدادات الإشعارات الأخرى';
 
   @override
-  String get notificationRuleContainsUserName => 'Contains User Name';
+  String get notificationRuleContainsUserName => 'يحتوي على اسم المستخدم';
 
   @override
   String get notificationRuleContainsUserNameDescription =>
-      'Notifies the user when a message contains their username.';
+      'يُعلم المستخدم عندما تحتوي الرسالة على اسم المستخدم الخاص به.';
 
   @override
-  String get notificationRuleMaster => 'Mute all notifications';
+  String get notificationRuleMaster => 'كتم جميع الإشعارات';
 
   @override
   String get notificationRuleMasterDescription =>
-      'Overrides all other rules and disables all notifications.';
+      'يتجاوز جميع القواعد الأخرى ويعطل جميع الإشعارات.';
 
   @override
-  String get notificationRuleSuppressNotices => 'Suppress Automated Messages';
+  String get notificationRuleSuppressNotices => 'كتم الرسائل الآلية';
 
   @override
   String get notificationRuleSuppressNoticesDescription =>
-      'Suppresses notifications from automated clients like bots.';
+      'يقوم بحجب الإشعارات من العملاء الآليين مثل برامج الروبوت.';
 
   @override
-  String get notificationRuleInviteForMe => 'Invite for Me';
+  String get notificationRuleInviteForMe => 'ادعُني';
 
   @override
   String get notificationRuleInviteForMeDescription =>
-      'Notifies the user when they are invited to a room.';
+      'يقوم بإخطار المستخدم عندما تتم دعوته إلى غرفة.';
 
   @override
-  String get notificationRuleMemberEvent => 'Member Event';
+  String get notificationRuleMemberEvent => 'فعالية للأعضاء';
 
   @override
   String get notificationRuleMemberEventDescription =>
-      'Suppresses notifications for membership events.';
+      'يقوم بإيقاف الإشعارات الخاصة بفعاليات العضوية.';
 
   @override
-  String get notificationRuleIsUserMention => 'User Mention';
+  String get notificationRuleIsUserMention => 'إشارة المستخدم';
 
   @override
   String get notificationRuleIsUserMentionDescription =>
-      'Notifies the user when they are directly mentioned in a message.';
+      'يقوم بإخطار المستخدم عندما يتم ذكره بشكل مباشر في رسالة.';
 
   @override
-  String get notificationRuleContainsDisplayName => 'Contains Display Name';
+  String get notificationRuleContainsDisplayName => 'يحتوي على اسم العرض';
 
   @override
   String get notificationRuleContainsDisplayNameDescription =>
-      'Notifies the user when a message contains their display name.';
+      'يقوم بإخطار المستخدم عندما تحتوي الرسالة على اسم العرض الخاص به.';
 
   @override
-  String get notificationRuleIsRoomMention => 'Room Mention';
+  String get notificationRuleIsRoomMention => 'ذكر الغرفة';
 
   @override
   String get notificationRuleIsRoomMentionDescription =>
-      'Notifies the user when there is a room mention.';
+      'يُعلم المستخدم عند ذكر الغرفة.';
 
   @override
-  String get notificationRuleRoomnotif => 'Room Notification';
+  String get notificationRuleRoomnotif => 'إشعار الغرفة';
 
   @override
   String get notificationRuleRoomnotifDescription =>
-      'Notifies the user when a message contains \'@room\'.';
+      'يقوم بإخطار المستخدم عندما تحتوي الرسالة على \'@room\'.';
 
   @override
-  String get notificationRuleTombstone => 'Tombstone';
+  String get notificationRuleTombstone => 'علامة القبر';
 
   @override
   String get notificationRuleTombstoneDescription =>
-      'Notifies the user about room deactivation messages.';
+      'يُعلم المستخدم برسائل إلغاء تفعيل الغرفة.';
 
   @override
-  String get notificationRuleReaction => 'Reaction';
+  String get notificationRuleReaction => 'رد فعل';
 
   @override
   String get notificationRuleReactionDescription =>
-      'Suppresses notifications for reactions.';
+      'يكتم الإشعارات الخاصة بالتفاعلات.';
 
   @override
-  String get notificationRuleRoomServerAcl => 'Room Server ACL';
+  String get notificationRuleRoomServerAcl => 'قائمة التحكم في خادم الغرفة';
 
   @override
   String get notificationRuleRoomServerAclDescription =>
-      'Suppresses notifications for room server access control lists (ACL).';
+      'يقوم بإيقاف الإشعارات الخاصة بقوائم التحكم في الوصول (ACL) لخادم الغرفة.';
 
   @override
-  String get notificationRuleSuppressEdits => 'Suppress Edits';
+  String get notificationRuleSuppressEdits => 'إخفاء التعديلات';
 
   @override
   String get notificationRuleSuppressEditsDescription =>
-      'Suppresses notifications for edited messages.';
+      'يقوم بإيقاف الإشعارات الخاصة بالرسائل المعدلة.';
 
   @override
-  String get notificationRuleCall => 'Call';
+  String get notificationRuleCall => 'اتصال';
 
   @override
-  String get notificationRuleCallDescription =>
-      'Notifies the user about calls.';
+  String get notificationRuleCallDescription => 'يُعلم المستخدم بالمكالمات.';
 
   @override
-  String get notificationRuleEncryptedRoomOneToOne =>
-      'Encrypted Room One-to-One';
+  String get notificationRuleEncryptedRoomOneToOne => 'غرفة مشفرة فردية';
 
   @override
   String get notificationRuleEncryptedRoomOneToOneDescription =>
-      'Notifies the user about messages in encrypted one-to-one rooms.';
+      'يقوم بإخطار المستخدم بالرسائل الموجودة في غرف الدردشة المشفرة الخاصة بالأفراد.';
 
   @override
-  String get notificationRuleRoomOneToOne => 'Room One-to-One';
+  String get notificationRuleRoomOneToOne => 'غرفة فردية';
 
   @override
   String get notificationRuleRoomOneToOneDescription =>
-      'Notifies the user about messages in one-to-one rooms.';
+      'يقوم بإخطار المستخدم بالرسائل في الغرف الفردية.';
 
   @override
-  String get notificationRuleMessage => 'Message';
+  String get notificationRuleMessage => 'رسالة';
 
   @override
   String get notificationRuleMessageDescription =>
-      'Notifies the user about general messages.';
+      'يُعلم المستخدم بالرسائل العامة.';
 
   @override
-  String get notificationRuleEncrypted => 'Encrypted';
+  String get notificationRuleEncrypted => 'مشفر';
 
   @override
   String get notificationRuleEncryptedDescription =>
-      'Notifies the user about messages in encrypted rooms.';
+      'يُعلم المستخدم بالرسائل الموجودة في الغرف المشفرة.';
 
   @override
-  String get notificationRuleJitsi => 'Jitsi';
+  String get notificationRuleJitsi => 'جيتسي';
 
   @override
   String get notificationRuleJitsiDescription =>
-      'Notifies the user about Jitsi widget events.';
+      'يُعلم المستخدم بأحداث أداة Jitsi.';
 
   @override
-  String get notificationRuleServerAcl => 'Suppress Server ACL Events';
+  String get notificationRuleServerAcl => 'كبت أحداث التحكم في الوصول للخادم';
 
   @override
   String get notificationRuleServerAclDescription =>
-      'Suppresses notifications for Server ACL events.';
+      'يقوم بإيقاف الإشعارات الخاصة بأحداث التحكم في الوصول للخادم.';
 
   @override
   String unknownPushRule(String rule) {
-    return 'Unknown push rule \'$rule\'';
+    return 'قاعدة دفع غير معروفة \'$rule\'';
   }
 
   @override
   String sentVoiceMessage(String sender, String duration) {
-    return '🎙️ $duration - Voice message from $sender';
+    return '$durationرسالة صوتية من $sender';
   }
 
   @override
   String get deletePushRuleCanNotBeUndone =>
-      'If you delete this notification setting, this can not be undone.';
+      'إذا قمت بحذف إعداد الإشعار هذا، فلا يمكن التراجع عن ذلك.';
 
   @override
-  String get more => 'More';
+  String get more => 'أكثر';
 
   @override
-  String get shareKeysWith => 'Share keys with...';
+  String get shareKeysWith => 'مشاركة المفاتيح مع...';
 
   @override
   String get shareKeysWithDescription =>
-      'Which devices should be trusted so that they can read along your messages in encrypted chats?';
+      'ما هي الأجهزة التي يجب الوثوق بها حتى تتمكن من قراءة رسائلك في المحادثات المشفرة؟';
 
   @override
-  String get allDevices => 'All devices';
+  String get allDevices => 'جميع الأجهزة';
 
   @override
   String get crossVerifiedDevicesIfEnabled =>
-      'Cross verified devices if enabled';
+      'الأجهزة التي تم التحقق منها بشكل متبادل (إذا تم تمكين ذلك)';
 
   @override
-  String get crossVerifiedDevices => 'Cross verified devices';
+  String get crossVerifiedDevices => 'الأجهزة التي تم التحقق منها بشكل متبادل';
 
   @override
-  String get verifiedDevicesOnly => 'Verified devices only';
+  String get verifiedDevicesOnly => 'الأجهزة المعتمدة فقط';
 
   @override
-  String get takeAPhoto => 'Take a photo';
+  String get takeAPhoto => 'التقط صورة';
 
   @override
-  String get recordAVideo => 'Record a video';
+  String get recordAVideo => 'سجل فيديو';
 
   @override
-  String get optionalMessage => '(Optional) message...';
+  String get optionalMessage => '(اختياري) رسالة...';
 
   @override
-  String get notSupportedOnThisDevice => 'Not supported on this device';
+  String get notSupportedOnThisDevice => 'غير مدعوم على هذا الجهاز';
 
   @override
-  String get enterNewChat => 'Enter new chat';
+  String get enterNewChat => 'ادخل إلى دردشة جديدة';
 
   @override
-  String get approve => 'Approve';
+  String get approve => 'موافقة';
 
   @override
-  String get youHaveKnocked => 'You have knocked';
+  String get youHaveKnocked => 'لقد طرقت الباب';
 
   @override
   String get pleaseWaitUntilInvited =>
-      'Please wait now, until someone from the room invites you.';
+      'يرجى الانتظار الآن حتى يدعوك أحد الأشخاص من الغرفة.';
 
   @override
-  String get commandHint_logout => 'Logout your current device';
+  String get commandHint_logout => 'قم بتسجيل الخروج من جهازك الحالي';
 
   @override
-  String get commandHint_logoutall => 'Logout all active devices';
+  String get commandHint_logoutall => 'قم بتسجيل الخروج من جميع الأجهزة النشطة';
 
   @override
-  String get displayNavigationRail => 'Show navigation rail on mobile';
+  String get displayNavigationRail => 'عرض شريط التنقل على الهاتف المحمول';
 
   @override
-  String get customReaction => 'Custom reaction';
+  String get customReaction => 'رد فعل مخصص';
 
   @override
-  String get moreEvents => 'More events';
+  String get moreEvents => 'المزيد من الفعاليات';
 
   @override
-  String get showMore => 'Show more';
+  String get showMore => 'عرض المزيد';
 
   @override
-  String get showLess => 'Show less';
+  String get showLess => 'عرض أقل';
 
   @override
-  String get declineInvitation => 'Decline invitation';
+  String get declineInvitation => 'رفض الدعوة';
 
   @override
-  String get noMessagesYet => 'No messages yet';
+  String get noMessagesYet => 'لا يوجد اي رسائل بعد';
 
   @override
-  String get longPressToRecordVoiceMessage =>
-      'Long press to record voice message.';
+  String get longPressToRecordVoiceMessage => 'اضغط مطولاً لتسجيل رسالة صوتية.';
 
   @override
-  String get pause => 'Pause';
+  String get pause => 'توقف مؤقت';
 
   @override
-  String get resume => 'Resume';
+  String get resume => 'استئناف';
 
   @override
   String get removeFromSpaceDescription =>
-      'The chat will be removed from the space but still appear in your chat list.';
+      'ستتم إزالة المحادثة من المساحة ولكنها ستظل تظهر في قائمة المحادثات الخاصة بك.';
 
   @override
   String countChats(int chats) {
-    return '$chats chats';
+    return '$chats المحادثات';
   }
 
   @override
   String spaceMemberOf(String spaces) {
-    return 'Space member of $spaces';
+    return 'عضو مساحة في$spaces';
   }
 
   @override
   String spaceMemberOfCanKnock(String spaces) {
-    return 'Space member of $spaces can knock';
+    return 'عضو مساحة $spaces يستطيع يطرق';
   }
 
   @override
-  String get startPoll => 'Start poll';
+  String get startPoll => 'استطلاع رأي';
 
   @override
-  String get endPoll => 'End poll';
+  String get endPoll => 'إنهاء الاستطلاع';
 
   @override
-  String get answersVisible => 'Answers visible';
+  String get answersVisible => 'الإجابات مرئية';
 
   @override
-  String get pollQuestion => 'Poll question';
+  String get pollQuestion => 'سؤال الاستطلاع';
 
   @override
-  String get answerOption => 'Answer option';
+  String get answerOption => 'خيار الإجابة';
 
   @override
-  String get addAnswerOption => 'Add answer option';
+  String get addAnswerOption => 'إضافة خيار الإجابة';
 
   @override
-  String get allowMultipleAnswers => 'Allow multiple answers';
+  String get allowMultipleAnswers => 'السماح بإجابات متعددة';
 
   @override
-  String get pollHasBeenEnded => 'Poll has been ended';
+  String get pollHasBeenEnded => 'تم إنهاء التصويت';
 
   @override
   String countVotes(int count) {
@@ -2220,10 +2231,10 @@ class L10nAr extends L10n {
 
   @override
   String get answersWillBeVisibleWhenPollHasEnded =>
-      'Answers will be visible when poll has ended';
+      'ستظهر الإجابات عند انتهاء الاستطلاع';
 
   @override
-  String get replyInThread => 'Reply in thread';
+  String get replyInThread => 'الرد في الموضوع';
 
   @override
   String countReplies(int count) {
@@ -2237,365 +2248,365 @@ class L10nAr extends L10n {
   }
 
   @override
-  String get thread => 'Thread';
+  String get thread => 'خيط';
 
   @override
-  String get backToMainChat => 'Back to main chat';
+  String get backToMainChat => 'العودة إلى المحادثة الرئيسية';
 
   @override
-  String get saveChanges => 'Save changes';
+  String get saveChanges => 'حفظ التغييرات';
 
   @override
-  String get createSticker => 'Create sticker or emoji';
+  String get createSticker => 'أنشئ ملصقًا أو رمزًا تعبيريًا';
 
   @override
-  String get useAsSticker => 'Use as sticker';
+  String get useAsSticker => 'استخدم كملصق';
 
   @override
-  String get useAsEmoji => 'Use as emoji';
+  String get useAsEmoji => 'استخدم كرمز تعبيري';
 
   @override
-  String get stickerPackNameAlreadyExists => 'Sticker pack name already exists';
+  String get stickerPackNameAlreadyExists => 'اسم حزمة الملصقات موجود بالفعل';
 
   @override
-  String get newStickerPack => 'New sticker pack';
+  String get newStickerPack => 'مجموعة ملصقات جديدة';
 
   @override
-  String get stickerPackName => 'Sticker pack name';
+  String get stickerPackName => 'اسم حزمة الملصقات';
 
   @override
-  String get attribution => 'Attribution';
+  String get attribution => 'الإسناد';
 
   @override
-  String get skipChatBackup => 'Skip chat backup';
+  String get skipChatBackup => 'تخطي النسخ الاحتياطي للمحادثة';
 
   @override
   String get skipChatBackupWarning =>
-      'Are you sure? Without enabling the chat backup you may lose access to your messages if you switch your device.';
+      'هل أنت متأكد؟ بدون تفعيل خاصية النسخ الاحتياطي للمحادثات، قد تفقد الوصول إلى رسائلك إذا قمت بتغيير جهازك.';
 
   @override
-  String get noMoreResultsFound => 'No more results found';
+  String get noMoreResultsFound => 'لم يتم العثور على نتائج أخرى';
 
   @override
   String chatSearchedUntil(String time) {
-    return 'Chat searched until $time';
+    return 'تم بحث المحادثه حتى $time';
   }
 
   @override
-  String get federationBaseUrl => 'Federation Base URL';
+  String get federationBaseUrl => 'عنوان URL الأساسي للاتحاد';
 
   @override
-  String get clientWellKnownInformation => 'Client-Well-Known Information:';
+  String get clientWellKnownInformation => 'معلومات معروفة لدى العميل:';
 
   @override
-  String get baseUrl => 'Base URL';
+  String get baseUrl => 'عنوان URL الأساسي';
 
   @override
-  String get identityServer => 'Identity Server:';
+  String get identityServer => 'خادم الهوية:';
 
   @override
   String versionWithNumber(String version) {
-    return 'Version: $version';
+    return 'إصدار:$version';
   }
 
   @override
-  String get logs => 'Logs';
+  String get logs => 'سجلات';
 
   @override
-  String get advancedConfigs => 'Advanced Configs';
+  String get advancedConfigs => 'الإعدادات المتقدمة';
 
   @override
-  String get advancedConfigurations => 'Advanced configurations';
+  String get advancedConfigurations => 'التكويناتالمتقدمة';
 
   @override
-  String get signIn => 'Sign in';
+  String get signIn => 'تسجيل الدخول';
 
   @override
-  String get createNewAccount => 'Create new account';
+  String get createNewAccount => 'إنشاء حساب جديد';
 
   @override
   String get signUpGreeting =>
-      'FluffyChat is decentralized! Select a server where you want to create your account and let\'s go!';
+      'FluffyChat لا مركزي! اختر الخادم الذي تريد إنشاء حسابك عليه ولنبدأ!';
 
   @override
   String get signInGreeting =>
-      'You already have an account in Matrix? Welcome back! Select your homeserver and sign in.';
+      'هل لديك حساب بالفعل في ماتريكس؟ أهلاً بك مجدداً! اختر خادمك المنزلي وسجّل الدخول.';
 
   @override
-  String get theProcessWasCanceled => 'The process was canceled.';
+  String get theProcessWasCanceled => 'تم إلغاء العملية.';
 
   @override
-  String get join => 'Join';
+  String get join => 'انضمام';
 
   @override
   String get searchOrEnterHomeserverAddress =>
-      'Search or enter homeserver address';
+      'ابحث عن عنوان الخادم المنزلي أو أدخله';
 
   @override
-  String get matrixId => 'Matrix ID';
+  String get matrixId => 'معرف المصفوفة';
 
   @override
-  String get setPowerLevel => 'Set power level';
+  String get setPowerLevel => 'ضبط مستوى الطاقة';
 
   @override
-  String get makeModerator => 'Make moderator';
+  String get makeModerator => 'تعيين مشرف';
 
   @override
-  String get makeAdmin => 'Make admin';
+  String get makeAdmin => 'إنشاء مسؤول';
 
   @override
-  String get removeModeratorRights => 'Remove moderator rights';
+  String get removeModeratorRights => 'إزالة صلاحيات المشرف';
 
   @override
-  String get removeAdminRights => 'Remove admin rights';
+  String get removeAdminRights => 'إزالة صلاحيات المسؤول';
 
   @override
-  String get powerLevel => 'Power level';
+  String get powerLevel => 'مستوى الطاقة';
 
   @override
   String get setPowerLevelDescription =>
-      'Power levels define what a member is allowed to do in this room and usually range between 0 and 100.';
+      'تحدد مستويات القوة ما يُسمح للعضو بفعله في هذه الغرفة، وعادة ما تتراوح بين 0 و 100.';
 
   @override
-  String get owner => 'Owner';
+  String get owner => 'مالك';
 
   @override
-  String get mute => 'Mute';
+  String get mute => 'صامت';
 
   @override
-  String get createNewChat => 'Create new chat';
+  String get createNewChat => 'إنشاء محادثة جديدة';
 
   @override
-  String get reset => 'Reset';
+  String get reset => 'إعادة تعيين';
 
   @override
-  String get supportFluffyChat => 'Support FluffyChat';
+  String get supportFluffyChat => 'ادعم FluffyChat';
 
   @override
-  String get support => 'Support';
+  String get support => 'دعم';
 
   @override
-  String get setLowPriority => 'Set low priority';
+  String get setLowPriority => 'حدد أولوية منخفضة';
 
   @override
-  String get unsetLowPriority => 'Unset low priority';
+  String get unsetLowPriority => 'إلغاء تعيين الأولوية المنخفضة';
 
   @override
-  String get playSoundOnNotification => 'Play sound on notification';
+  String get playSoundOnNotification => 'تشغيل الصوت عند الإشعار';
 
   @override
-  String get addTag => 'Add tag';
+  String get addTag => 'إضافة وسم';
 
   @override
-  String get removeTag => 'Remove tag';
+  String get removeTag => 'إزالة الوسم';
 
   @override
-  String get tagName => 'Tag name';
+  String get tagName => 'اسم الوسم';
 
   @override
-  String get createNewTag => 'Create new tag';
+  String get createNewTag => 'إنشاء وسم جديد';
 
   @override
-  String get hideRoomsInSpaces => 'Hide rooms that are in a space';
+  String get hideRoomsInSpaces => 'إخفاء الغرف الموجودة في مساحة';
 
   @override
   String get possibleByYou =>
-      'This release was only possible thanks to your support. FluffyChat remains free, open-source, and entirely community-driven.';
+      'لم يكن هذا الإصدار ليتحقق لولا دعمكم. سيظل FluffyChat مجانيًا ومفتوح المصدر، ويعتمد كليًا على جهود المجتمع.';
 
   @override
-  String get showThumbnailsInTimeline => 'Show thumbnails of images and videos';
+  String get showThumbnailsInTimeline =>
+      'عرض الصور المصغرة للصور ومقاطع الفيديو';
 
   @override
-  String get appSubtitle => 'Secure [matrix] Communication';
+  String get appSubtitle => 'اتصال آمن [مصفوفة]';
 
   @override
   String get appDescription =>
-      'Communicate encrypted over the decentralized [matrix] network in an easy and accessible way for everyone.';
+      'التواصل بشكل مشفر عبر شبكة [المصفوفة] اللامركزية بطريقة سهلة ومتاحة للجميع.';
 
   @override
-  String get interactiveVerification => 'Interactive verification';
+  String get interactiveVerification => 'التحقق التفاعلي';
 
   @override
   String get interactiveVerificationDescription =>
-      'If you are next to each other or communicate via a secure channel then you can verify all devices at once by comparing a security number or emojis.';
+      'إذا كنتم بجانب بعضكم البعض أو تتواصلون عبر قناة آمنة، فيمكنكم التحقق من جميع الأجهزة في وقت واحد عن طريق مقارنة رقم الأمان أو الرموز التعبيرية.';
 
   @override
   String countUnverifiedDevices(int count) {
-    return '$count unverified devices in the chat.';
+    return '$countالأجهزة غير الموثقة في المحادثة.';
   }
 
   @override
-  String get encryptedMessage => 'Encrypted message';
+  String get encryptedMessage => 'رسالة مشفرة';
 
   @override
-  String get unencryptedMessage => 'Unencrypted message';
+  String get unencryptedMessage => 'رسالة غير مشفرة';
 
   @override
   String get messageCanOnlyBeReadByUser =>
-      'Your message is end to end encrypted and can only be read by this user:';
+      'رسالتك مشفرة تشفيراً تاماً ولا يمكن قراءتها إلا من قبل هذا المستخدم:';
 
   @override
   String get messageCanOnlyBeReadByUsers =>
-      'Your message is end to end encrypted and can only be read by these users:';
+      'رسالتك مشفرة تشفيراً تاماً ولا يمكن قراءتها إلا من قبل هؤلاء المستخدمين:';
 
   @override
   String publicKey(String key) {
-    return 'Public key: $key';
+    return 'المفتاح العام:$key';
   }
 
   @override
-  String get deviceIdentityKey => 'Device identity key';
+  String get deviceIdentityKey => 'مفتاح تعريف الجهاز';
 
   @override
   String get restoreBootstrapEmptyDevicesDescription =>
-      'Please enter your passphrase or recovery key to verify this device and get access to your encrypted message backup.';
+      'يرجى إدخال عبارة المرور أو مفتاح الاسترداد للتحقق من هذا الجهاز والوصول إلى نسخة احتياطية من رسائلك المشفرة.';
 
   @override
   String get restoreBootstrapDevicesDescription =>
-      'Please pick one of your other devices, to verify this session:';
+      'يرجى اختيار أحد أجهزتك الأخرى للتحقق من هذه الجلسة:';
 
   @override
-  String get resetAccount => 'Reset account';
+  String get resetAccount => 'إعادة تعيين الحساب';
 
   @override
-  String get restoreCryptoIdentity => 'Restore Crypto Identity';
+  String get restoreCryptoIdentity => 'استعادة هوية العملة المشفرة';
 
   @override
-  String get resetCryptoIdentity => 'Reset Crypto Identity';
+  String get resetCryptoIdentity => 'إعادة تعيين هوية العملات المشفرة';
 
   @override
-  String get setUpCryptoIdentity => 'Set Up Crypto Identity';
+  String get setUpCryptoIdentity => 'إعداد هوية العملات المشفرة';
 
   @override
   String get waitingForKeys =>
-      'Waiting for keys... Please keep the other device active.';
+      'جارٍ انتظار المفاتيح... يرجى إبقاء الجهاز الآخر نشطًا.';
 
   @override
-  String get noKeysTransmitted => 'No keys transmitted. Please try again.';
+  String get noKeysTransmitted =>
+      'لم يتم إرسال المفاتيح. يرجى المحاولة مرة أخرى.';
 
   @override
-  String get unlock => 'Unlock';
+  String get unlock => 'فتح';
 
   @override
-  String get openFile => 'Open file';
+  String get openFile => 'فتح الملف';
 
   @override
   String get resetAccountWarning =>
-      'When you reset your account you will lose the access to your old messages forever. All your current devices need to be verified again. Please only perform this action when you have no other devices left to verify your session and you have lost your recovery key and passphrase!';
+      'عند إعادة ضبط حسابك، ستفقد الوصول إلى رسائلك القديمة نهائيًا. ستحتاج إلى إعادة التحقق من جميع أجهزتك الحالية. يُرجى القيام بهذا الإجراء فقط عندما لا يتبقى لديك أي أجهزة أخرى للتحقق من جلستك، وعندما تكون قد فقدت مفتاح الاسترداد وكلمة المرور!';
 
   @override
   String get newPassphraseDescription =>
-      'FluffyChat uses end to end encryption. To not lose your messages, please choose a strong passphrase to secure your crypto identity and your encrypted message backup.';
+      'يستخدم تطبيق FluffyChat التشفير التام بين الطرفين. ولضمان عدم فقدان رسائلك، يُرجى اختيار عبارة مرور قوية لحماية هويتك الرقمية ونسخة احتياطية من رسائلك المشفرة.';
 
   @override
-  String get newPassphrase => 'New passphrase';
+  String get newPassphrase => 'عبارة مرور جديدة';
 
   @override
-  String get repeatPassphrase => 'Repeat passphrase';
+  String get repeatPassphrase => 'كرر عبارة المرور';
 
   @override
-  String get passphrasesMatch => 'Passphrases match';
+  String get passphrasesMatch => 'عبارات المرور متطابقة';
 
   @override
-  String get passphraseLengthRequirement => 'At least 12 characters long.';
+  String get passphraseLengthRequirement => 'يجب ألا يقل طولها عن 12 حرفًا.';
 
   @override
   String get passphraseUpperAndLowerCaseRequirement =>
-      'Contains uppercase and lowercase characters.';
+      'يحتوي على أحرف كبيرة وصغيرة.';
 
   @override
-  String get passphraseSpecialCharactersRequirement =>
-      'Contains special characters.';
+  String get passphraseSpecialCharactersRequirement => 'يحتوي على أحرف خاصة.';
 
   @override
-  String get passphraseNumberRequirement => 'Contains one numbers.';
+  String get passphraseNumberRequirement => 'يحتوي على رقم واحد.';
 
   @override
   String get storeRecoveryKeyDescription =>
-      'Please note down your recovery key to be able to restore your encrypted messages and your crypto identity on.';
+      'يرجى تدوين مفتاح الاسترداد الخاص بك لتتمكن من استعادة رسائلك المشفرة وهويتك الرقمية.';
 
   @override
-  String get saveAsFile => 'Save as file';
+  String get saveAsFile => 'حفظ كملف';
 
   @override
-  String get youAreReadyToStart => 'You are ready to start!';
+  String get youAreReadyToStart => 'أنت جاهز للبدء!';
 
   @override
-  String get noUserKeyFound => 'No user key found';
+  String get noUserKeyFound => 'لم يتم العثور على مفتاح المستخدم';
 
   @override
   String knownSince(String date) {
-    return 'Known since: $date';
+    return 'معروف منذ:$date';
   }
 
   @override
-  String get unsignedDevice => 'Unsigned device';
+  String get unsignedDevice => 'جهاز غير موقّع';
 
   @override
-  String get signedDevice => 'Signed device';
+  String get signedDevice => 'جهاز موقّع';
 
   @override
-  String get noCurve25519KeyFound => 'No curve25519 key found';
+  String get noCurve25519KeyFound => 'لم يتم العثور على مفتاح curve25519';
 
   @override
-  String get messageNotDecryptable => 'Message not decryptable';
+  String get messageNotDecryptable => 'الرسالة غير قابلة للفك';
 
   @override
-  String get today => 'Today';
+  String get today => 'اليوم';
 
   @override
-  String get sending => 'Sending';
+  String get sending => 'إرسال';
 
   @override
-  String get generatingThumbnail => 'Generating thumbnail';
+  String get generatingThumbnail => 'إنشاء صورة مصغرة';
 
   @override
-  String get encrypting => 'Encrypting';
+  String get encrypting => 'التشفير';
 
   @override
-  String get uploading => 'Uploading';
+  String get uploading => 'جارٍ التحميل';
 
   @override
-  String get edited => '(edited)';
+  String get edited => '(معدل)';
 
   @override
-  String get couldNotBeSent => 'Could not be sent';
+  String get couldNotBeSent => 'تعذر الإرسال';
 
   @override
-  String get yesterday => 'Yesterday';
+  String get yesterday => 'أمس';
 
   @override
-  String get resetRecoveryKey => 'Reset recovery key';
+  String get resetRecoveryKey => 'مفتاح استعادة إعادة التعيين';
 
   @override
-  String get pleaseEnter6Digits =>
-      'Please enter 6 digits to enable the app lock.';
+  String get pleaseEnter6Digits => 'يرجى إدخال 6 أرقام لتفعيل قفل التطبيق.';
 
   @override
-  String get disableAppLock => 'Disable app lock';
+  String get disableAppLock => 'تعطيل قفل التطبيقات';
 
   @override
   String get disableAppLockAreYouSure =>
-      'Are you sure you want to disable the app lock?';
+      'هل أنت متأكد من رغبتك في تعطيل قفل التطبيقات؟';
 
   @override
-  String get enableBiometrics => 'Enable biometric authentication';
+  String get enableBiometrics => 'تفعيل المصادقة البيومترية';
 
   @override
-  String get disableBiometrics => 'Disable biometric authentication';
+  String get disableBiometrics => 'تعطيل المصادقة البيومترية';
 
   @override
   String get biometricsDescription =>
-      'With biometric authentication you can unlock the app with your face or your fingerprint. The capabilities depend on your device.';
+      'باستخدام المصادقة البيومترية، يمكنك فتح التطبيق باستخدام وجهك أو بصمة إصبعك. وتختلف الإمكانيات المتاحة حسب جهازك.';
 
   @override
-  String get useAppLock => 'Use app lock';
+  String get useAppLock => 'استخدم قفل التطبيقات';
 
   @override
-  String get unlockWithBiometrics => 'Unlock with biometric authentication';
+  String get unlockWithBiometrics => 'افتح القفل باستخدام المصادقة البيومترية';
 
   @override
-  String get resetPin => 'Reset pin';
+  String get resetPin => 'دبوس إعادة الضبط';
 
   @override
   String forwardCountMessages(int count) {
@@ -2606,5 +2617,153 @@ class L10nAr extends L10n {
       one: 'one message',
     );
     return 'Forward $_temp0?';
+  }
+
+  @override
+  String get loadingMessages => 'جاري تحميل الرسائل...';
+
+  @override
+  String get buildDoesNotSupportFirebase =>
+      'هذا الإصدار لا يدعم خدمة firebase cloud messaging.';
+
+  @override
+  String get unableToRegisterDeviceForFirebase =>
+      'يتعذر تسجيل الجهاز في خدمة firebase cloud messaging.';
+
+  @override
+  String get unifiedPushDistributors => 'Unified Push distributors:';
+
+  @override
+  String get doubleTapToReact => 'Double-tap to react';
+
+  @override
+  String get doubleTapToReactDescription =>
+      'Double-tap a message to react instead of selecting text';
+
+  @override
+  String get doubleTapReaction => 'Double-tap reaction';
+
+  @override
+  String get shareCrashReports => 'مشاركة تقارير الأعطال';
+
+  @override
+  String get shareCrashReportsDescription =>
+      'مشاركة تقارير الأعطال تلقائيًا مع المطورين؟';
+
+  @override
+  String countActiveCallMembers(int count) {
+    return '‏$count أعضاء نشطون في المكالمة';
+  }
+
+  @override
+  String get enterCall => 'Enter call';
+
+  @override
+  String get videoCallsBetaWarning =>
+      'Video calls are a beta feature. There might be bugs or unexpected behavior. We would be happy to hear about your feedback.';
+
+  @override
+  String get noDevicesFound => 'No devices found';
+
+  @override
+  String get incomingCall => 'مكالمة واردة';
+
+  @override
+  String get videoCall => 'Video call';
+
+  @override
+  String get voiceCall => 'Voice call';
+
+  @override
+  String get missedCall => 'مكالمة فائتة';
+
+  @override
+  String get callBack => 'Call back';
+
+  @override
+  String get hangUp => 'إنهاء المكالمة';
+
+  @override
+  String get waitingForParticipant => 'في انتظار المشارك...';
+
+  @override
+  String get decline => 'رفض';
+
+  @override
+  String get startCall => 'بدء المكالمة';
+
+  @override
+  String get selectCamera => 'إختيار الكاميرا';
+
+  @override
+  String get selectMicrophone => 'إختيار الميكروفون';
+
+  @override
+  String get selectSpeaker => 'Select speaker';
+
+  @override
+  String get toggleMicrophone => 'تشغيل/إيقاف الميكروفون';
+
+  @override
+  String get toggleCamera => 'Toggle camera';
+
+  @override
+  String get startScreensharing => 'Start screensharing';
+
+  @override
+  String get stopScreensharing => 'Stop screensharing';
+
+  @override
+  String get raiseHand => 'Raise hand';
+
+  @override
+  String get stopRaiseHand => 'Stop raise hand';
+
+  @override
+  String get preferSpeaker => 'Prefer speaker';
+
+  @override
+  String unexpectedErrorOccurded(String msg) {
+    return 'Unfortunately, an unexpected error has occurred: $msg';
+  }
+
+  @override
+  String incomingCallFrom(String user) {
+    return 'Incoming call from $user';
+  }
+
+  @override
+  String serverRespondedWithError(String error) {
+    return 'The server has replied with an error message: $error';
+  }
+
+  @override
+  String get sharedLocation => 'Shared location';
+
+  @override
+  String get pasteImage => 'Paste image';
+
+  @override
+  String get noImageInClipboard => 'No image in clipboard';
+
+  @override
+  String get doYouAlsoWantToBlock => 'Do you also want to block this user?';
+
+  @override
+  String get declineAndBlock => 'Decline and block';
+
+  @override
+  String senderHasInvitedYouToTheChat(String sender, String nameOrAlias) {
+    return '$sender has invited you to the chat \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderHasInvitedYouToTheSpace(String sender, String nameOrAlias) {
+    return '$sender has invited you to the space \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderMessage(String sender, String message) {
+    return '$sender: $message';
   }
 }

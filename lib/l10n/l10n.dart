@@ -37,6 +37,7 @@ import 'l10n_ja.dart' deferred as l10n_ja;
 import 'l10n_ka.dart' deferred as l10n_ka;
 import 'l10n_kab.dart' deferred as l10n_kab;
 import 'l10n_ko.dart' deferred as l10n_ko;
+import 'l10n_la.dart' deferred as l10n_la;
 import 'l10n_lt.dart' deferred as l10n_lt;
 import 'l10n_lv.dart' deferred as l10n_lv;
 import 'l10n_nb.dart' deferred as l10n_nb;
@@ -178,6 +179,7 @@ abstract class L10n {
     Locale('ka'),
     Locale('kab'),
     Locale('ko'),
+    Locale('la'),
     Locale('lt'),
     Locale('lv'),
     Locale('nb'),
@@ -204,6 +206,66 @@ abstract class L10n {
     Locale('zh'),
     Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
+
+  /// No description provided for @editImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit image'**
+  String get editImage;
+
+  /// No description provided for @rotateLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate left'**
+  String get rotateLeft;
+
+  /// No description provided for @rotateRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate right'**
+  String get rotateRight;
+
+  /// No description provided for @mirror.
+  ///
+  /// In en, this message translates to:
+  /// **'Mirror'**
+  String get mirror;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @draw.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw'**
+  String get draw;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @eraser.
+  ///
+  /// In en, this message translates to:
+  /// **'Eraser'**
+  String get eraser;
+
+  /// No description provided for @crop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get crop;
 
   /// No description provided for @repeatPassword.
   ///
@@ -282,6 +344,12 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Account'**
   String get account;
+
+  /// No description provided for @accountsAndSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts and settings'**
+  String get accountsAndSettings;
 
   /// No description provided for @activatedEndToEndEncryption.
   ///
@@ -1060,12 +1128,6 @@ abstract class L10n {
   /// **'Recently-used emotes will appear here...'**
   String get emoteKeyboardNoRecents;
 
-  /// No description provided for @emoteSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Emote Settings'**
-  String get emoteSettings;
-
   /// No description provided for @globalChatId.
   ///
   /// In en, this message translates to:
@@ -1083,12 +1145,6 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Who is allowed to join this chat and how the chat can be discovered.'**
   String get accessAndVisibilityDescription;
-
-  /// No description provided for @calls.
-  ///
-  /// In en, this message translates to:
-  /// **'Calls'**
-  String get calls;
 
   /// No description provided for @customEmojisAndStickers.
   ///
@@ -1375,7 +1431,7 @@ abstract class L10n {
   /// No description provided for @isTyping.
   ///
   /// In en, this message translates to:
-  /// **'is typing…'**
+  /// **'is typing'**
   String get isTyping;
 
   /// No description provided for @joinedTheChat.
@@ -1834,12 +1890,6 @@ abstract class L10n {
   /// **'Redacted by {username}'**
   String redactedBy(String username);
 
-  /// No description provided for @directChat.
-  ///
-  /// In en, this message translates to:
-  /// **'Direct chat'**
-  String get directChat;
-
   /// No description provided for @redactedByBecause.
   ///
   /// In en, this message translates to:
@@ -1912,11 +1962,23 @@ abstract class L10n {
   /// **'Room has been upgraded'**
   String get roomHasBeenUpgraded;
 
+  /// No description provided for @sendingFilesDoNotExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending {count} files... Please do not exit!'**
+  String sendingFilesDoNotExit(int count);
+
   /// No description provided for @roomVersion.
   ///
   /// In en, this message translates to:
   /// **'Room version'**
   String get roomVersion;
+
+  /// No description provided for @compressingVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Compressing video...'**
+  String get compressingVideo;
 
   /// No description provided for @saveFile.
   ///
@@ -2260,12 +2322,6 @@ abstract class L10n {
   /// **'Verifying other account'**
   String get verifyTitle;
 
-  /// No description provided for @videoCall.
-  ///
-  /// In en, this message translates to:
-  /// **'Video call'**
-  String get videoCall;
-
   /// No description provided for @visibilityOfTheChatHistory.
   ///
   /// In en, this message translates to:
@@ -2368,12 +2424,6 @@ abstract class L10n {
   /// **'You are no longer participating in this chat'**
   String get youAreNoLongerParticipatingInThisChat;
 
-  /// No description provided for @youHaveBeenBannedFromThisChat.
-  ///
-  /// In en, this message translates to:
-  /// **'You have been banned from this chat'**
-  String get youHaveBeenBannedFromThisChat;
-
   /// No description provided for @yourPublicKey.
   ///
   /// In en, this message translates to:
@@ -2446,18 +2496,6 @@ abstract class L10n {
   /// **'Emojis'**
   String get emojis;
 
-  /// No description provided for @placeCall.
-  ///
-  /// In en, this message translates to:
-  /// **'Place call'**
-  String get placeCall;
-
-  /// No description provided for @voiceCall.
-  ///
-  /// In en, this message translates to:
-  /// **'Voice call'**
-  String get voiceCall;
-
   /// No description provided for @unsupportedAndroidVersion.
   ///
   /// In en, this message translates to:
@@ -2469,18 +2507,6 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'This feature requires a newer Android version. Please check for updates or Lineage OS support.'**
   String get unsupportedAndroidVersionLong;
-
-  /// No description provided for @videoCallsBetaWarning.
-  ///
-  /// In en, this message translates to:
-  /// **'Please note that video calls are currently in beta. They might not work as expected or work at all on all platforms.'**
-  String get videoCallsBetaWarning;
-
-  /// No description provided for @experimentalVideoCalls.
-  ///
-  /// In en, this message translates to:
-  /// **'Experimental video calls'**
-  String get experimentalVideoCalls;
 
   /// No description provided for @youRejectedTheInvitation.
   ///
@@ -2607,24 +2633,6 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Custom'**
   String get custom;
-
-  /// No description provided for @foregroundServiceRunning.
-  ///
-  /// In en, this message translates to:
-  /// **'This notification appears when the foreground service is running.'**
-  String get foregroundServiceRunning;
-
-  /// No description provided for @screenSharingTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'screen sharing'**
-  String get screenSharingTitle;
-
-  /// No description provided for @screenSharingDetail.
-  ///
-  /// In en, this message translates to:
-  /// **'You are sharing your screen in FuffyChat'**
-  String get screenSharingDetail;
 
   /// No description provided for @whyIsThisMessageEncrypted.
   ///
@@ -3176,7 +3184,7 @@ abstract class L10n {
   ///
   /// In en, this message translates to:
   /// **'Right now there are {count} users blocked.'**
-  String thereAreCountUsersBlocked(Object count);
+  String thereAreCountUsersBlocked(num count);
 
   /// No description provided for @goToSpace.
   ///
@@ -3268,6 +3276,18 @@ abstract class L10n {
   /// **'Changelog'**
   String get changelog;
 
+  /// No description provided for @updateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Update {version} available'**
+  String updateAvailable(String version);
+
+  /// No description provided for @download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get download;
+
   /// No description provided for @sendCanceled.
   ///
   /// In en, this message translates to:
@@ -3291,12 +3311,6 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Calculating file size...'**
   String get calculatingFileSize;
-
-  /// No description provided for @sendingAttachment.
-  ///
-  /// In en, this message translates to:
-  /// **'Sending attachment...'**
-  String get sendingAttachment;
 
   /// No description provided for @oneOfYourDevicesIsNotVerified.
   ///
@@ -4689,6 +4703,264 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Forward {count, plural, =1{one message} other{{count} messages}}?'**
   String forwardCountMessages(int count);
+
+  /// No description provided for @loadingMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading messages...'**
+  String get loadingMessages;
+
+  /// No description provided for @buildDoesNotSupportFirebase.
+  ///
+  /// In en, this message translates to:
+  /// **'This build does not support firebase cloud messaging.'**
+  String get buildDoesNotSupportFirebase;
+
+  /// No description provided for @unableToRegisterDeviceForFirebase.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to register device for firebase cloud messaging.'**
+  String get unableToRegisterDeviceForFirebase;
+
+  /// No description provided for @unifiedPushDistributors.
+  ///
+  /// In en, this message translates to:
+  /// **'Unified Push distributors:'**
+  String get unifiedPushDistributors;
+
+  /// No description provided for @doubleTapToReact.
+  ///
+  /// In en, this message translates to:
+  /// **'Double-tap to react'**
+  String get doubleTapToReact;
+
+  /// No description provided for @doubleTapToReactDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Double-tap a message to react instead of selecting text'**
+  String get doubleTapToReactDescription;
+
+  /// No description provided for @doubleTapReaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Double-tap reaction'**
+  String get doubleTapReaction;
+
+  /// No description provided for @shareCrashReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Share crash reports'**
+  String get shareCrashReports;
+
+  /// No description provided for @shareCrashReportsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically share crash reports with the developers?'**
+  String get shareCrashReportsDescription;
+
+  /// No description provided for @countActiveCallMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} active call members'**
+  String countActiveCallMembers(int count);
+
+  /// No description provided for @enterCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter call'**
+  String get enterCall;
+
+  /// No description provided for @videoCallsBetaWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Video calls are a beta feature. There might be bugs or unexpected behavior. We would be happy to hear about your feedback.'**
+  String get videoCallsBetaWarning;
+
+  /// No description provided for @noDevicesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No devices found'**
+  String get noDevicesFound;
+
+  /// No description provided for @incomingCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming call'**
+  String get incomingCall;
+
+  /// No description provided for @videoCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Video call'**
+  String get videoCall;
+
+  /// No description provided for @voiceCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice call'**
+  String get voiceCall;
+
+  /// No description provided for @missedCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed call'**
+  String get missedCall;
+
+  /// No description provided for @callBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Call back'**
+  String get callBack;
+
+  /// No description provided for @hangUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Hang up'**
+  String get hangUp;
+
+  /// No description provided for @waitingForParticipant.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for participant...'**
+  String get waitingForParticipant;
+
+  /// No description provided for @decline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get decline;
+
+  /// No description provided for @startCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Start call'**
+  String get startCall;
+
+  /// No description provided for @selectCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Select camera'**
+  String get selectCamera;
+
+  /// No description provided for @selectMicrophone.
+  ///
+  /// In en, this message translates to:
+  /// **'Select microphone'**
+  String get selectMicrophone;
+
+  /// No description provided for @selectSpeaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Select speaker'**
+  String get selectSpeaker;
+
+  /// No description provided for @toggleMicrophone.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle microphone'**
+  String get toggleMicrophone;
+
+  /// No description provided for @toggleCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle camera'**
+  String get toggleCamera;
+
+  /// No description provided for @startScreensharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Start screensharing'**
+  String get startScreensharing;
+
+  /// No description provided for @stopScreensharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop screensharing'**
+  String get stopScreensharing;
+
+  /// No description provided for @raiseHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise hand'**
+  String get raiseHand;
+
+  /// No description provided for @stopRaiseHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop raise hand'**
+  String get stopRaiseHand;
+
+  /// No description provided for @preferSpeaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer speaker'**
+  String get preferSpeaker;
+
+  /// No description provided for @unexpectedErrorOccurded.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfortunately, an unexpected error has occurred: {msg}'**
+  String unexpectedErrorOccurded(String msg);
+
+  /// No description provided for @incomingCallFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming call from {user}'**
+  String incomingCallFrom(String user);
+
+  /// No description provided for @serverRespondedWithError.
+  ///
+  /// In en, this message translates to:
+  /// **'The server has replied with an error message: {error}'**
+  String serverRespondedWithError(String error);
+
+  /// No description provided for @sharedLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared location'**
+  String get sharedLocation;
+
+  /// No description provided for @pasteImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste image'**
+  String get pasteImage;
+
+  /// No description provided for @noImageInClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'No image in clipboard'**
+  String get noImageInClipboard;
+
+  /// No description provided for @doYouAlsoWantToBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you also want to block this user?'**
+  String get doYouAlsoWantToBlock;
+
+  /// No description provided for @declineAndBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline and block'**
+  String get declineAndBlock;
+
+  /// No description provided for @senderHasInvitedYouToTheChat.
+  ///
+  /// In en, this message translates to:
+  /// **'{sender} has invited you to the chat \'{nameOrAlias}\'.'**
+  String senderHasInvitedYouToTheChat(String sender, String nameOrAlias);
+
+  /// No description provided for @senderHasInvitedYouToTheSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'{sender} has invited you to the space \'{nameOrAlias}\'.'**
+  String senderHasInvitedYouToTheSpace(String sender, String nameOrAlias);
+
+  /// No description provided for @senderMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{sender}: {message}'**
+  String senderMessage(String sender, String message);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {
@@ -4734,6 +5006,7 @@ class _L10nDelegate extends LocalizationsDelegate<L10n> {
     'ka',
     'kab',
     'ko',
+    'la',
     'lt',
     'lv',
     'nb',
@@ -4863,6 +5136,8 @@ Future<L10n> lookupL10n(Locale locale) {
       return l10n_kab.loadLibrary().then((dynamic _) => l10n_kab.L10nKab());
     case 'ko':
       return l10n_ko.loadLibrary().then((dynamic _) => l10n_ko.L10nKo());
+    case 'la':
+      return l10n_la.loadLibrary().then((dynamic _) => l10n_la.L10nLa());
     case 'lt':
       return l10n_lt.loadLibrary().then((dynamic _) => l10n_lt.L10nLt());
     case 'lv':

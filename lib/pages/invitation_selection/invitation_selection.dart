@@ -10,7 +10,7 @@ import 'package:fluffychat/metal/utils/metal_utils.dart'; // METAL
 import 'package:fluffychat/pages/invitation_selection/invitation_selection_view.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/matrix.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 
 import '../../utils/localized_exception_extension.dart';
@@ -69,7 +69,10 @@ class InvitationSelectionController extends State<InvitationSelection> {
       future: () => room.invite(id),
     );
     if (success.error == null) {
-      if (!context.mounted) return;
+      // METAL: the page's mounted, not the tapped row's: the member update
+      // can rebuild the list first, and then the confirmation never showed.
+      // Upstream: context.mounted.
+      if (!mounted) return;
       scaffoldMessenger.showSnackBar(
         SnackBar(content: Text(l10n.contactHasBeenInvitedToTheGroup)),
       );

@@ -22,9 +22,16 @@ Future<void> initMetalHive() async {
   }
 }
 
+// METAL: a function, not a widget class, because main() calls it once to
+// wrap the app; it has no state or rebuilds of its own.
+// ignore: avoid-returning-widgets
 /// Puts `Matrix` and the GoRouter above [app]. `FluffyChatApp` has its own
 /// `Matrix`, under a Navigator that dialogs open on; those dialogs find
 /// `Matrix` and the router only through these.
+///
+/// This `Matrix` is passive (`listensToClients: false`): `FluffyChatApp`'s own
+/// one handles the clients, so subscribing here too would handle every client
+/// event twice. A dialog that asks it for `backgroundPush` gets null.
 Widget metalAppShell({
   required List<Client> clients,
   required SharedPreferences store,
@@ -33,5 +40,6 @@ Widget metalAppShell({
 }) => Matrix(
   clients: clients,
   store: store,
+  listensToClients: false,
   child: InheritedGoRouter(goRouter: router, child: app),
 );

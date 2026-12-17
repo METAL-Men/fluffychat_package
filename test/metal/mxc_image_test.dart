@@ -9,8 +9,8 @@
 // event's image through this widget (`MxcImage(event: …)`).
 
 import 'package:fluffychat/widgets/mxc_image.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 
 import '../helpers/fake_rooms.dart';

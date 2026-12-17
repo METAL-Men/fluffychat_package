@@ -9,6 +9,36 @@ class L10nEt extends L10n {
   L10nEt([String locale = 'et']) : super(locale);
 
   @override
+  String get editImage => 'Muuda pilti';
+
+  @override
+  String get rotateLeft => 'Pööra vasakule';
+
+  @override
+  String get rotateRight => 'Pööra paremale';
+
+  @override
+  String get mirror => 'Peegelda';
+
+  @override
+  String get save => 'Salvesta';
+
+  @override
+  String get draw => 'Joonista';
+
+  @override
+  String get undo => 'Võta tegevus tagasi';
+
+  @override
+  String get clear => 'Tühjenda';
+
+  @override
+  String get eraser => 'Kustutuskumm';
+
+  @override
+  String get crop => 'Kadreeri';
+
+  @override
   String get repeatPassword => 'Korda salasõna';
 
   @override
@@ -50,6 +80,9 @@ class L10nEt extends L10n {
 
   @override
   String get account => 'Kasutajakonto';
+
+  @override
+  String get accountsAndSettings => 'Kasutajakontod ja seadistused';
 
   @override
   String activatedEndToEndEncryption(String username) {
@@ -430,7 +463,13 @@ class L10nEt extends L10n {
 
   @override
   String countParticipants(int count) {
-    return '$count osalejat';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count osalejat',
+      one: '1 oaleja',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -520,9 +559,6 @@ class L10nEt extends L10n {
       'Hiljuti kasutatud emotikonid kuvame siin...';
 
   @override
-  String get emoteSettings => 'Emotsioonitegevuste seadistused';
-
-  @override
   String get globalChatId => 'Üldine vestluse tunnus';
 
   @override
@@ -531,9 +567,6 @@ class L10nEt extends L10n {
   @override
   String get accessAndVisibilityDescription =>
       'Kes võib selle vestlusega liituda ja kuidas on võimalik seda vestlust leida.';
-
-  @override
-  String get calls => 'Kõned';
 
   @override
   String get customEmojisAndStickers => 'Kohandatud emotikonid ja kleepsud';
@@ -699,7 +732,7 @@ class L10nEt extends L10n {
   }
 
   @override
-  String get isTyping => 'kirjutab…';
+  String get isTyping => 'kirjutab';
 
   @override
   String joinedTheChat(String username) {
@@ -960,9 +993,6 @@ class L10nEt extends L10n {
   }
 
   @override
-  String get directChat => 'Otsevestlus';
-
-  @override
   String redactedByBecause(String username, String reason) {
     return 'Muutja $username märkis põhjuseks: „$reason“';
   }
@@ -1006,7 +1036,15 @@ class L10nEt extends L10n {
   String get roomHasBeenUpgraded => 'Jututoa versioon on uuendatud';
 
   @override
+  String sendingFilesDoNotExit(int count) {
+    return 'Edastan $count faili… Palun ära sulge vaadet!';
+  }
+
+  @override
   String get roomVersion => 'Jututoa versioon';
+
+  @override
+  String get compressingVideo => 'Pakime videot väiksemaks...';
 
   @override
   String get saveFile => 'Salvesta fail';
@@ -1215,9 +1253,6 @@ class L10nEt extends L10n {
   String get verifyTitle => 'Verifitseerin teist kasutajakontot';
 
   @override
-  String get videoCall => 'Videokõne';
-
-  @override
   String get visibilityOfTheChatHistory => 'Vestluse ajaloo nähtavus';
 
   @override
@@ -1276,10 +1311,6 @@ class L10nEt extends L10n {
       'Sa enam ei osale selles vestluses';
 
   @override
-  String get youHaveBeenBannedFromThisChat =>
-      'Sinule on selles vestluses seatud suhtluskeeld';
-
-  @override
   String get yourPublicKey => 'Sinu avalik võti';
 
   @override
@@ -1319,25 +1350,12 @@ class L10nEt extends L10n {
   String get emojis => 'Emojid';
 
   @override
-  String get placeCall => 'Helista';
-
-  @override
-  String get voiceCall => 'Häälkõne';
-
-  @override
   String get unsupportedAndroidVersion =>
       'See Androidi versioon ei ole toetatud';
 
   @override
   String get unsupportedAndroidVersionLong =>
       'See funktsionaalsus eeldab uuemat Androidi versiooni. Palun kontrolli, kas sinu nutiseadmele leidub süsteemiuuendusi või saaks seal Lineage OSi kasutada.';
-
-  @override
-  String get videoCallsBetaWarning =>
-      'Palun arvesta, et videokõned on veel beetajärgus. Nad ei pruugi veel toimida kõikidel platvormidel korrektselt.';
-
-  @override
-  String get experimentalVideoCalls => 'Katselised videokõned';
 
   @override
   String get youRejectedTheInvitation => 'Sa lükkasid kutse tagasi';
@@ -1385,7 +1403,7 @@ class L10nEt extends L10n {
 
   @override
   String hasKnocked(String user) {
-    return '🚪$user on jututoa uksele koputanud';
+    return '🚪$user on koputanud jututoa uksele';
   }
 
   @override
@@ -1419,17 +1437,6 @@ class L10nEt extends L10n {
 
   @override
   String get custom => 'Kohandatud';
-
-  @override
-  String get foregroundServiceRunning =>
-      'See teavitus toimib siis, kui esiplaaniteenus töötab.';
-
-  @override
-  String get screenSharingTitle => 'ekraani jagamine';
-
-  @override
-  String get screenSharingDetail =>
-      'Sa jagad oma ekraani FuffyChati vahendusel';
 
   @override
   String get whyIsThisMessageEncrypted => 'Miks see sõnum pole loetav?';
@@ -1475,7 +1482,7 @@ class L10nEt extends L10n {
 
   @override
   String fileIsTooBigForServer(String max) {
-    return 'Saatmine ei õnnestu! Serveri vaid kuni $max suurusega manuseid.';
+    return 'Saatmine ei õnnestu! Server toetab kuni $max suurusega manuseid.';
   }
 
   @override
@@ -1497,13 +1504,13 @@ class L10nEt extends L10n {
 
   @override
   String get reportErrorDescription =>
-      '😭 Oh appike! Midagi läks valesti. Kui soovid, võid sellest veast arendajatele teatada.';
+      '😭 Vaat kus lops! Midagi läks valesti. Kui soovid, võid sellest veast arendajatele teatada.';
 
   @override
   String get report => 'teata';
 
   @override
-  String get setColorTheme => 'Vali värviteema:';
+  String get setColorTheme => 'Vali värvikombinatsioon:';
 
   @override
   String get invite => 'Kutsu';
@@ -1520,7 +1527,7 @@ class L10nEt extends L10n {
   }
 
   @override
-  String get pleaseEnterANumber => 'Palun sisesta 0\'st suurem number';
+  String get pleaseEnterANumber => 'Palun sisesta 0-st suurem number';
 
   @override
   String get archiveRoomDescription =>
@@ -1561,7 +1568,7 @@ class L10nEt extends L10n {
 
   @override
   String noUsersFoundWithQuery(String query) {
-    return 'Päringuga „$query“ ei leidunud kahkus ühtegi kasutajat. Palun kontrolli, et päringus poleks vigu.';
+    return 'Päringuga „$query“ ei leidunud kahjuks ühtegi kasutajat. Palun kontrolli, et päringus poleks vigu.';
   }
 
   @override
@@ -1569,7 +1576,7 @@ class L10nEt extends L10n {
 
   @override
   String chatCanBeDiscoveredViaSearchOnServer(String server) {
-    return 'Vestluse või jututoa saad leida otsingust serveris $server';
+    return 'Vestluse või jututoa saad leida otsingu abil serverist $server';
   }
 
   @override
@@ -1641,7 +1648,7 @@ class L10nEt extends L10n {
   String get publicSpaces => 'Avalikud kogukonnad';
 
   @override
-  String get addChatOrSubSpace => 'Lisa vestlus või jututuba';
+  String get addChatOrSubSpace => 'Lisa vestlus või alamkogukond';
 
   @override
   String get thisDevice => 'See seade:';
@@ -1761,13 +1768,13 @@ class L10nEt extends L10n {
       'Andmebaasi krüptimine pole sellel platvormil toetatud';
 
   @override
-  String thereAreCountUsersBlocked(Object count) {
+  String thereAreCountUsersBlocked(num count) {
     return 'Hetkel on $count blokeeritud kasutajat.';
   }
 
   @override
   String goToSpace(Object space) {
-    return 'Ava kogukond: $space';
+    return 'Vaata kogukonda: $space';
   }
 
   @override
@@ -1825,10 +1832,18 @@ class L10nEt extends L10n {
   String get changelog => 'Muudatuste logi';
 
   @override
+  String updateAvailable(String version) {
+    return 'Uus versioon on saadaval: $version';
+  }
+
+  @override
+  String get download => 'Laadi alla';
+
+  @override
   String get sendCanceled => 'Saatmine on katkestatud';
 
   @override
-  String get loginWithMatrixId => 'Logi sisse Matrix-ID alusel';
+  String get loginWithMatrixId => 'Logi sisse Matrixi kasutajatunnuse alusel';
 
   @override
   String get doesNotSeemToBeAValidHomeserver =>
@@ -1836,9 +1851,6 @@ class L10nEt extends L10n {
 
   @override
   String get calculatingFileSize => 'Arvutame faili suurust...';
-
-  @override
-  String get sendingAttachment => 'Saadame manust...';
 
   @override
   String get oneOfYourDevicesIsNotVerified =>
@@ -2644,5 +2656,155 @@ class L10nEt extends L10n {
       one: 'ühe sõnumi',
     );
     return 'Kas edastad $_temp0?';
+  }
+
+  @override
+  String get loadingMessages => 'Laadin sõnumeid…';
+
+  @override
+  String get buildDoesNotSupportFirebase =>
+      'See kompileeritud variant ei toeta Firebase Cloud Messaging teenust.';
+
+  @override
+  String get unableToRegisterDeviceForFirebase =>
+      'Seadme registreerimine Firebase Cloud Messaging teenuses ei õnnestu.';
+
+  @override
+  String get unifiedPushDistributors =>
+      'Unified Pushi tõuketeenuste levitajad:';
+
+  @override
+  String get doubleTapToReact => 'Reageerimiseks topeltklõpsa';
+
+  @override
+  String get doubleTapToReactDescription =>
+      'Teksti valimise asemel saad reageerida sõnumil topeltklõpsamisega';
+
+  @override
+  String get doubleTapReaction => 'Reageerimine topeltklõpsamisel';
+
+  @override
+  String get shareCrashReports => 'Jaga krahhilogisid';
+
+  @override
+  String get shareCrashReportsDescription =>
+      'Kas jagad rakenduse kokkujooksmise aruandeid automaatselt arendajatega?';
+
+  @override
+  String countActiveCallMembers(int count) {
+    return 'Pooleliolevas kõnes on $count osalejat';
+  }
+
+  @override
+  String get enterCall => 'Liitu kõnega';
+
+  @override
+  String get videoCallsBetaWarning =>
+      'Palun arvesta, et videokõned on veel beetajärgus. Neis võib olla vigu ja ootamatusi. Kui midagi niisugust peaks juhtuma, siis hea meelega sooviksime sellest teada.';
+
+  @override
+  String get noDevicesFound => 'Ühtegi seadet ei leidu';
+
+  @override
+  String get incomingCall => 'Telefon heliseb';
+
+  @override
+  String get videoCall => 'Videokõne';
+
+  @override
+  String get voiceCall => 'Häälkõne';
+
+  @override
+  String get missedCall => 'Märkamata kõne';
+
+  @override
+  String get callBack => 'Helista tagasi';
+
+  @override
+  String get hangUp => 'Lõpeta kõne';
+
+  @override
+  String get waitingForParticipant => 'Ootan osaleja järgi…';
+
+  @override
+  String get decline => 'Keeldu';
+
+  @override
+  String get startCall => 'Helista';
+
+  @override
+  String get selectCamera => 'Vali kaamera';
+
+  @override
+  String get selectMicrophone => 'Vali mikrofon';
+
+  @override
+  String get selectSpeaker => 'Vali kõlar';
+
+  @override
+  String get toggleMicrophone => 'Lülita mikrofon sisse/välja';
+
+  @override
+  String get toggleCamera => 'Lülita kaamera sisse/välja';
+
+  @override
+  String get startScreensharing => 'Alusta ekraanijagamist';
+
+  @override
+  String get stopScreensharing => 'Lõpeta ekraanijagamine';
+
+  @override
+  String get raiseHand => 'Anna käega märku';
+
+  @override
+  String get stopRaiseHand => 'Lõpeta käega märkuandmine';
+
+  @override
+  String get preferSpeaker => 'Eelista esinejat';
+
+  @override
+  String unexpectedErrorOccurded(String msg) {
+    return 'Kahjuks tekkis ootamatu viga: $msg';
+  }
+
+  @override
+  String incomingCallFrom(String user) {
+    return 'Kõne kasutajalt $user';
+  }
+
+  @override
+  String serverRespondedWithError(String error) {
+    return 'Serveri vastuseks oli veateade: $error';
+  }
+
+  @override
+  String get sharedLocation => 'Jagatud asukoht';
+
+  @override
+  String get pasteImage => 'Aseta pilt';
+
+  @override
+  String get noImageInClipboard => 'Lõikelaual ei leidu pilti';
+
+  @override
+  String get doYouAlsoWantToBlock =>
+      'Kas sa lisaks tahaksid selle kasutaja ka blokeerida?';
+
+  @override
+  String get declineAndBlock => 'Keeldu ja blokeeri';
+
+  @override
+  String senderHasInvitedYouToTheChat(String sender, String nameOrAlias) {
+    return '$sender on saatnud sulle kutse osalemaks vestluses \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderHasInvitedYouToTheSpace(String sender, String nameOrAlias) {
+    return '$sender on saatnud sulle kutse osalemaks kogukonnas \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderMessage(String sender, String message) {
+    return '$sender: $message';
   }
 }

@@ -18,8 +18,8 @@ import 'package:fluffychat/pages/chat/events/message.dart';
 import 'package:fluffychat/pages/chat/input_bar.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/filtered_timeline_extension.dart';
 import 'package:fluffychat/widgets/chat_settings_popup_menu.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 
 import '../helpers/fake_client.dart';
@@ -219,11 +219,10 @@ void main() {
           )
           .map((item) => item.value)
           .toList();
+      // (Upstream v2.11.6 took "Mute" and "Emote settings" out of this menu.)
       expect(entries, [
         ChatPopupMenuActions.details,
-        ChatPopupMenuActions.mute,
         ChatPopupMenuActions.search,
-        ChatPopupMenuActions.emote,
         ChatPopupMenuActions.leave,
       ]);
       expect(find.text(l10n.encryption), findsNothing);

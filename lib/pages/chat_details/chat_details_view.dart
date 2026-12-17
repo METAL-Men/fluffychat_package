@@ -3,19 +3,23 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/metal/utils/show_matrix_dialog.dart'; // METAL
 import 'package:fluffychat/pages/chat_details/chat_details.dart';
 import 'package:fluffychat/pages/chat_details/participant_list_item.dart';
-import 'package:fluffychat/utils/fluffy_share.dart';
+import 'package:fluffychat/pages/settings/settings.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
+import 'package:fluffychat/utils/platform_infos.dart';
+import 'package:fluffychat/utils/verified_room_extension.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/chat_settings_popup_menu.dart';
+import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/layouts/max_width_body.dart';
 import 'package:fluffychat/widgets/matrix.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_linkify/flutter_linkify.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 
 import '../../utils/url_launcher.dart';
@@ -52,6 +56,19 @@ class ChatDetailsView extends StatelessWidget {
         var members = room.getParticipants().toList()
           ..sort((b, a) => a.powerLevel.level.compareTo(b.powerLevel.level));
         members = members.take(10).toList();
+        final avatarActions = [
+          if (PlatformInfos.isMobile) AvatarAction.camera,
+          AvatarAction.file,
+          if (room.avatar != null || room.toString().isEmpty)
+            AvatarAction.remove,
+        ];
+
+        final avatarButtonStyle = IconButton.styleFrom(
+          backgroundColor: theme.colorScheme.primaryContainer,
+          foregroundColor: theme.colorScheme.onPrimaryContainer,
+          shadowColor: theme.colorScheme.shadow,
+          elevation: 2,
+        );
         final actualMembersCount =
             (room.summary.mInvitedMemberCount ?? 0) +
             (room.summary.mJoinedMemberCount ?? 0);
@@ -96,128 +113,206 @@ class ChatDetailsView extends StatelessWidget {
                   ? Column(
                       crossAxisAlignment: .stretch,
                       children: <Widget>[
-                        Row(
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.all(32.0),
-                              child: Stack(
-                                children: [
-                                  Hero(
-                                    tag:
-                                        controller.widget.embeddedCloseButton !=
-                                            null
-                                        ? 'embedded_content_banner'
-                                        : 'content_banner',
-                                    child: Avatar(
-                                      mxContent: room.avatar,
-                                      name: displayname,
-                                      size: Avatar.defaultSize * 2.5,
-                                      onTap: roomAvatar != null
-                                          // METAL: showMatrixDialog keeps
-                                          // Matrix.of(context) available
-                                          // inside the dialog.
-                                          ? () => showMatrixDialog(
-                                              context: context,
-                                              builder: (_) =>
-                                                  MxcImageViewer(roomAvatar),
-                                            )
-                                          : null,
-                                    ),
-                                  ),
-                                  if (!room.isDirectChat &&
-                                      room.canChangeStateEvent(
-                                        EventTypes.RoomAvatar,
-                                      ))
-                                    Positioned(
-                                      bottom: 0,
-                                      right: 0,
-                                      child: FloatingActionButton.small(
-                                        onPressed: controller.setAvatarAction,
-                                        heroTag: null,
-                                        child: const Icon(
-                                          Icons.camera_alt_outlined,
-                                        ),
-                                      ),
-                                    ),
-                                ],
+                        Center(
+                          child: Stack(
+                            children: [
+                              Hero(
+                                tag:
+                                    controller.widget.embeddedCloseButton !=
+                                        null
+                                    ? 'embedded_content_banner'
+                                    : 'content_banner',
+                                child: Avatar(
+                                  mxContent: room.avatar,
+                                  name: displayname,
+                                  size: Avatar.defaultSize * 2.5,
+                                  animated: true,
+                                  onTap: roomAvatar != null
+                                      // METAL: showMatrixDialog keeps
+                                      // Matrix.of(context) available inside
+                                      // the dialog.
+                                      ? () => showMatrixDialog(
+                                          context: context,
+                                          builder: (_) =>
+                                              MxcImageViewer(roomAvatar),
+                                        )
+                                      : null,
+                                ),
                               ),
-                            ),
-                            Expanded(
-                              child: Column(
-                                mainAxisAlignment: .center,
-                                crossAxisAlignment: .start,
-                                children: [
-                                  TextButton.icon(
-                                    onPressed: () => room.isDirectChat
-                                        ? null
-                                        : room.canChangeStateEvent(
-                                            EventTypes.RoomName,
-                                          )
-                                        ? controller.setDisplaynameAction()
-                                        : FluffyShare.share(
-                                            displayname,
+                              if (!room.isDirectChat &&
+                                  room.canChangeStateEvent(
+                                    EventTypes.RoomAvatar,
+                                  ))
+                                Positioned(
+                                  bottom: 0,
+                                  right: 0,
+                                  child: avatarActions.length == 1
+                                      ? IconButton(
+                                          style: avatarButtonStyle,
+                                          tooltip: L10n.of(
                                             context,
-                                            copyOnly: true,
+                                          ).editRoomAvatar,
+                                          onPressed: () =>
+                                              controller.setAvatarAction(
+                                                avatarActions.single,
+                                              ),
+                                          icon: const Icon(
+                                            Icons.camera_alt_outlined,
                                           ),
-                                    icon: Icon(
-                                      room.isDirectChat
-                                          ? Icons.chat_bubble_outline
-                                          : room.canChangeStateEvent(
-                                              EventTypes.RoomName,
-                                            )
-                                          ? Icons.edit_outlined
-                                          : Icons.copy_outlined,
-                                      size: 16,
-                                    ),
-                                    style: TextButton.styleFrom(
-                                      foregroundColor:
-                                          theme.colorScheme.onSurface,
-                                      iconColor: theme.colorScheme.onSurface,
-                                    ),
-                                    label: Text(
-                                      room.isDirectChat
-                                          ? L10n.of(context).directChat
-                                          : displayname,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(fontSize: 18),
-                                    ),
-                                  ),
-                                  TextButton.icon(
-                                    onPressed: () => room.isDirectChat
-                                        ? null
-                                        : context.push(
-                                            // METAL: by the room's id; the
-                                            // page may have been opened by
-                                            // alias.
-                                            '/rooms/${room.id}/details/members',
+                                        )
+                                      : PopupMenuButton<AvatarAction>(
+                                          style: avatarButtonStyle,
+                                          tooltip: L10n.of(
+                                            context,
+                                          ).editRoomAvatar,
+                                          onSelected:
+                                              controller.setAvatarAction,
+                                          icon: const Icon(
+                                            Icons.camera_alt_outlined,
                                           ),
-                                    icon: const Icon(
-                                      Icons.group_outlined,
-                                      size: 14,
-                                    ),
-                                    style: TextButton.styleFrom(
-                                      foregroundColor:
-                                          theme.colorScheme.secondary,
-                                      iconColor: theme.colorScheme.secondary,
-                                    ),
-                                    label: Text(
-                                      L10n.of(
+                                          itemBuilder: (context) => [
+                                            for (final action in avatarActions)
+                                              PopupMenuItem(
+                                                value: action,
+                                                child: Row(
+                                                  mainAxisSize: .min,
+                                                  spacing: 12,
+                                                  children: [
+                                                    Icon(switch (action) {
+                                                      AvatarAction.camera =>
+                                                        Icons
+                                                            .camera_alt_outlined,
+                                                      AvatarAction.file =>
+                                                        Icons.photo_outlined,
+                                                      AvatarAction.remove =>
+                                                        Icons.delete_outlined,
+                                                    }),
+                                                    Text(switch (action) {
+                                                      AvatarAction.camera =>
+                                                        L10n.of(
+                                                          context,
+                                                        ).openCamera,
+                                                      AvatarAction.file =>
+                                                        L10n.of(
+                                                          context,
+                                                        ).openGallery,
+                                                      AvatarAction.remove =>
+                                                        L10n.of(context).delete,
+                                                    }),
+                                                  ],
+                                                ),
+                                              ),
+                                          ],
+                                        ),
+                                ),
+                            ],
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Center(
+                            child: TextButton.icon(
+                              onPressed:
+                                  room.isDirectChat ||
+                                      !room.canChangeStateEvent(
+                                        EventTypes.RoomName,
+                                      )
+                                  ? null
+                                  : controller.setDisplaynameAction,
+                              icon:
+                                  room.isDirectChat ||
+                                      !room.canChangeStateEvent(
+                                        EventTypes.RoomName,
+                                      )
+                                  ? null
+                                  : Icon(Icons.edit_outlined, size: 16),
+
+                              style: TextButton.styleFrom(
+                                foregroundColor: theme.colorScheme.onSurface,
+                                iconColor: theme.colorScheme.onSurface,
+                                disabledForegroundColor:
+                                    theme.colorScheme.onSurface,
+                              ),
+                              label: Row(
+                                mainAxisSize: .min,
+                                spacing: 4,
+                                children: [
+                                  if (room.allUsersVerified)
+                                    Icon(
+                                      Icons.verified,
+                                      color: Theme.of(
                                         context,
-                                      ).countParticipants(actualMembersCount),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      //    style: const TextStyle(fontSize: 12),
+                                      ).colorScheme.primary,
+                                      size: 18,
+                                    ),
+                                  Text(
+                                    displayname,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.normal,
                                     ),
                                   ),
                                 ],
                               ),
                             ),
-                          ],
+                          ),
                         ),
+                        StreamBuilder(
+                          stream: room.client.onSync.stream.where(
+                            (s) =>
+                                s.accountData?.any(
+                                  (data) => data.type == 'm.push_rules',
+                                ) ??
+                                false,
+                          ),
+                          builder: (context, _) => Wrap(
+                            alignment: .center,
+                            spacing: 16,
+                            runSpacing: 16,
+                            children: [
+                              _MainChatDetailsButton(
+                                onPressed: () =>
+                                    context.go('/rooms/${room.id}/search'),
+                                label: L10n.of(context).search,
+                                icon: Icons.search,
+                              ),
+                              _MainChatDetailsButton(
+                                onPressed: () => context.push(
+                                  '/rooms/${room.id}/details/emotes',
+                                ),
+                                label: L10n.of(context).stickers,
+                                icon: Icons.emoji_emotions_outlined,
+                              ),
+                              if (room.pushRuleState == PushRuleState.notify)
+                                _MainChatDetailsButton(
+                                  onPressed: () => showFutureLoadingDialog(
+                                    context: context,
+                                    future: () => room.setPushRuleState(
+                                      PushRuleState.mentionsOnly,
+                                    ),
+                                  ),
+                                  label: L10n.of(context).mute,
+                                  icon: Icons.notifications_on_outlined,
+                                )
+                              else
+                                _MainChatDetailsButton(
+                                  onPressed: () => showFutureLoadingDialog(
+                                    context: context,
+                                    future: () => room.setPushRuleState(
+                                      PushRuleState.notify,
+                                    ),
+                                  ),
+                                  label: L10n.of(context).unmuteChat,
+                                  icon: Icons.notifications_off_outlined,
+                                ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 16),
                         if (room.canChangeStateEvent(EventTypes.RoomTopic) ||
                             room.topic.isNotEmpty) ...[
-                          Divider(color: theme.dividerColor),
                           ListTile(
                             title: Text(
                               L10n.of(context).chatDescription,
@@ -316,21 +411,15 @@ class ChatDetailsView extends StatelessWidget {
                               fontWeight: FontWeight.bold,
                             ),
                           ),
+                          trailing: !room.isDirectChat && room.canInvite
+                              ? TextButton.icon(
+                                  icon: Icon(Icons.add),
+                                  label: Text(L10n.of(context).invite),
+                                  onPressed: () =>
+                                      context.go('/rooms/${room.id}/invite'),
+                                )
+                              : null,
                         ),
-                        if (!room.isDirectChat && room.canInvite)
-                          ListTile(
-                            title: Text(L10n.of(context).inviteContact),
-                            leading: CircleAvatar(
-                              backgroundColor:
-                                  theme.colorScheme.primaryContainer,
-                              foregroundColor:
-                                  theme.colorScheme.onPrimaryContainer,
-                              radius: Avatar.defaultSize / 2,
-                              child: const Icon(Icons.add_outlined),
-                            ),
-                            trailing: const Icon(Icons.chevron_right_outlined),
-                            onTap: () => context.go('/rooms/${room.id}/invite'),
-                          ),
                       ],
                     )
                   : i < members.length + 1
@@ -339,13 +428,6 @@ class ChatDetailsView extends StatelessWidget {
                       title: Text(
                         L10n.of(context).loadCountMoreParticipants(
                           (actualMembersCount - members.length),
-                        ),
-                      ),
-                      leading: CircleAvatar(
-                        backgroundColor: theme.scaffoldBackgroundColor,
-                        child: const Icon(
-                          Icons.group_outlined,
-                          color: Colors.grey,
                         ),
                       ),
                       onTap: () => context.push(
@@ -359,6 +441,51 @@ class ChatDetailsView extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class _MainChatDetailsButton extends StatelessWidget {
+  final VoidCallback onPressed;
+  final String label;
+  final IconData icon;
+
+  const _MainChatDetailsButton({
+    required this.onPressed,
+    required this.label,
+    required this.icon,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Material(
+      color: theme.colorScheme.surfaceContainerHigh,
+      borderRadius: BorderRadius.circular(AppConfig.borderRadius),
+      child: InkWell(
+        onTap: onPressed,
+        borderRadius: BorderRadius.circular(AppConfig.borderRadius),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+          child: Column(
+            crossAxisAlignment: .center,
+            mainAxisSize: .min,
+            children: [
+              Icon(icon, color: theme.colorScheme.secondary),
+              SizedBox(
+                width: 64,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: .ellipsis,
+                  textAlign: .center,
+                  style: TextStyle(color: theme.colorScheme.secondary),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

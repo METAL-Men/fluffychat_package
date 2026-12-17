@@ -9,6 +9,36 @@ class L10nRu extends L10n {
   L10nRu([String locale = 'ru']) : super(locale);
 
   @override
+  String get editImage => 'Изменить Изображение';
+
+  @override
+  String get rotateLeft => 'Повернуть Влево';
+
+  @override
+  String get rotateRight => 'Повернуть Вправо';
+
+  @override
+  String get mirror => 'Отзеркалить';
+
+  @override
+  String get save => 'Сохранить';
+
+  @override
+  String get draw => 'Нарисовать';
+
+  @override
+  String get undo => 'Отменить';
+
+  @override
+  String get clear => 'Очистить';
+
+  @override
+  String get eraser => 'Стёрка';
+
+  @override
+  String get crop => 'Обрезать';
+
+  @override
   String get repeatPassword => 'Повторите пароль';
 
   @override
@@ -50,6 +80,9 @@ class L10nRu extends L10n {
 
   @override
   String get account => 'Учётная запись';
+
+  @override
+  String get accountsAndSettings => 'Аккаунты и Настройки';
 
   @override
   String activatedEndToEndEncryption(String username) {
@@ -431,7 +464,13 @@ class L10nRu extends L10n {
 
   @override
   String countParticipants(int count) {
-    return '$count участника(ов)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count участники',
+      one: '1 участник',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -522,9 +561,6 @@ class L10nRu extends L10n {
       'Недавно использованные эмодзи появятся здесь...';
 
   @override
-  String get emoteSettings => 'Настройки эмодзи';
-
-  @override
   String get globalChatId => 'ID глобального чата';
 
   @override
@@ -533,9 +569,6 @@ class L10nRu extends L10n {
   @override
   String get accessAndVisibilityDescription =>
       'Кому разрешено войти в этот чат и как этот чат может быть обнаружен.';
-
-  @override
-  String get calls => 'Звонки';
 
   @override
   String get customEmojisAndStickers => 'Пользовательские эмодзи и стикеры';
@@ -961,9 +994,6 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get directChat => 'Личный чат';
-
-  @override
   String redactedByBecause(String username, String reason) {
     return '$username отредактировал это событие. Причина: \"$reason\"';
   }
@@ -1007,7 +1037,15 @@ class L10nRu extends L10n {
   String get roomHasBeenUpgraded => 'Комната обновлена';
 
   @override
+  String sendingFilesDoNotExit(int count) {
+    return 'Посылает $countфайлы... Пожалуйста не выходите!';
+  }
+
+  @override
   String get roomVersion => 'Версия комнаты';
+
+  @override
+  String get compressingVideo => 'Сжимаю видео...';
 
   @override
   String get saveFile => 'Сохранить файл';
@@ -1216,9 +1254,6 @@ class L10nRu extends L10n {
   String get verifyTitle => 'Проверка другой учётной записи';
 
   @override
-  String get videoCall => 'Видеозвонок';
-
-  @override
   String get visibilityOfTheChatHistory => 'Видимость истории чата';
 
   @override
@@ -1274,10 +1309,6 @@ class L10nRu extends L10n {
       'Вы больше не участвуете в этом чате';
 
   @override
-  String get youHaveBeenBannedFromThisChat =>
-      'Вы были заблокированы в этом чате';
-
-  @override
   String get yourPublicKey => 'Ваш открытый ключ';
 
   @override
@@ -1317,24 +1348,11 @@ class L10nRu extends L10n {
   String get emojis => 'Эмодзи';
 
   @override
-  String get placeCall => 'Совершить звонок';
-
-  @override
-  String get voiceCall => 'Голосовой звонок';
-
-  @override
   String get unsupportedAndroidVersion => 'Неподдерживаемая версия Android';
 
   @override
   String get unsupportedAndroidVersionLong =>
       'Для этой функции требуется более новая версия Android. Проверьте наличие обновлений или поддержку Lineage OS.';
-
-  @override
-  String get videoCallsBetaWarning =>
-      'Обратите внимание, что видеозвонки в настоящее время находятся в бета-версии. Они могут работать не так, как ожидалось, или вообще не работать на всех платформах.';
-
-  @override
-  String get experimentalVideoCalls => 'Экспериментальные видеозвонки';
 
   @override
   String get youRejectedTheInvitation => 'Вы отклонили приглашение';
@@ -1416,16 +1434,6 @@ class L10nRu extends L10n {
 
   @override
   String get custom => 'Пользовательское';
-
-  @override
-  String get foregroundServiceRunning =>
-      'Это уведомление появляется, когда запущена основная служба.';
-
-  @override
-  String get screenSharingTitle => 'общий доступ к экрану';
-
-  @override
-  String get screenSharingDetail => 'Вы делитесь своим экраном в FuffyChat';
 
   @override
   String get whyIsThisMessageEncrypted => 'Почему это сообщение нечитаемо?';
@@ -1756,7 +1764,7 @@ class L10nRu extends L10n {
       'Шифрование базы данных не поддерживается на этой платформе';
 
   @override
-  String thereAreCountUsersBlocked(Object count) {
+  String thereAreCountUsersBlocked(num count) {
     return 'Сейчас $count пользователей заблокировано.';
   }
 
@@ -1819,6 +1827,14 @@ class L10nRu extends L10n {
   String get changelog => 'Список изменений';
 
   @override
+  String updateAvailable(String version) {
+    return 'Обновление $version доступно';
+  }
+
+  @override
+  String get download => 'Загрузить';
+
+  @override
   String get sendCanceled => 'Отправка отменена';
 
   @override
@@ -1830,9 +1846,6 @@ class L10nRu extends L10n {
 
   @override
   String get calculatingFileSize => 'Вычисление размера файла...';
-
-  @override
-  String get sendingAttachment => 'Отправка вложения...';
 
   @override
   String get oneOfYourDevicesIsNotVerified =>
@@ -2593,46 +2606,195 @@ class L10nRu extends L10n {
   String get yesterday => 'Вчера';
 
   @override
-  String get resetRecoveryKey => 'Reset recovery key';
+  String get resetRecoveryKey => 'Сбросить ключ восстановления';
 
   @override
   String get pleaseEnter6Digits =>
-      'Please enter 6 digits to enable the app lock.';
+      'Пожалуйста введите 6 цифра для включения функции блокировки приложения.';
 
   @override
-  String get disableAppLock => 'Disable app lock';
+  String get disableAppLock => 'Выключить блокировку приложения';
 
   @override
   String get disableAppLockAreYouSure =>
-      'Are you sure you want to disable the app lock?';
+      'Вы уверены, что хотите выключить функцию блокировки приложения?';
 
   @override
-  String get enableBiometrics => 'Enable biometric authentication';
+  String get enableBiometrics => 'Включить биометрическую аутентификацию';
 
   @override
-  String get disableBiometrics => 'Disable biometric authentication';
+  String get disableBiometrics => 'Выключить биометрическую аутентификацию';
 
   @override
   String get biometricsDescription =>
-      'With biometric authentication you can unlock the app with your face or your fingerprint. The capabilities depend on your device.';
+      'С биометрической аутентификацией, Вы можете разблокировать приложение снимком лица или отпечатком пальца. Возможности отличаются в зависимости от устройства.';
 
   @override
-  String get useAppLock => 'Use app lock';
+  String get useAppLock => 'Использовать блокировку приложения';
 
   @override
-  String get unlockWithBiometrics => 'Unlock with biometric authentication';
+  String get unlockWithBiometrics =>
+      'Разблокировать с биометрической аутентификацией';
 
   @override
-  String get resetPin => 'Reset pin';
+  String get resetPin => 'Сбросить пин-код';
 
   @override
   String forwardCountMessages(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count messages',
-      one: 'one message',
+      other: '$count сообщений',
+      one: 'одно сообщение',
     );
-    return 'Forward $_temp0?';
+    return 'Переслать $_temp0?';
+  }
+
+  @override
+  String get loadingMessages => 'Загружаю сообщения...';
+
+  @override
+  String get buildDoesNotSupportFirebase =>
+      'Данная сборка не поддерживает Firebase Cloud Messaging.';
+
+  @override
+  String get unableToRegisterDeviceForFirebase =>
+      'Не удалось зарегистрировать устройство для системы обмена сообщениями Firebase Cloud Messaging.';
+
+  @override
+  String get unifiedPushDistributors => 'Дистрибьюторы Unified Push:';
+
+  @override
+  String get doubleTapToReact => 'Двойное касание для реакции';
+
+  @override
+  String get doubleTapToReactDescription =>
+      'Для реакции на сообщение дважды коснитесь его, вместо того чтобы выделять текст';
+
+  @override
+  String get doubleTapReaction => 'Двойное касание реакции';
+
+  @override
+  String get shareCrashReports => 'Делиться отчетами о сбоях';
+
+  @override
+  String get shareCrashReportsDescription =>
+      'Автоматически отправлять отчеты о сбоях разработчикам?';
+
+  @override
+  String countActiveCallMembers(int count) {
+    return '$count активные участники звонка';
+  }
+
+  @override
+  String get enterCall => 'Войти в звонок';
+
+  @override
+  String get videoCallsBetaWarning =>
+      'Видеозвонки — это бета-версия функции. Возможны ошибки или неожиданное поведение. Мы будем рады услышать ваши отзывы.';
+
+  @override
+  String get noDevicesFound => 'Устройства не найдены';
+
+  @override
+  String get incomingCall => 'Входящий звонок';
+
+  @override
+  String get videoCall => 'Видео звонок';
+
+  @override
+  String get voiceCall => 'Голосовой вызов';
+
+  @override
+  String get missedCall => 'Пропущенный вызов';
+
+  @override
+  String get callBack => 'Обратный звонок';
+
+  @override
+  String get hangUp => 'Отключиться';
+
+  @override
+  String get waitingForParticipant => 'Ждем участников...';
+
+  @override
+  String get decline => 'Отбой';
+
+  @override
+  String get startCall => 'Начать звонок';
+
+  @override
+  String get selectCamera => 'Выбрать камеру';
+
+  @override
+  String get selectMicrophone => 'Выбрать микрофон';
+
+  @override
+  String get selectSpeaker => 'Выбрать устройство воспроизведения';
+
+  @override
+  String get toggleMicrophone => 'Включить микрофон';
+
+  @override
+  String get toggleCamera => 'Включить камеру';
+
+  @override
+  String get startScreensharing => 'Включить показ экрана';
+
+  @override
+  String get stopScreensharing => 'Остановить показ экрана';
+
+  @override
+  String get raiseHand => 'Поднять руку';
+
+  @override
+  String get stopRaiseHand => 'Положить руку';
+
+  @override
+  String get preferSpeaker => 'Предпочитаемый спикер';
+
+  @override
+  String unexpectedErrorOccurded(String msg) {
+    return 'К сожалению, произошла непредвиденная ошибка: $msg';
+  }
+
+  @override
+  String incomingCallFrom(String user) {
+    return 'Входящий звонок от $user';
+  }
+
+  @override
+  String serverRespondedWithError(String error) {
+    return 'Сервер ответил сообщением об ошибке:$error';
+  }
+
+  @override
+  String get sharedLocation => 'Общие геометки';
+
+  @override
+  String get pasteImage => 'Paste image';
+
+  @override
+  String get noImageInClipboard => 'No image in clipboard';
+
+  @override
+  String get doYouAlsoWantToBlock => 'Do you also want to block this user?';
+
+  @override
+  String get declineAndBlock => 'Decline and block';
+
+  @override
+  String senderHasInvitedYouToTheChat(String sender, String nameOrAlias) {
+    return '$sender has invited you to the chat \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderHasInvitedYouToTheSpace(String sender, String nameOrAlias) {
+    return '$sender has invited you to the space \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderMessage(String sender, String message) {
+    return '$sender: $message';
   }
 }

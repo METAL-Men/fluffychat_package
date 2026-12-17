@@ -14,8 +14,8 @@ import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/metal/utils/room_name_resolver.dart';
 import 'package:fluffychat/pages/chat/events/html_message.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 
 import '../helpers/fake_client.dart';
@@ -84,35 +84,36 @@ void main() {
   tearDown(RoomNameResolver.clearCache);
 
   group('CHAT-5 limitHeight', () {
-    testWidgets('true caps a 40-line message at the configured line count', (
+    testWidgets('true caps an 80-line message at the configured line count', (
       tester,
     ) async {
       final client = await pumpLoggedInClient(tester);
       final context = await _pumpHtml(
         tester,
         client,
-        _body(40),
+        _body(80),
         limitHeight: true,
       );
 
-      expect(AppSettings.messagePreviewMaxLines.value, 25);
+      // Upstream v2.11.6 raised the default from 25 to 50.
+      expect(AppSettings.messagePreviewMaxLines.value, 50);
       final maxLines = _messageText(tester).maxLines;
       expect(maxLines, isNotNull);
-      expect(maxLines, lessThanOrEqualTo(25));
-      expect(maxLines, 25);
+      expect(maxLines, lessThanOrEqualTo(50));
+      expect(maxLines, 50);
       expect(_messageText(tester).overflow, TextOverflow.ellipsis);
       expect(find.text(L10n.of(context).showMore), findsOneWidget);
     });
 
     testWidgets('is on unless switched off', (tester) async {
       final client = await pumpLoggedInClient(tester);
-      await _pumpHtml(tester, client, _body(40));
+      await _pumpHtml(tester, client, _body(80));
 
       expect(
         tester.widget<HtmlMessage>(find.byType(HtmlMessage)).limitHeight,
         isTrue,
       );
-      expect(_messageText(tester).maxLines, 25);
+      expect(_messageText(tester).maxLines, 50);
     });
 
     testWidgets('false leaves the message uncapped, with no "show more"', (
@@ -122,7 +123,7 @@ void main() {
       final context = await _pumpHtml(
         tester,
         client,
-        _body(40),
+        _body(80),
         limitHeight: false,
       );
 
@@ -138,11 +139,13 @@ void main() {
       final context = await _pumpHtml(
         tester,
         client,
-        _body(40),
+        _body(80),
         limitHeight: true,
       );
       final l10n = L10n.of(context);
 
+      // 50 capped lines put the button below the test window.
+      await tester.ensureVisible(find.text(l10n.showMore));
       await tester.tap(find.text(l10n.showMore));
       await tester.pumpAndSettle();
       expect(_messageText(tester).maxLines, isNull);
@@ -151,13 +154,13 @@ void main() {
       await tester.ensureVisible(find.text(l10n.showLess));
       await tester.tap(find.text(l10n.showLess));
       await tester.pumpAndSettle();
-      expect(_messageText(tester).maxLines, 25);
+      expect(_messageText(tester).maxLines, 50);
       expect(find.text(l10n.showMore), findsOneWidget);
     });
 
     testWidgets('a message that fits is not capped', (tester) async {
       final client = await pumpLoggedInClient(tester);
-      await _pumpHtml(tester, client, _body(25), limitHeight: true);
+      await _pumpHtml(tester, client, _body(50), limitHeight: true);
 
       expect(_messageText(tester).maxLines, isNull);
       expect(find.byType(TextButton), findsNothing);

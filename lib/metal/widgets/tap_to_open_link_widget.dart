@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:fluffychat/utils/url_launcher.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TapToOpenLinkWidget extends StatelessWidget {
   const TapToOpenLinkWidget({
@@ -24,7 +24,7 @@ class TapToOpenLinkWidget extends StatelessWidget {
       child: GestureDetector(
         onTap:
             onTap ??
-            () async {
+            () {
               UrlLauncher(context, url).launchUrl();
             },
         child: child,

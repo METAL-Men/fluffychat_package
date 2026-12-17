@@ -17,10 +17,10 @@ import 'package:fluffychat/pages/chat/events/html_message.dart';
 import 'package:fluffychat/pages/chat/events/image_bubble.dart';
 import 'package:fluffychat/pages/chat/events/message_content.dart';
 import 'package:fluffychat/pages/chat/events/video_player.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 
 import '../helpers/fake_rooms.dart';
@@ -121,7 +121,7 @@ void main() {
       tester,
     ) async {
       final client = await pumpLoggedInClient(tester);
-      final long = List.generate(40, (i) => 'Line ${i + 1}').join('\n');
+      final long = List.generate(80, (i) => 'Line ${i + 1}').join('\n');
 
       await _pumpContent(tester, client, fakeTextMessage(long));
       var html = tester.widget<HtmlMessage>(find.byType(HtmlMessage));

@@ -6,7 +6,7 @@ import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/utils/matrix_sdk_extensions/matrix_locals.dart';
 import 'package:fluffychat/widgets/avatar.dart';
 import 'package:fluffychat/widgets/matrix.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -45,6 +45,7 @@ class _RoomSelectionDialogState extends State<RoomSelectionDialog> {
     return Matrix(
       clients: widget.clients,
       store: widget.store,
+      listensToClients: false,
       child: Builder(
         builder: (matrixContext) {
           final client = Matrix.of(matrixContext).client;

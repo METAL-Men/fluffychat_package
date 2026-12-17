@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version-file: .tool_versions.yaml
+          flutter-version-file: .fvmrc
           cache: true
       - run: flutter pub get
       # TODO: tighten to fatal infos/warnings after the P1 consolidation removes the copied files.
@@ -95,7 +95,7 @@ jobs:
             echo "Generated AVD snapshot for caching."
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version-file: .tool_versions.yaml
+          flutter-version-file: .fvmrc
           cache: true
       - uses: dtolnay/rust-toolchain@stable
       - name: Cache Gradle
@@ -106,39 +106,9 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: gradle-${{ runner.os }}-
-      # METAL: Synapse's default rc_* limits rate-limit the per-flow user-2
-      # logins (M_LIMIT_EXCEEDED by the 3rd METAL flow). Lift them in this CI
-      # checkout only; homeserver.yaml in git stays as upstream has it, and
-      # prepare_integration_test.sh mounts the appended copy into Synapse.
+      # METAL: lift Synapse's rate limits for the METAL flows; see the script.
       - name: METAL relax Synapse rate limits
-        run: |
-          cat >> integration_test/synapse/data/homeserver.yaml <<'EOF'
-
-          # METAL CI: generous rate limits for the integration run.
-          rc_login:
-            address:
-              per_second: 1000
-              burst_count: 1000
-            account:
-              per_second: 1000
-              burst_count: 1000
-            failed_attempts:
-              per_second: 1000
-              burst_count: 1000
-          rc_message:
-            per_second: 1000
-            burst_count: 1000
-          rc_registration:
-            per_second: 1000
-            burst_count: 1000
-          rc_joins:
-            local:
-              per_second: 1000
-              burst_count: 1000
-            remote:
-              per_second: 1000
-              burst_count: 1000
-          EOF
+        run: bash scripts/metal_relax_synapse_limits.sh
       - name: Prepare Homeserver
         run: ./scripts/prepare_integration_test.sh
       - name: METAL integration tests
@@ -155,7 +125,7 @@ jobs:
           ram-size: 4096M
           sdcard-path-or-size: 4096M
           emulator-options: -no-snapshot-save -no-window -wipe-data -accel on -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: flutter test integration_test/mobile_test.dart
+          script: flutter test integration_test/mobile_test.dart --reporter expanded
       # METAL: on failure, show whether the app's requests (e.g. media config
       # and upload) reached the local Synapse started by
       # prepare_integration_test.sh. Its log config logs requests at INFO.

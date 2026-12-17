@@ -4,8 +4,8 @@
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/utils/url_launcher.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PoweredByApexiveWidget extends StatelessWidget {
   const PoweredByApexiveWidget({super.key});

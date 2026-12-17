@@ -3,9 +3,11 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/pages/chat_list/chat_list.dart';
 import 'package:fluffychat/pages/sign_in/view_model/model/public_homeserver_data.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../data/environment_constants.dart';
 import '../utils/fluffy_chat_tester.dart';
@@ -15,6 +17,13 @@ Future<void> finalLogout(WidgetTester widgetTester) =>
 
 extension AuthFlows on FluffyChatTester {
   Future<void> initCryptoIdentity({String username = user1Name}) async {
+    // METAL: with encryption off, login goes straight to the chat list and the
+    // crypto identity screens never appear (see MatrixState.getLoginClient).
+    // Callers use this as "login is finished", so wait for the chat list.
+    if (!AppConfig.canEncrypt) {
+      await waitFor(ChatList);
+      return;
+    }
     final passphrase = userPassphrases[username];
     if (passphrase != null) {
       await waitFor('Restore Crypto Identity');

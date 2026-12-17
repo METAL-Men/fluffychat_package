@@ -9,6 +9,36 @@ class L10nGl extends L10n {
   L10nGl([String locale = 'gl']) : super(locale);
 
   @override
+  String get editImage => 'Editar imaxe';
+
+  @override
+  String get rotateLeft => 'Rotar á esquerda';
+
+  @override
+  String get rotateRight => 'Rotar á dereita';
+
+  @override
+  String get mirror => 'Espello';
+
+  @override
+  String get save => 'Gardar';
+
+  @override
+  String get draw => 'Debuxar';
+
+  @override
+  String get undo => 'Desfacer';
+
+  @override
+  String get clear => 'Limpar';
+
+  @override
+  String get eraser => 'Borrar';
+
+  @override
+  String get crop => 'Recortar';
+
+  @override
   String get repeatPassword => 'Repite o contrasinal';
 
   @override
@@ -50,6 +80,9 @@ class L10nGl extends L10n {
 
   @override
   String get account => 'Conta';
+
+  @override
+  String get accountsAndSettings => 'Contas e axustes';
 
   @override
   String activatedEndToEndEncryption(String username) {
@@ -519,9 +552,6 @@ class L10nGl extends L10n {
       'Os emotes usados recentemente aparecerán aquí...';
 
   @override
-  String get emoteSettings => 'Axustes de Emote';
-
-  @override
   String get globalChatId => 'ID Global da charla';
 
   @override
@@ -530,9 +560,6 @@ class L10nGl extends L10n {
   @override
   String get accessAndVisibilityDescription =>
       'Quen pode unirse a esta charla e de que xeito e como poden atopala.';
-
-  @override
-  String get calls => 'Chamadas';
 
   @override
   String get customEmojisAndStickers => 'Emojis personais e adhesivos';
@@ -700,7 +727,7 @@ class L10nGl extends L10n {
   }
 
   @override
-  String get isTyping => 'está escribindo…';
+  String get isTyping => 'está escribindo';
 
   @override
   String joinedTheChat(String username) {
@@ -960,9 +987,6 @@ class L10nGl extends L10n {
   }
 
   @override
-  String get directChat => 'Conversa Directa';
-
-  @override
   String redactedByBecause(String username, String reason) {
     return 'Editada por $username debido a: \"$reason\"';
   }
@@ -973,7 +997,7 @@ class L10nGl extends L10n {
   }
 
   @override
-  String get redactMessage => 'Eliminar mensaxe';
+  String get redactMessage => 'Editar mensaxe';
 
   @override
   String get reject => 'Rexeitar';
@@ -1005,7 +1029,15 @@ class L10nGl extends L10n {
   String get roomHasBeenUpgraded => 'A sala foi actualizada';
 
   @override
+  String sendingFilesDoNotExit(int count) {
+    return 'Enviando $count ficheiros… Non saias!';
+  }
+
+  @override
   String get roomVersion => 'Versión da sala';
+
+  @override
+  String get compressingVideo => 'Comprimindo o vídeo…';
 
   @override
   String get saveFile => 'Gardar ficheiro';
@@ -1214,9 +1246,6 @@ class L10nGl extends L10n {
   String get verifyTitle => 'Verificando a outra conta';
 
   @override
-  String get videoCall => 'Chamada de vídeo';
-
-  @override
   String get visibilityOfTheChatHistory =>
       'Visibilidade do historial da conversa';
 
@@ -1275,9 +1304,6 @@ class L10nGl extends L10n {
       'Xa non participas desta conversa';
 
   @override
-  String get youHaveBeenBannedFromThisChat => 'Foches vetada nesta conversa';
-
-  @override
   String get yourPublicKey => 'A túa chave pública';
 
   @override
@@ -1316,24 +1342,11 @@ class L10nGl extends L10n {
   String get emojis => 'Emojis';
 
   @override
-  String get placeCall => 'Chamar';
-
-  @override
-  String get voiceCall => 'Chamada de voz';
-
-  @override
   String get unsupportedAndroidVersion => 'Version de Android non soportada';
 
   @override
   String get unsupportedAndroidVersionLong =>
       'Esta característica require unha vesión máis recente de Android. Mira se hai actualizacións ou soporte de LineageOS.';
-
-  @override
-  String get videoCallsBetaWarning =>
-      'Ten en conta que as chamadas de vídeo están en fase beta. Poderían non funcionar correctamente ou non funcionar nalgunhas plataformas.';
-
-  @override
-  String get experimentalVideoCalls => 'Chamadas de vídeo en probas';
 
   @override
   String get youRejectedTheInvitation => 'Rexeitaches o convite';
@@ -1416,17 +1429,6 @@ class L10nGl extends L10n {
 
   @override
   String get custom => 'Personal';
-
-  @override
-  String get foregroundServiceRunning =>
-      'Esta notificación aparece cando se está a executar o servizo en segundo plano.';
-
-  @override
-  String get screenSharingTitle => 'compartición da pantalla';
-
-  @override
-  String get screenSharingDetail =>
-      'Estás a compartir a túa pantalla en FluffyChat';
 
   @override
   String get whyIsThisMessageEncrypted => 'Por que non podo ler esta mensaxe?';
@@ -1755,7 +1757,7 @@ class L10nGl extends L10n {
       'Nesta plataforma non temos soporte para cifrar a base de datos';
 
   @override
-  String thereAreCountUsersBlocked(Object count) {
+  String thereAreCountUsersBlocked(num count) {
     return 'Agora mesmo hai $count usuarias bloqueadas.';
   }
 
@@ -1818,6 +1820,14 @@ class L10nGl extends L10n {
   String get changelog => 'Novidades na versión';
 
   @override
+  String updateAvailable(String version) {
+    return 'Versión $version dispoñible';
+  }
+
+  @override
+  String get download => 'Descargar';
+
+  @override
   String get sendCanceled => 'Cancelouse o envío';
 
   @override
@@ -1829,9 +1839,6 @@ class L10nGl extends L10n {
 
   @override
   String get calculatingFileSize => 'Calculando o tamaño do ficheiro…';
-
-  @override
-  String get sendingAttachment => 'Enviando o anexo…';
 
   @override
   String get oneOfYourDevicesIsNotVerified =>
@@ -2636,5 +2643,153 @@ class L10nGl extends L10n {
       one: 'unha mensaxe',
     );
     return 'Reenviar $_temp0?';
+  }
+
+  @override
+  String get loadingMessages => 'Cargando mensaxes…';
+
+  @override
+  String get buildDoesNotSupportFirebase =>
+      'Esta versión non é compatible con firebase cloud messaging.';
+
+  @override
+  String get unableToRegisterDeviceForFirebase =>
+      'Non se puido rexistrar o dispositivo en firebase cloud messaging.';
+
+  @override
+  String get unifiedPushDistributors => 'Distribuidores Unified Push:';
+
+  @override
+  String get doubleTapToReact => 'Doble toque para reaccionar';
+
+  @override
+  String get doubleTapToReactDescription =>
+      'Fai doble toque nunha mensaxe para engadir reacción no lugar de seleccionar o texto';
+
+  @override
+  String get doubleTapReaction => 'Reacción con doble toque';
+
+  @override
+  String get shareCrashReports => 'Compartir informe dos fallos';
+
+  @override
+  String get shareCrashReportsDescription =>
+      'Compartir automaticamente coas desenvolvedoras os informes dos fallos?';
+
+  @override
+  String countActiveCallMembers(int count) {
+    return '$count participantes na chamada activa';
+  }
+
+  @override
+  String get enterCall => 'Entrar na chamada';
+
+  @override
+  String get videoCallsBetaWarning =>
+      'As chamadas de vídeo son unha función en probas. Podería haber fallos ou comportamentos non agardados. Apreciamos que nos contes que tal funcionan.';
+
+  @override
+  String get noDevicesFound => 'Non se atopan dispositivos';
+
+  @override
+  String get incomingCall => 'Chamada entrante';
+
+  @override
+  String get videoCall => 'Chamada de vídeo';
+
+  @override
+  String get voiceCall => 'Chamada de voz';
+
+  @override
+  String get missedCall => 'Chamada perdida';
+
+  @override
+  String get callBack => 'Devolver chamada';
+
+  @override
+  String get hangUp => 'Responder';
+
+  @override
+  String get waitingForParticipant => 'Agardando por participante…';
+
+  @override
+  String get decline => 'Rexeitar';
+
+  @override
+  String get startCall => 'Chamar';
+
+  @override
+  String get selectCamera => 'Seleccionar cámara';
+
+  @override
+  String get selectMicrophone => 'Seleccionar micrófono';
+
+  @override
+  String get selectSpeaker => 'Seleccionar altofalante';
+
+  @override
+  String get toggleMicrophone => 'Activación do micrófono';
+
+  @override
+  String get toggleCamera => 'Activación da cámara';
+
+  @override
+  String get startScreensharing => 'Iniciar a compartir pantalla';
+
+  @override
+  String get stopScreensharing => 'Deixar de compartir pantalla';
+
+  @override
+  String get raiseHand => 'Erguer a man';
+
+  @override
+  String get stopRaiseHand => 'Baixar a man';
+
+  @override
+  String get preferSpeaker => 'Preferir altofalante';
+
+  @override
+  String unexpectedErrorOccurded(String msg) {
+    return 'Por desgraza, houbo un fallo co que non contabamos: $msg';
+  }
+
+  @override
+  String incomingCallFrom(String user) {
+    return 'Recibindo unha chamada de $user';
+  }
+
+  @override
+  String serverRespondedWithError(String error) {
+    return 'O servidor respondeu cunha mensaxe de erro: $error';
+  }
+
+  @override
+  String get sharedLocation => 'Localización compartida';
+
+  @override
+  String get pasteImage => 'Pegar imaxe';
+
+  @override
+  String get noImageInClipboard => 'Non hai imaxe no portapapeis';
+
+  @override
+  String get doYouAlsoWantToBlock => 'Queres tamén bloquear a esta conta?';
+
+  @override
+  String get declineAndBlock => 'Rexeitar e bloquear';
+
+  @override
+  String senderHasInvitedYouToTheChat(String sender, String nameOrAlias) {
+    return '$sender convidoute á conversa \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderHasInvitedYouToTheSpace(String sender, String nameOrAlias) {
+    return '$sender convidoute ao espazo \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderMessage(String sender, String message) {
+    return '$sender: $message';
   }
 }

@@ -248,7 +248,7 @@ class RoomNameResolver {
   static String _createFriendlyFallback(String roomIdOrAlias) {
     final parts = roomIdOrAlias.split(':');
     if (parts.length == 2) {
-      final localpart = parts[0].substring(1); // Remove the sigil
+      final localpart = parts.first.substring(1); // Remove the sigil
       return 'Room $localpart';
     }
     return 'Unknown Room';

@@ -10,10 +10,10 @@ import 'package:fluffychat/metal/utils/show_matrix_dialog.dart'; // METAL
 import 'package:fluffychat/utils/fluffy_share.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_text_input_dialog.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_linkify/flutter_linkify.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
 
 import '../../config/themes.dart';
@@ -87,8 +87,8 @@ class PublicRoomDialog extends StatelessWidget {
     final l10n = L10n.of(context);
     final chunk = this.chunk;
     if (chunk != null) return chunk;
-    // METAL: a room id is looked up in the server's public-room list by id;
-    // upstream only searches by alias. From here to the end of the method.
+    // METAL: a room id is looked up in the server's public-room list by id.
+    // Upstream only searches by alias. From here to the end of the method.
     final roomAlias = this.roomAlias;
     final client = Matrix.of(context).client;
     if (roomAlias != null && roomAlias.startsWith('!')) {
@@ -307,6 +307,9 @@ class PublicRoomDialog extends StatelessWidget {
                             ).scale(1),
                             textAlign: .start,
                             options: const LinkifyOptions(humanize: false),
+                            style: TextStyle(
+                              color: theme.colorScheme.onSurface,
+                            ),
                             linkStyle: TextStyle(
                               color: theme.colorScheme.primary,
                               decoration: TextDecoration.underline,
@@ -365,8 +368,8 @@ class PublicRoomDialog extends StatelessWidget {
                   AdaptiveDialogInkWell(
                     onTap: () => _joinRoom(context),
                     child: Text(
-                      // METAL: "Knock" unless the member has joined;
-                      // upstream: unless the client knows the room at all.
+                      // METAL: "Knock" unless the member has joined.
+                      // Upstream: unless the client knows the room at all.
                       chunk?.joinRule == 'knock' &&
                               (Matrix.of(context).client
                                       .getRoomById(chunk!.roomId)

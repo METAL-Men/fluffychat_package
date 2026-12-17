@@ -55,7 +55,7 @@ Future<List<XFile>> selectFiles(
             allowedExtensions: isAndroidImagePick ? _imageExtensions : null,
             dialogTitle: title,
           );
-          return result?.xFiles;
+          return result.map((file) => file.xFile).toList();
         }
         final result = await FilePicker.pickFile(
           // METAL: the Android workaround above.

@@ -9,6 +9,36 @@ class L10nBe extends L10n {
   L10nBe([String locale = 'be']) : super(locale);
 
   @override
+  String get editImage => 'Змяніць выяву';
+
+  @override
+  String get rotateLeft => 'Павярнуць улева';
+
+  @override
+  String get rotateRight => 'Павярнуць управа';
+
+  @override
+  String get mirror => 'Адлюстраваць';
+
+  @override
+  String get save => 'Захаваць';
+
+  @override
+  String get draw => 'Маляваць';
+
+  @override
+  String get undo => 'Адмяніць';
+
+  @override
+  String get clear => 'Ачысціць';
+
+  @override
+  String get eraser => 'Сцірка';
+
+  @override
+  String get crop => 'Абрэзаць';
+
+  @override
   String get repeatPassword => 'Паўтарыце пароль';
 
   @override
@@ -50,6 +80,9 @@ class L10nBe extends L10n {
 
   @override
   String get account => 'Уліковы запіс';
+
+  @override
+  String get accountsAndSettings => 'Уліковыя запісы і налады';
 
   @override
   String activatedEndToEndEncryption(String username) {
@@ -134,7 +167,7 @@ class L10nBe extends L10n {
   String get areYouSure => 'Вы ўпэўнены?';
 
   @override
-  String get discardEdits => 'You have unsaved changes. Discard your edits?';
+  String get discardEdits => 'У вас ёсць незахаваныя змены. Скасаваць змены?';
 
   @override
   String get areYouSureYouWantToLogout => 'Вы ўпэўнены, што хаціце выйсці?';
@@ -428,7 +461,13 @@ class L10nBe extends L10n {
 
   @override
   String countParticipants(int count) {
-    return '$count удзельніка(-ў)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count удзельнікаў',
+      one: '1 удзельнік',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -518,9 +557,6 @@ class L10nBe extends L10n {
   String get emoteKeyboardNoRecents => 'Нядаўна ўжытыя эмодзі паявяцца тут...';
 
   @override
-  String get emoteSettings => 'Налады эмодзі';
-
-  @override
   String get globalChatId => 'ID габальнага чату';
 
   @override
@@ -529,9 +565,6 @@ class L10nBe extends L10n {
   @override
   String get accessAndVisibilityDescription =>
       'Каму дазволена далучацца да гэтага чату і як ён можа быць знойдзены.';
-
-  @override
-  String get calls => 'Выклікі';
 
   @override
   String get customEmojisAndStickers => 'Карыстальніцкія эмодзі і стыкеры';
@@ -697,7 +730,7 @@ class L10nBe extends L10n {
   }
 
   @override
-  String get isTyping => 'піша…';
+  String get isTyping => 'піша';
 
   @override
   String joinedTheChat(String username) {
@@ -958,9 +991,6 @@ class L10nBe extends L10n {
   }
 
   @override
-  String get directChat => 'Асобны чат';
-
-  @override
   String redactedByBecause(String username, String reason) {
     return 'Адрэдагавана $username, прычына: \"$reason\"';
   }
@@ -1003,7 +1033,15 @@ class L10nBe extends L10n {
   String get roomHasBeenUpgraded => 'Пакой быў абноўлены';
 
   @override
+  String sendingFilesDoNotExit(int count) {
+    return 'Адпраўка $count файлаў... Калі ласка, не выходзьце!';
+  }
+
+  @override
   String get roomVersion => 'Версія пакою';
+
+  @override
+  String get compressingVideo => 'Сцісканне відэа...';
 
   @override
   String get saveFile => 'Захаваць файл';
@@ -1213,9 +1251,6 @@ class L10nBe extends L10n {
   String get verifyTitle => 'Спраўдзіць іншы ўліковы запіс';
 
   @override
-  String get videoCall => 'Відэа выклік';
-
-  @override
   String get visibilityOfTheChatHistory => 'Бачнасць гісторыі чату';
 
   @override
@@ -1270,10 +1305,6 @@ class L10nBe extends L10n {
       'Вы больш не ўдзельнічаеце ў гэтым чаце';
 
   @override
-  String get youHaveBeenBannedFromThisChat =>
-      'Вы былі заблакіраваны ў гэтым чаце';
-
-  @override
   String get yourPublicKey => 'Ваш публічны ключ';
 
   @override
@@ -1292,7 +1323,7 @@ class L10nBe extends L10n {
   String get removeFromSpace => 'Выдаліць з прасторы';
 
   @override
-  String get markAsRead => 'Адзначыць як прачытанае';
+  String get markAsRead => 'Прачытаць';
 
   @override
   String get reportUser => 'Паскардзіцца на карыстальніка';
@@ -1313,24 +1344,11 @@ class L10nBe extends L10n {
   String get emojis => 'Эмодзі';
 
   @override
-  String get placeCall => 'Здзейсніць выклік';
-
-  @override
-  String get voiceCall => 'Галасавы выклік';
-
-  @override
   String get unsupportedAndroidVersion => 'Непадтрымліваемая версія Android';
 
   @override
   String get unsupportedAndroidVersionLong =>
       'Гэта функцыя патрабуе навейшай версіі Android. Калі ласка, праверце наяўнасць абнаўленняў ці падтрымку Linage OS.';
-
-  @override
-  String get videoCallsBetaWarning =>
-      'Звярніце ўвагу, што відэа выклікі знаходзяцца ў бэце. Яны могуць працаваць некарэктна ці не на ўсіх платформах.';
-
-  @override
-  String get experimentalVideoCalls => 'Эксперыментальныя відэа выклікі';
 
   @override
   String get youRejectedTheInvitation => 'Вы скасавалі запрашэнне';
@@ -1412,16 +1430,6 @@ class L10nBe extends L10n {
 
   @override
   String get custom => 'Карыстальніцкае';
-
-  @override
-  String get foregroundServiceRunning =>
-      'Гэта паведамленне з\'явіцца, калі асноўныя службы запрацуюць.';
-
-  @override
-  String get screenSharingTitle => 'падзяліцца экранам';
-
-  @override
-  String get screenSharingDetail => 'Вы дзеліцеся экранам у FluffyChat';
 
   @override
   String get whyIsThisMessageEncrypted =>
@@ -1754,7 +1762,7 @@ class L10nBe extends L10n {
       'Шыфраванне базы даных не падтрымліваецца гэтай платформай';
 
   @override
-  String thereAreCountUsersBlocked(Object count) {
+  String thereAreCountUsersBlocked(num count) {
     return 'На гэты момант, $count карыстальнікаў заблакіравана.';
   }
 
@@ -1816,6 +1824,14 @@ class L10nBe extends L10n {
   String get changelog => 'Спіс змен';
 
   @override
+  String updateAvailable(String version) {
+    return 'Абнаўленне да $version даступна';
+  }
+
+  @override
+  String get download => 'Спампаваць';
+
+  @override
   String get sendCanceled => 'Адпраўка скасавана';
 
   @override
@@ -1827,9 +1843,6 @@ class L10nBe extends L10n {
 
   @override
   String get calculatingFileSize => 'Вылічэнне памеру файла...';
-
-  @override
-  String get sendingAttachment => 'Адпраўка прыкладання...';
 
   @override
   String get oneOfYourDevicesIsNotVerified =>
@@ -2164,10 +2177,10 @@ class L10nBe extends L10n {
   String get moreEvents => 'Больш падзей';
 
   @override
-  String get showMore => 'Show more';
+  String get showMore => 'Паказаць больш';
 
   @override
-  String get showLess => 'Show less';
+  String get showLess => 'Паказаць меньш';
 
   @override
   String get declineInvitation => 'Скасаваць запрашэнне';
@@ -2417,215 +2430,365 @@ class L10nBe extends L10n {
   String get createNewTag => 'Стварыць новы тэг';
 
   @override
-  String get hideRoomsInSpaces => 'Hide rooms that are in a space';
+  String get hideRoomsInSpaces => 'Схаваць пакоі, што знаходзяцца ў прасторы';
 
   @override
   String get possibleByYou =>
-      'This release was only possible thanks to your support. FluffyChat remains free, open-source, and entirely community-driven.';
+      'Гэты рэліз стаў магчымым толькі дзякуючы вашай падтрымцы. FluffyChat застаецца бясплатным, з адкрытым зыходным кодам і цалкам пад кіраўніцтвам супольнасці.';
 
   @override
-  String get showThumbnailsInTimeline => 'Show thumbnails of images and videos';
+  String get showThumbnailsInTimeline => 'Паказваць мініяцюры выяў і відэа';
 
   @override
-  String get appSubtitle => 'Secure [matrix] Communication';
+  String get appSubtitle => 'Бяспечныя чаты [matrix]';
 
   @override
   String get appDescription =>
-      'Communicate encrypted over the decentralized [matrix] network in an easy and accessible way for everyone.';
+      'Перапісвайцеся зашыфравана і дэцэнтралізавана праз сетку [matrix], што лёгкадаступная ўсюды і для ўсіх.';
 
   @override
-  String get interactiveVerification => 'Interactive verification';
+  String get interactiveVerification => 'Інтэрактыўная верыфікацыя';
 
   @override
   String get interactiveVerificationDescription =>
-      'If you are next to each other or communicate via a secure channel then you can verify all devices at once by comparing a security number or emojis.';
+      'Калі вы знаходзіцеся побач з суразмоўцам ці перапісваецеся з дапамогай іншага надзейнага канала сувязі, вы можаце верыфіцыраваць вашыя прылады, параўнаўшы ключы шыфравання ці эмодзі.';
 
   @override
   String countUnverifiedDevices(int count) {
-    return '$count unverified devices in the chat.';
+    return 'У гэтым чаце $count прылад неверыфіцыраваны.';
   }
 
   @override
-  String get encryptedMessage => 'Encrypted message';
+  String get encryptedMessage => 'Зашыфраванае паведамленне';
 
   @override
-  String get unencryptedMessage => 'Unencrypted message';
+  String get unencryptedMessage => 'Незашыфраванае паведамленне';
 
   @override
   String get messageCanOnlyBeReadByUser =>
-      'Your message is end to end encrypted and can only be read by this user:';
+      'Ваша паведамленне зашыфравана скразным метадам і можа быць прачытана толькі гэтым карыстальнікам:';
 
   @override
   String get messageCanOnlyBeReadByUsers =>
-      'Your message is end to end encrypted and can only be read by these users:';
+      'Ваша паведамленне зашыфравана скразным метадам і можа быць прачытана толькі гэтым карыстальнікамі:';
 
   @override
   String publicKey(String key) {
-    return 'Public key: $key';
+    return 'Публічны ключ: $key';
   }
 
   @override
-  String get deviceIdentityKey => 'Device identity key';
+  String get deviceIdentityKey => 'Ключ ідэнтыфікацыі прылады';
 
   @override
   String get restoreBootstrapEmptyDevicesDescription =>
-      'Please enter your passphrase or recovery key to verify this device and get access to your encrypted message backup.';
+      'Калі ласка, увядзіце фразу-пароль ці код аднаўлення, каб верыфіцыраваць гэту прыладу і атрымаць доступ да зашыфраваных паведамленняў.';
 
   @override
   String get restoreBootstrapDevicesDescription =>
-      'Please pick one of your other devices, to verify this session:';
+      'Калі ласка, выберыце іншую прыладу, каб верыфіцыраваць гэту сесію:';
 
   @override
-  String get resetAccount => 'Reset account';
+  String get resetAccount => 'Скінуць уліковы запіс';
 
   @override
-  String get restoreCryptoIdentity => 'Restore Crypto Identity';
+  String get restoreCryptoIdentity => 'Аднавіць крыпта-ідэнтычнасць';
 
   @override
-  String get resetCryptoIdentity => 'Reset Crypto Identity';
+  String get resetCryptoIdentity => 'Скінуць крыпта-ідэнтычнасць';
 
   @override
-  String get setUpCryptoIdentity => 'Set Up Crypto Identity';
+  String get setUpCryptoIdentity => 'Наладзіць крыпта-ідэнтычнасць';
 
   @override
   String get waitingForKeys =>
-      'Waiting for keys... Please keep the other device active.';
+      'Чаканне ключэй... Калі ласка, трымайце іншую прыладу актыўнай.';
 
   @override
-  String get noKeysTransmitted => 'No keys transmitted. Please try again.';
+  String get noKeysTransmitted =>
+      'Ключы не пераданы. Калі ласка, паспрабуйце зноў.';
 
   @override
-  String get unlock => 'Unlock';
+  String get unlock => 'Разблакіраваць';
 
   @override
-  String get openFile => 'Open file';
+  String get openFile => 'Адкрыць файл';
 
   @override
   String get resetAccountWarning =>
-      'When you reset your account you will lose the access to your old messages forever. All your current devices need to be verified again. Please only perform this action when you have no other devices left to verify your session and you have lost your recovery key and passphrase!';
+      'Калі вы скідваеце ваш уліковы запіс, то вы згубіце доступ да вашых старых паведамленняў назаўсёды. Усе вашыя прылады зноў спатрэбяцца ў верыфікацыі. Калі ласка, рабіце гэта толькі калі ў вас няма прылад для верыфікацыі сесіі і вы згубілі сваю кодавую фразу ці фразу-пароль!';
 
   @override
   String get newPassphraseDescription =>
-      'FluffyChat uses end to end encryption. To not lose your messages, please choose a strong passphrase to secure your crypto identity and your encrypted message backup.';
+      'FluffyChat выкарыстоўвае скразное шыфраванне. Каб не згубіць вашыя паведамленні, выберыце моцную фразу-пароль для абароны вашай крыпта-ідэнтычнасці і лёгкага аднаўлення рэзервовай копіі.';
 
   @override
-  String get newPassphrase => 'New passphrase';
+  String get newPassphrase => 'Новая фраза-пароль';
 
   @override
-  String get repeatPassphrase => 'Repeat passphrase';
+  String get repeatPassphrase => 'Паўтарыце фразу-пароль';
 
   @override
-  String get passphrasesMatch => 'Passphrases match';
+  String get passphrasesMatch => 'Фразы-паролі супадаюць';
 
   @override
-  String get passphraseLengthRequirement => 'At least 12 characters long.';
+  String get passphraseLengthRequirement => 'Хаця б 12 сімвалаў.';
 
   @override
   String get passphraseUpperAndLowerCaseRequirement =>
-      'Contains uppercase and lowercase characters.';
+      'Утрымлівае вялікія і маленькія літары.';
 
   @override
   String get passphraseSpecialCharactersRequirement =>
-      'Contains special characters.';
+      'Утрымлівае спецыяльныя сімвалы.';
 
   @override
-  String get passphraseNumberRequirement => 'Contains one numbers.';
+  String get passphraseNumberRequirement => 'Утрымлівае хаця б 1 лічбу.';
 
   @override
   String get storeRecoveryKeyDescription =>
-      'Please note down your recovery key to be able to restore your encrypted messages and your crypto identity on.';
+      'Калі ласка, запішыце дзесьці ключ аднаўлення, каб мець магчымасць аднавіць усе зашыфраваныя паведамленні і крыпта-ідэнтычнасць.';
 
   @override
-  String get saveAsFile => 'Save as file';
+  String get saveAsFile => 'Захаваць як файл';
 
   @override
-  String get youAreReadyToStart => 'You are ready to start!';
+  String get youAreReadyToStart => 'Вы гатовы пачаць!';
 
   @override
-  String get noUserKeyFound => 'No user key found';
+  String get noUserKeyFound => 'Ключ карыстальніка не знойдзены';
 
   @override
   String knownSince(String date) {
-    return 'Known since: $date';
+    return 'Вядомы з: $date';
   }
 
   @override
-  String get unsignedDevice => 'Unsigned device';
+  String get unsignedDevice => 'Непацверджаная прылада';
 
   @override
-  String get signedDevice => 'Signed device';
+  String get signedDevice => 'Пацверджаная прылада';
 
   @override
-  String get noCurve25519KeyFound => 'No curve25519 key found';
+  String get noCurve25519KeyFound => 'Ключ curve25519 не знойдзены';
 
   @override
-  String get messageNotDecryptable => 'Message not decryptable';
+  String get messageNotDecryptable => 'Паведамленне немагчыма расшыфраваць';
 
   @override
-  String get today => 'Today';
+  String get today => 'Сёння';
 
   @override
-  String get sending => 'Sending';
+  String get sending => 'Дасылаецца';
 
   @override
-  String get generatingThumbnail => 'Generating thumbnail';
+  String get generatingThumbnail => 'Генерацыя мініяцюры';
 
   @override
-  String get encrypting => 'Encrypting';
+  String get encrypting => 'Шыфраванне';
 
   @override
-  String get uploading => 'Uploading';
+  String get uploading => 'Загрузка';
 
   @override
-  String get edited => '(edited)';
+  String get edited => '(зменена)';
 
   @override
-  String get couldNotBeSent => 'Could not be sent';
+  String get couldNotBeSent => 'Немагчыма даслаць';
 
   @override
-  String get yesterday => 'Yesterday';
+  String get yesterday => 'Учора';
 
   @override
-  String get resetRecoveryKey => 'Reset recovery key';
+  String get resetRecoveryKey => 'Скінуць ключ аднаўлення';
 
   @override
   String get pleaseEnter6Digits =>
-      'Please enter 6 digits to enable the app lock.';
+      'Калі ласка, увядзіце 6 лічбаў, каб уключыць код праграмы.';
 
   @override
-  String get disableAppLock => 'Disable app lock';
+  String get disableAppLock => 'Адключыць код праграмы';
 
   @override
   String get disableAppLockAreYouSure =>
-      'Are you sure you want to disable the app lock?';
+      'Вы ўпэўнены, што хаціце адключыць код праграмы?';
 
   @override
-  String get enableBiometrics => 'Enable biometric authentication';
+  String get enableBiometrics => 'Уключыць біяметрычную аўтарызацыю';
 
   @override
-  String get disableBiometrics => 'Disable biometric authentication';
+  String get disableBiometrics => 'Адключыць біяметрычную аўтарызацыю';
 
   @override
   String get biometricsDescription =>
-      'With biometric authentication you can unlock the app with your face or your fingerprint. The capabilities depend on your device.';
+      'З дапамогай біяметрычнай аўтарызацыяй, вы можаце разблакіраваць праграму вашым тварам ці адбіткам пальца. Магчымасці адрозніваюцца ў залежнасці ад прылады.';
 
   @override
-  String get useAppLock => 'Use app lock';
+  String get useAppLock => 'Выкарыстоўваць код праграмы';
 
   @override
-  String get unlockWithBiometrics => 'Unlock with biometric authentication';
+  String get unlockWithBiometrics =>
+      'Разблакіраваць з дапамогай біяметрычнай аўтарызацыі';
 
   @override
-  String get resetPin => 'Reset pin';
+  String get resetPin => 'Скінуць пін-код';
 
   @override
   String forwardCountMessages(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count messages',
-      one: 'one message',
+      other: '$count паведамленняў',
+      one: 'адно паведамленне',
     );
-    return 'Forward $_temp0?';
+    return 'Пераслаць $_temp0?';
+  }
+
+  @override
+  String get loadingMessages => 'Загрузка паведамленняў...';
+
+  @override
+  String get buildDoesNotSupportFirebase =>
+      'Гэтая зборка не падтрымлівае firebase cloud messaging.';
+
+  @override
+  String get unableToRegisterDeviceForFirebase =>
+      'Немагчыма зарэгістраваць прыладу для firebase cloud messaging.';
+
+  @override
+  String get unifiedPushDistributors => 'Дыстрыб\'ютары Unified Push:';
+
+  @override
+  String get doubleTapToReact => 'Двайны націск для рэакцыі';
+
+  @override
+  String get doubleTapToReactDescription =>
+      'Двайны націск на паведамленне, каб адрэагаваць замест выбару тэксту';
+
+  @override
+  String get doubleTapReaction => 'Рэакцыя пры двайным ціску';
+
+  @override
+  String get shareCrashReports => 'Падзяліцца паведамленнем пра памылку';
+
+  @override
+  String get shareCrashReportsDescription =>
+      'Аўтаматычна дасылаць распрацоўшчыкам паведамленні пра памылкі?';
+
+  @override
+  String countActiveCallMembers(int count) {
+    return '$count актыўных удзельнікаў выкліку';
+  }
+
+  @override
+  String get enterCall => 'Увайсці ў выклік';
+
+  @override
+  String get videoCallsBetaWarning =>
+      'Відэа выклікі знаходзяцца ў бэце. Яны могуць працаваць некарэктна ці не на ўсіх платформах. Мы будзем рады водгукам.';
+
+  @override
+  String get noDevicesFound => 'Прылад не знойдзена';
+
+  @override
+  String get incomingCall => 'Уваходны выклік';
+
+  @override
+  String get videoCall => 'Відэа выклік';
+
+  @override
+  String get voiceCall => 'Галасавы выклік';
+
+  @override
+  String get missedCall => 'Прапушчаны выклік';
+
+  @override
+  String get callBack => 'Ператэлефанаваць';
+
+  @override
+  String get hangUp => 'Скінуць выклік';
+
+  @override
+  String get waitingForParticipant => 'Чаканне ўдзельніка...';
+
+  @override
+  String get decline => 'Адмяніць';
+
+  @override
+  String get startCall => 'Пачаць выклік';
+
+  @override
+  String get selectCamera => 'Выбраць камеру';
+
+  @override
+  String get selectMicrophone => 'Выбраць мікрафон';
+
+  @override
+  String get selectSpeaker => 'Выбраць дынамік';
+
+  @override
+  String get toggleMicrophone => 'Уключыць мікрафон';
+
+  @override
+  String get toggleCamera => 'Уключыць камеру';
+
+  @override
+  String get startScreensharing => 'Пачаць трансліраваць экран';
+
+  @override
+  String get stopScreensharing => 'Спыніць трансляцыю экрана';
+
+  @override
+  String get raiseHand => 'Падняць руку';
+
+  @override
+  String get stopRaiseHand => 'Апусціць руку';
+
+  @override
+  String get preferSpeaker => 'Пажаданы дынамік';
+
+  @override
+  String unexpectedErrorOccurded(String msg) {
+    return 'На жаль, апынулася нечаканая памылка: $msg';
+  }
+
+  @override
+  String incomingCallFrom(String user) {
+    return 'Уваходны выклік ад $user';
+  }
+
+  @override
+  String serverRespondedWithError(String error) {
+    return 'Сервер адказаў паведамленнем памылкі: $error';
+  }
+
+  @override
+  String get sharedLocation => 'Агульныя геаметкі';
+
+  @override
+  String get pasteImage => 'Paste image';
+
+  @override
+  String get noImageInClipboard => 'No image in clipboard';
+
+  @override
+  String get doYouAlsoWantToBlock => 'Do you also want to block this user?';
+
+  @override
+  String get declineAndBlock => 'Decline and block';
+
+  @override
+  String senderHasInvitedYouToTheChat(String sender, String nameOrAlias) {
+    return '$sender has invited you to the chat \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderHasInvitedYouToTheSpace(String sender, String nameOrAlias) {
+    return '$sender has invited you to the space \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderMessage(String sender, String message) {
+    return '$sender: $message';
   }
 }

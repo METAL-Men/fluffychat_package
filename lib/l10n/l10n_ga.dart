@@ -9,6 +9,36 @@ class L10nGa extends L10n {
   L10nGa([String locale = 'ga']) : super(locale);
 
   @override
+  String get editImage => 'Cuir íomhá in eagar';
+
+  @override
+  String get rotateLeft => 'Rothlaigh ar chlé';
+
+  @override
+  String get rotateRight => 'Rothlaigh ar dheis';
+
+  @override
+  String get mirror => 'Scáthán';
+
+  @override
+  String get save => 'Sábháil';
+
+  @override
+  String get draw => 'Tarraing';
+
+  @override
+  String get undo => 'Cuir ar ceal';
+
+  @override
+  String get clear => 'Glan';
+
+  @override
+  String get eraser => 'Scriosán';
+
+  @override
+  String get crop => 'Barr';
+
+  @override
   String get repeatPassword => 'Scríobh an pasfhocal arís';
 
   @override
@@ -50,6 +80,9 @@ class L10nGa extends L10n {
 
   @override
   String get account => 'Cuntas';
+
+  @override
+  String get accountsAndSettings => 'Cuntais agus socruithe';
 
   @override
   String activatedEndToEndEncryption(String username) {
@@ -527,9 +560,6 @@ class L10nGa extends L10n {
       'Beidh mothúcháin a úsáideadh le déanaí le feiceáil anseo ...';
 
   @override
-  String get emoteSettings => 'Socruithe straoiseoige';
-
-  @override
   String get globalChatId => 'Aitheantas comhrá domhanda';
 
   @override
@@ -538,9 +568,6 @@ class L10nGa extends L10n {
   @override
   String get accessAndVisibilityDescription =>
       'Cé a bhfuil cead aige páirt a ghlacadh sa chomhrá seo agus conas is féidir an comhrá a aimsiú.';
-
-  @override
-  String get calls => 'Glaonna';
 
   @override
   String get customEmojisAndStickers => 'Emojis agus greamáin saincheaptha';
@@ -709,7 +736,7 @@ class L10nGa extends L10n {
   }
 
   @override
-  String get isTyping => 'ag clóscríobh…';
+  String get isTyping => 'ag clóscríobh';
 
   @override
   String joinedTheChat(String username) {
@@ -969,9 +996,6 @@ class L10nGa extends L10n {
   }
 
   @override
-  String get directChat => 'Comhrá díreach';
-
-  @override
   String redactedByBecause(String username, String reason) {
     return 'Athbhreithnithe ag $username mar: \"$reason\"';
   }
@@ -1015,7 +1039,15 @@ class L10nGa extends L10n {
   String get roomHasBeenUpgraded => 'Uasghrádaíodh an seomra';
 
   @override
+  String sendingFilesDoNotExit(int count) {
+    return 'Ag seoladh $count comhad... Ná scoir le do thoil!';
+  }
+
+  @override
   String get roomVersion => 'Leagan seomra';
+
+  @override
+  String get compressingVideo => 'Ag comhbhrú físeáin...';
 
   @override
   String get saveFile => 'Sábháil comhad';
@@ -1224,9 +1256,6 @@ class L10nGa extends L10n {
   String get verifyTitle => 'Ag fíorú cuntas eile';
 
   @override
-  String get videoCall => 'Físghlao';
-
-  @override
   String get visibilityOfTheChatHistory => 'Infheictheacht stair na comhrá';
 
   @override
@@ -1286,10 +1315,6 @@ class L10nGa extends L10n {
       'Níl tú ag glacadh páirte sa chomhrá seo a thuilleadh';
 
   @override
-  String get youHaveBeenBannedFromThisChat =>
-      'Cuireadh cosc ort ón gcomhrá seo';
-
-  @override
   String get yourPublicKey => 'D\'eochair phoiblí';
 
   @override
@@ -1329,24 +1354,11 @@ class L10nGa extends L10n {
   String get emojis => 'Emojis';
 
   @override
-  String get placeCall => 'Cuir glaoch';
-
-  @override
-  String get voiceCall => 'Glao gutha';
-
-  @override
   String get unsupportedAndroidVersion => 'Leagan Android gan tacaíocht';
 
   @override
   String get unsupportedAndroidVersionLong =>
       'Éilíonn an ghné seo leagan Android níos nuaí. Seiceáil le haghaidh nuashonruithe nó tacaíocht Lineage OS.';
-
-  @override
-  String get videoCallsBetaWarning =>
-      'Tabhair faoi deara go bhfuil físglaonna i béite. B\'fhéidir nach bhfeidhmíonn siad ar gach ardán chomh atá súil aige ná ar bith.';
-
-  @override
-  String get experimentalVideoCalls => 'Glaonna físe turgnamhacha';
 
   @override
   String get youRejectedTheInvitation => 'Dhiúltaigh tú don chuireadh';
@@ -1428,16 +1440,6 @@ class L10nGa extends L10n {
 
   @override
   String get custom => 'Saincheaptha';
-
-  @override
-  String get foregroundServiceRunning =>
-      'Tá an fógra seo le feiceáil nuair atá an tseirbhís tulra ag rith.';
-
-  @override
-  String get screenSharingTitle => 'comhroinnt scáileáin';
-
-  @override
-  String get screenSharingDetail => 'Tá do scáileán á roinnt agat i FuffyChat';
 
   @override
   String get whyIsThisMessageEncrypted =>
@@ -1771,7 +1773,7 @@ class L10nGa extends L10n {
       'Ní thacaítear le criptiú bunachar sonraí ar an ardán seo';
 
   @override
-  String thereAreCountUsersBlocked(Object count) {
+  String thereAreCountUsersBlocked(num count) {
     return 'Faoi láthair tá bac curtha ar úsáideoirí $count.';
   }
 
@@ -1837,6 +1839,14 @@ class L10nGa extends L10n {
   String get changelog => 'ChangelogName';
 
   @override
+  String updateAvailable(String version) {
+    return 'Nuashonrú $version ar fáil';
+  }
+
+  @override
+  String get download => 'Íoslódáil';
+
+  @override
   String get sendCanceled => 'Cealaíodh seoladh';
 
   @override
@@ -1848,9 +1858,6 @@ class L10nGa extends L10n {
 
   @override
   String get calculatingFileSize => 'Méid an chomhaid á ríomh...';
-
-  @override
-  String get sendingAttachment => 'Iatán á sheoladh...';
 
   @override
   String get oneOfYourDevicesIsNotVerified =>
@@ -2658,5 +2665,154 @@ class L10nGa extends L10n {
       one: 'teachtaireacht amháin',
     );
     return 'Ar aghaidh $_temp0?';
+  }
+
+  @override
+  String get loadingMessages => 'Ag lódáil teachtaireachtaí...';
+
+  @override
+  String get buildDoesNotSupportFirebase =>
+      'Ní thacaíonn an tógáil seo le teachtaireachtaí scamall firebase.';
+
+  @override
+  String get unableToRegisterDeviceForFirebase =>
+      'Ní féidir gléas a chlárú le haghaidh teachtaireachtaí scamall firebase.';
+
+  @override
+  String get unifiedPushDistributors => 'Dáileoirí Brú Aontaithe:';
+
+  @override
+  String get doubleTapToReact => 'Tapáil faoi dhó le freagairt';
+
+  @override
+  String get doubleTapToReactDescription =>
+      'Tapáil faoi dhó ar theachtaireacht le freagairt in ionad téacs a roghnú';
+
+  @override
+  String get doubleTapReaction => 'Imoibriú tapála faoi dhó';
+
+  @override
+  String get shareCrashReports => 'Comhroinn tuairiscí tuairteála';
+
+  @override
+  String get shareCrashReportsDescription =>
+      'An bhfuil tú ag iarraidh tuairiscí tuairteála a roinnt go huathoibríoch leis na forbróirí?';
+
+  @override
+  String countActiveCallMembers(int count) {
+    return '$count baill ghníomhacha glaonna';
+  }
+
+  @override
+  String get enterCall => 'Cuir isteach glao';
+
+  @override
+  String get videoCallsBetaWarning =>
+      'Is gné béite iad glaonna físe. D’fhéadfadh fabhtanna nó iompraíocht gan choinne a bheith ann. Bheimis sásta d’aiseolas a chloisteáil.';
+
+  @override
+  String get noDevicesFound => 'Níor aimsíodh aon fheistí';
+
+  @override
+  String get incomingCall => 'Glao isteach';
+
+  @override
+  String get videoCall => 'Glao físe';
+
+  @override
+  String get voiceCall => 'Glao gutha';
+
+  @override
+  String get missedCall => 'Glao caillte';
+
+  @override
+  String get callBack => 'Glaoigh ar ais';
+
+  @override
+  String get hangUp => 'Croch suas';
+
+  @override
+  String get waitingForParticipant => 'Ag fanacht leis an rannpháirtí...';
+
+  @override
+  String get decline => 'Diúltaigh';
+
+  @override
+  String get startCall => 'Tosaigh glao';
+
+  @override
+  String get selectCamera => 'Roghnaigh ceamara';
+
+  @override
+  String get selectMicrophone => 'Roghnaigh micreafón';
+
+  @override
+  String get selectSpeaker => 'Roghnaigh cainteoir';
+
+  @override
+  String get toggleMicrophone => 'Athraigh an micreafón';
+
+  @override
+  String get toggleCamera => 'Ceamara a scoránaigh';
+
+  @override
+  String get startScreensharing => 'Tosaigh ag comhroinnt scáileáin';
+
+  @override
+  String get stopScreensharing => 'Stop comhroinnt scáileáin';
+
+  @override
+  String get raiseHand => 'Ardaigh lámh';
+
+  @override
+  String get stopRaiseHand => 'Stop ag ardú láimhe';
+
+  @override
+  String get preferSpeaker => 'Is fearr leat cainteoir';
+
+  @override
+  String unexpectedErrorOccurded(String msg) {
+    return 'Ar an drochuair, tharla earráid gan choinne: $msg';
+  }
+
+  @override
+  String incomingCallFrom(String user) {
+    return 'Glao isteach ó $user';
+  }
+
+  @override
+  String serverRespondedWithError(String error) {
+    return 'Tá freagra tugtha ag an bhfreastalaí le teachtaireacht earráide: $error';
+  }
+
+  @override
+  String get sharedLocation => 'Suíomh comhroinnte';
+
+  @override
+  String get pasteImage => 'Greamaigh íomhá';
+
+  @override
+  String get noImageInClipboard => 'Níl aon íomhá sa ghearrthaisce';
+
+  @override
+  String get doYouAlsoWantToBlock =>
+      'Ar mhaith leat an t-úsáideoir seo a bhac freisin?';
+
+  @override
+  String get declineAndBlock => 'Diúltaigh agus bac';
+
+  @override
+  String senderHasInvitedYouToTheChat(String sender, String nameOrAlias) {
+    return 'Thug $sender cuireadh duit chuig an gcomhrá \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderHasInvitedYouToTheSpace(String sender, String nameOrAlias) {
+    return 'Thug $sender cuireadh duit chuig an spás \'$nameOrAlias\'.';
+  }
+
+  @override
+  String senderMessage(String sender, String message) {
+    return '$sender: $message';
   }
 }
