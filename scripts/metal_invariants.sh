@@ -243,6 +243,8 @@ check_code_has "CI-LIMITS METAL CI lifts Synapse's rate limits" .github/workflow
 check_code_has "CI-LIMITS upstream's integration job lifts them too" .github/workflows/integrate.yaml 'run: bash scripts/metal_relax_synapse_limits.sh'
 check_code_has "CI-CMAKE the Windows build accepts firebase_core's old CMake minimum" .github/workflows/integrate.yaml "CMAKE_POLICY_VERSION_MINIMUM: '3.5'"
 check_code_has "CI-TAP taps wait until the target is hit-testable" integration_test/utils/fluffy_chat_tester.dart 'await _waitUntilHitTestable(finder); // METAL'
+check_code_has "AUTH-LOGOUT web logout ends the Auth0 session" lib/pages/settings/settings.dart 'await metalEndAuth0Session();'
+check_code_has "AUTH-LOGOUT Auth0 custom domain" lib/config/app_config.dart "static const String auth0Domain = 'login.metal.men';"
 check_code_has "CI-DUMP a timed-out wait prints the screen" integration_test/utils/fluffy_chat_tester.dart 'dumpScreen(); // METAL'
 check_code_has "CI-L10N-KEEP keys of removed upstream UI pass the unused-key check" .github/workflows/integrate.yaml "sweeper check --keep"
 check_code_has "CI-GOLDEN upstream's App Store goldens are skipped" .github/workflows/integrate.yaml "! -path 'test/screenshots/*'"

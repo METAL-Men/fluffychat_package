@@ -28,6 +28,10 @@ abstract class AppConfig {
   // refuses a group the app is not entitled to, and startup stops.
   static const String iosAppGroupId = 'group.men.metal.connect';
 
+  // METAL: Auth0's custom domain. Sign-in is Auth0 SSO through Synapse; on
+  // web, logout also ends the browser's Auth0 session there.
+  static const String auth0Domain = 'login.metal.men';
+
   static const double spaceBorderRadius = 11.0;
 
   static const Color primaryColor = Color(0xFFC61130);
