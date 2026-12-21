@@ -32,6 +32,13 @@ extension ResizeImage on XFile {
                 android: AndroidConfig(isSharedStorage: false),
                 ios: IOSConfig(saveInGallery: false),
                 video: Video(videoName: name, targetSizeMb: 5),
+                // METAL: keep compressing if the member leaves the app or the
+                // screen locks. On Android this runs the library's data sync
+                // foreground service (declared in Play Console) with a progress
+                // notification and a Cancel action; iOS ignores it.
+                background: const BackgroundConfig(
+                  notificationTitle: 'Compressing video',
+                ),
               )
               .timeout(_compressionTimeout);
           if (result is OnFailure) {
