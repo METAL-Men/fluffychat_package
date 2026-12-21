@@ -7,6 +7,7 @@ import 'package:collection/collection.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/metal/utils/duplicate_sessions.dart'; // METAL
 import 'package:fluffychat/utils/custom_http_client.dart';
 import 'package:fluffychat/utils/custom_image_resizer.dart';
 import 'package:fluffychat/utils/init_with_restore.dart';
@@ -72,6 +73,34 @@ abstract class ClientManager {
         Logs().w(
           'Multi account is enabled but client ${client.userID} is not logged in. Removing...',
         );
+        clientNames.remove(client.clientName);
+        clients.remove(client);
+      }
+      await store.setStringList(clientNamespace, clientNames.toList());
+    }
+    // METAL: one session per account. A second signed-in session for the same
+    // member made the account menu list them twice; keep the oldest and sign
+    // the others out (logout() clears the local session even when the server
+    // call fails).
+    final duplicateNames = duplicateSessionNames(
+      clients.map(
+        (c) => (name: c.clientName, userId: c.userID, loggedIn: c.isLogged()),
+      ),
+    );
+    if (duplicateNames.isNotEmpty) {
+      for (final client
+          in clients
+              .where((c) => duplicateNames.contains(c.clientName))
+              .toList()) {
+        Logs().w(
+          'Signing out duplicate session ${client.clientName} of ${client.userID}',
+        );
+        try {
+          await client.logout();
+        } catch (e, s) {
+          Logs().w('Server sign-out of duplicate session failed', e, s);
+        }
+        await InitWithRestoreExtension.deleteSessionBackup(client.clientName);
         clientNames.remove(client.clientName);
         clients.remove(client);
       }
