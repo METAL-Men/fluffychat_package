@@ -1,0 +1,73 @@
+name: Tag METAL release
+
+# Tags the tip of dev as v<upstream>-metal.<n> after an upstream or fix PR is merged, so the app's
+# Prepare release can pick it up. <upstream> is the newest upstream release in dev's history; <n> is
+# one more than the highest existing METAL tag for it. A tag on an existing commit changes no files,
+# so GITHUB_TOKEN can push it.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: metal-tag-release
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: dev
+          fetch-depth: 0
+      - name: Fetch tags
+        run: |
+          git fetch --tags --force origin
+          # Upstream release tags, local only: they are never pushed to this repo.
+          git fetch --no-tags https://github.com/krille-chan/fluffychat.git '+refs/tags/v*:refs/tags/v*'
+      - name: Pick the tag
+        id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha="$(git rev-parse HEAD)"
+          existing="$(git tag --points-at HEAD | grep -- '-metal\.' || true)"
+          if [ -n "$existing" ]; then
+            echo "::error::dev ($sha) is already tagged $existing. Nothing to tag."
+            exit 1
+          fi
+          conclusion="$(gh run list --workflow metal_ci.yaml --commit "$sha" --limit 1 --json conclusion --jq '.[0].conclusion // ""')"
+          if [ "$conclusion" != "success" ]; then
+            echo "::error::METAL CI on $sha is '${conclusion:-not finished or not run}', not success. Wait for it or fix it first."
+            exit 1
+          fi
+          upstream=""
+          for tag in $(git tag -l 'v*' --sort=-v:refname); do
+            if [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] && git merge-base --is-ancestor "$tag" HEAD; then
+              upstream="${tag#v}"
+              break
+            fi
+          done
+          if [ -z "$upstream" ]; then
+            echo "::error::No upstream release tag found in dev's history."
+            exit 1
+          fi
+          git tag -l 'v*-metal.*' > "$RUNNER_TEMP/tags.txt"
+          new_tag="$(python3 scripts/metal_release/metal_release.py next-tag "$upstream" "$RUNNER_TEMP/tags.txt")"
+          echo "tag=$new_tag" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - name: Push the tag
+        env:
+          TAG: ${{ steps.pick.outputs.tag }}
+          SHA: ${{ steps.pick.outputs.sha }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" -m "METAL release $TAG" "$SHA"
+          git push origin "refs/tags/$TAG"
+          echo "Tagged $SHA as **$TAG**. Next: Prepare release in METAL-Men/metal-men-connect-app." >> "$GITHUB_STEP_SUMMARY"
