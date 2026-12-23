@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026-Present METAL Men LLC
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 import os
 import subprocess
 import sys

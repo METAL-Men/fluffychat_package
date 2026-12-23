@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026-Present METAL Men LLC
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Helpers for the METAL upstream watch and Tag METAL release workflows.
 
   newest-stable <releases.json>   newest stable upstream tag (vX.Y.Z) from a GitHub releases API page
