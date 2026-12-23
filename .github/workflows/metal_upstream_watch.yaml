@@ -1,0 +1,114 @@
+name: METAL upstream watch
+
+# Weekly: when FluffyChat has a new stable release, merge it into upstream/<tag> and open a PR into
+# dev (or an Issue if it conflicts). A person reviews and merges; nothing lands on dev by itself.
+# Uses the "METAL Release Bot" GitHub App so it can push upstream's workflow-file changes and so
+# its PR starts METAL CI. Setup: docs/RELEASING.md in METAL-Men/metal-men-connect-app.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: metal-upstream-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check GitHub App secrets
+        env:
+          APP_ID: ${{ secrets.METAL_BOT_APP_ID }}
+          APP_KEY: ${{ secrets.METAL_BOT_PRIVATE_KEY }}
+        run: |
+          if [ -z "$APP_ID" ] || [ -z "$APP_KEY" ]; then
+            echo "::error::GitHub App secrets missing; see docs/RELEASING.md in the app repo (METAL-Men/metal-men-connect-app)."
+            exit 1
+          fi
+      - uses: actions/create-github-app-token@v2
+        id: app
+        with:
+          app-id: ${{ secrets.METAL_BOT_APP_ID }}
+          private-key: ${{ secrets.METAL_BOT_PRIVATE_KEY }}
+      - uses: actions/checkout@v7
+        with:
+          ref: dev
+          fetch-depth: 0
+          token: ${{ steps.app.outputs.token }}
+      - name: Find the newest stable upstream release
+        id: release
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          gh api "repos/krille-chan/fluffychat/releases?per_page=30" > "$RUNNER_TEMP/releases.json"
+          tag="$(python3 scripts/metal_release/metal_release.py newest-stable "$RUNNER_TEMP/releases.json")"
+          echo "Newest stable upstream release: $tag"
+          git fetch --no-tags https://github.com/krille-chan/fluffychat.git "+refs/tags/$tag:refs/tags/$tag"
+          skip=""
+          if git merge-base --is-ancestor "$tag" origin/dev; then
+            skip="$tag is already in dev."
+          elif [ -n "$(git ls-remote --heads origin "upstream/$tag")" ]; then
+            skip="Branch upstream/$tag already exists; its PR is waiting for review."
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+          if [ -n "$skip" ]; then
+            echo "$skip Nothing to do." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Merge into upstream/<tag>
+        if: steps.release.outputs.skip == ''
+        id: merge
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+          SLUG: ${{ steps.app.outputs.app-slug }}
+        run: |
+          user_id="$(gh api "/users/${SLUG}%5Bbot%5D" --jq .id)"
+          git config user.name "${SLUG}[bot]"
+          git config user.email "${user_id}+${SLUG}[bot]@users.noreply.github.com"
+          git switch -c "upstream/$TAG"
+          if git merge --no-ff -m "Merge upstream FluffyChat $TAG" "$TAG"; then
+            echo "result=clean" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git diff --name-only --diff-filter=U > "$RUNNER_TEMP/conflicts.txt"
+          if ! git rev-parse -q --verify MERGE_HEAD > /dev/null; then
+            echo "::error::git merge failed before any conflict (see the log above)."
+            exit 1
+          fi
+          git merge --abort
+          echo "result=conflict" >> "$GITHUB_OUTPUT"
+      - name: Open PR
+        if: steps.merge.outputs.result == 'clean'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          git push origin "upstream/$TAG"
+          python3 scripts/metal_release/metal_release.py pr-body "$TAG" > "$RUNNER_TEMP/body.md"
+          url="$(gh pr create --base dev --head "upstream/$TAG" \
+            --title "Merge upstream FluffyChat $TAG" --body-file "$RUNNER_TEMP/body.md")"
+          echo "Opened $url" >> "$GITHUB_STEP_SUMMARY"
+      - name: Open or update conflict Issue
+        if: steps.merge.outputs.result == 'conflict'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          title="$(python3 scripts/metal_release/metal_release.py issue-title "$TAG")"
+          python3 scripts/metal_release/metal_release.py issue-body "$TAG" "$RUNNER_TEMP/conflicts.txt" > "$RUNNER_TEMP/issue.md"
+          number="$(gh issue list --state open --search "in:title \"$title\"" --json number,title \
+            | jq -r --arg t "$title" '.[] | select(.title == $t) | .number' | head -1)"
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file "$RUNNER_TEMP/issue.md"
+            echo "Updated Issue #$number: $title" >> "$GITHUB_STEP_SUMMARY"
+          else
+            url="$(gh issue create --title "$title" --body-file "$RUNNER_TEMP/issue.md")"
+            echo "Opened $url" >> "$GITHUB_STEP_SUMMARY"
+          fi

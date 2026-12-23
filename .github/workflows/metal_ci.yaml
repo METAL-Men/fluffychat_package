@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: METAL release scripts tests
+        run: python3 -m unittest discover -s scripts/metal_release -v
       - uses: subosito/flutter-action@v2
         with:
           flutter-version-file: .fvmrc
