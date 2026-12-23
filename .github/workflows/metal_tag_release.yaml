@@ -57,6 +57,13 @@ jobs:
             echo "::error::No upstream release tag found in dev's history."
             exit 1
           fi
+          # Upstream bumps pubspec.yaml's version in each release. If it disagrees with the newest
+          # release tag in dev's history, the upstream PR was probably squashed or rebased.
+          pubspec="$(sed -n 's/^version:[[:space:]]*\([0-9]*\.[0-9]*\.[0-9]*\).*/\1/p' pubspec.yaml | head -1)"
+          if [ "$pubspec" != "$upstream" ]; then
+            echo "::error::dev's pubspec.yaml says $pubspec, but the newest upstream release in dev's history is v$upstream. Was the upstream PR squash- or rebase-merged? Fix dev's history (merge v$pubspec with a merge commit) before tagging."
+            exit 1
+          fi
           git tag -l 'v*-metal.*' > "$RUNNER_TEMP/tags.txt"
           new_tag="$(python3 scripts/metal_release/metal_release.py next-tag "$upstream" "$RUNNER_TEMP/tags.txt")"
           echo "tag=$new_tag" >> "$GITHUB_OUTPUT"

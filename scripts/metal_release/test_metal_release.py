@@ -44,6 +44,7 @@ class MetalReleaseTest(unittest.TestCase):
         self.assertIn("sweeper", body)
         self.assertIn("ChatList golden", body)
         self.assertIn("Tag METAL release", body)
+        self.assertIn("Create a merge commit", body)
 
     def test_conflict_issue(self):
         self.assertEqual(mr.conflict_issue_title("v2.12.0"), "Upstream v2.12.0 has merge conflicts")

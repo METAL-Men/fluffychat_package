@@ -37,6 +37,9 @@ def pr_body(tag):
 
 METAL CI and integrate run on this PR. Review the changes and the checks before merging.
 
+Merge with **Create a merge commit**, not squash or rebase: Tag METAL release needs {tag} in
+`dev`'s history to number the next tag.
+
 Known reds that are not new breakage: upstream code_tests' sweeper step (two unused l10n keys) and
 the upstream ChatList golden tests are red on the fork by choice.
 
