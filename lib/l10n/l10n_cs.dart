@@ -517,9 +517,6 @@ class L10nCs extends L10n {
   String get devices => 'Zařízení';
 
   @override
-  String get directChats => 'Přímé chatování';
-
-  @override
   String get displaynameHasBeenChanged => 'Přezdívka byla změněna';
 
   @override
@@ -628,9 +625,6 @@ class L10nCs extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => 'Popis konverzace byl změněn';
-
-  @override
-  String get groupIsPublic => 'Skupina je veřejná';
 
   @override
   String get groups => 'Skupiny';
@@ -1134,9 +1128,6 @@ class L10nCs extends L10n {
   String get sourceCode => 'Zdrojové kódy';
 
   @override
-  String get spaceIsPublic => 'Prostor je veřejný';
-
-  @override
   String get spaceName => 'Název prostoru';
 
   @override
@@ -1184,9 +1175,6 @@ class L10nCs extends L10n {
 
   @override
   String get unblockDevice => 'Odblokovat zařízení';
-
-  @override
-  String get unknownDevice => 'Neznámé zařízení';
 
   @override
   String get unknownEncryptionAlgorithm => 'Neznámý šifrovací algoritmus';
@@ -1575,12 +1563,6 @@ class L10nCs extends L10n {
   String get groupName => 'Název skupiny';
 
   @override
-  String get createGroupAndInviteUsers => 'Vytvořit skupinu a pozvat uživatele';
-
-  @override
-  String get groupCanBeFoundViaSearch => 'Skupinu naleznete vyhledávním';
-
-  @override
   String get wrongRecoveryKey =>
       'Jejda... toto nejspíš není správný obnovovací klíč.';
 
@@ -1629,9 +1611,6 @@ class L10nCs extends L10n {
 
   @override
   String get publicSpaces => 'Veřejné prostory';
-
-  @override
-  String get addChatOrSubSpace => 'Add chat or sub space';
 
   @override
   String get thisDevice => 'Toto zařzení:';
@@ -1752,11 +1731,6 @@ class L10nCs extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'Máte zablokováno $count uživatelů.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'Go to space: $space';
   }
 
   @override
@@ -2231,6 +2205,16 @@ class L10nCs extends L10n {
   String get pollHasBeenEnded => 'Hlasování skončilo';
 
   @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2347,9 +2331,6 @@ class L10nCs extends L10n {
 
   @override
   String get theProcessWasCanceled => 'Proces byl zrušen.';
-
-  @override
-  String get join => 'Join';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2779,4 +2760,21 @@ class L10nCs extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

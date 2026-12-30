@@ -133,7 +133,7 @@ Future<String> _describeFileSend(
   String roomId,
   String fileName,
 ) async {
-  final room = client.getRoomById(roomId);
+  final room = client.getRoomById(RoomId(roomId));
   if (room == null) return 'room $roomId not found in the user 1 client';
   final Timeline timeline;
   try {
@@ -215,7 +215,7 @@ extension on FluffyChatTester {
     String roomId,
     bool Function(Event event) test,
   ) async {
-    final room = client.getRoomById(roomId);
+    final room = client.getRoomById(RoomId(roomId));
     if (room == null) return null;
     final timeline = await room.getTimeline();
     try {
@@ -414,12 +414,12 @@ extension on FluffyChatTester {
 
       // User 2 accepts the DM invite before the message is sent.
       final invited = await _eventually<Room>(() async {
-        final r = user2.getRoomById(dmRoomId);
+        final r = user2.getRoomById(RoomId(dmRoomId));
         return r != null && r.membership == Membership.invite ? r : null;
       }, 'DM invite on user 2');
       await invited.join();
       await _eventually<Room>(() async {
-        final r = user2.getRoomById(dmRoomId);
+        final r = user2.getRoomById(RoomId(dmRoomId));
         return r != null && r.membership == Membership.join ? r : null;
       }, 'user 2 joined the DM in its own client');
 
@@ -448,7 +448,7 @@ extension on FluffyChatTester {
       expect(received.body, text);
       expect(received.messageType, MessageTypes.Text);
       expect(
-        user2.getRoomById(dmRoomId)?.isDirectChat,
+        user2.getRoomById(RoomId(dmRoomId))?.isDirectChat,
         isTrue,
         reason: 'the room must be a direct chat for user 2',
       );

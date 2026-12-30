@@ -153,7 +153,7 @@ class L10nRu extends L10n {
 
   @override
   String get appLockDescription =>
-      'Заблокировать приложение когда не используется пин код';
+      'Заблокировать приложение когда не используется пинкод';
 
   @override
   String get archive => 'Архив';
@@ -250,7 +250,7 @@ class L10nRu extends L10n {
 
   @override
   String changedTheChatDescription(Object username) {
-    return '$username изменил описание чата';
+    return '$username изменил(а) описание чата';
   }
 
   @override
@@ -467,15 +467,16 @@ class L10nRu extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count участники',
-      one: '1 участник',
+      other: '$count участников',
+      few: '$count участника',
+      one: '$count участник',
     );
     return '$_temp0';
   }
 
   @override
   String countInvited(int count) {
-    return '$count приглашенных';
+    return '$count приглашено';
   }
 
   @override
@@ -524,9 +525,6 @@ class L10nRu extends L10n {
   String get devices => 'Устройства';
 
   @override
-  String get directChats => 'Личные чаты';
-
-  @override
   String get displaynameHasBeenChanged => 'Отображаемое имя было изменено';
 
   @override
@@ -545,7 +543,7 @@ class L10nRu extends L10n {
   String get editDisplayname => 'Отображаемое имя';
 
   @override
-  String get editRoomAliases => 'Редактировать псевдонимы комнаты';
+  String get editRoomAliases => 'Редактировать псевдонимы комнат';
 
   @override
   String get editRoomAvatar => 'Изменить аватар комнаты';
@@ -635,9 +633,6 @@ class L10nRu extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => 'Описание чата изменено';
-
-  @override
-  String get groupIsPublic => 'Публичная группа';
 
   @override
   String get groups => 'Группы';
@@ -881,7 +876,14 @@ class L10nRu extends L10n {
 
   @override
   String numUsersTyping(int count) {
-    return '$count пользователей печатают…';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count пользователей печатают',
+      few: '$count пользователя печатают',
+      one: '$count пользователь печатает',
+    );
+    return '$_temp0…';
   }
 
   @override
@@ -990,12 +992,12 @@ class L10nRu extends L10n {
 
   @override
   String redactedBy(String username) {
-    return '$username отредактировал это событие';
+    return '$username отредактировал(а) это событие';
   }
 
   @override
   String redactedByBecause(String username, String reason) {
-    return '$username отредактировал это событие. Причина: \"$reason\"';
+    return '$username отредактировал(а) это событие. Причина: \"$reason\"';
   }
 
   @override
@@ -1038,7 +1040,14 @@ class L10nRu extends L10n {
 
   @override
   String sendingFilesDoNotExit(int count) {
-    return 'Посылает $countфайлы... Пожалуйста не выходите!';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# файлов',
+      few: '# файла',
+      one: '# файл',
+    );
+    return 'Передача $_temp0... Пожалуйста не выходите!';
   }
 
   @override
@@ -1076,7 +1085,14 @@ class L10nRu extends L10n {
 
   @override
   String sendImages(int count) {
-    return 'Отправить $count изображение';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      one: 'изображение',
+      other: '# изображений',
+      few: '# изображения',
+    );
+    return 'Отправить $_temp0';
   }
 
   @override
@@ -1145,9 +1161,6 @@ class L10nRu extends L10n {
   String get sourceCode => 'Исходный код';
 
   @override
-  String get spaceIsPublic => 'Публичное пространство';
-
-  @override
   String get spaceName => 'Название пространства';
 
   @override
@@ -1197,9 +1210,6 @@ class L10nRu extends L10n {
   String get unblockDevice => 'Разблокировать устройство';
 
   @override
-  String get unknownDevice => 'Неизвестное устройство';
-
-  @override
   String get unknownEncryptionAlgorithm => 'Неизвестный алгоритм шифрования';
 
   @override
@@ -1215,7 +1225,15 @@ class L10nRu extends L10n {
 
   @override
   String userAndOthersAreTyping(String username, int count) {
-    return '$username и еще $count печатают…';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      two: 'двое',
+      one: 'один участник',
+      other: '# участников',
+      few: '# участника',
+    );
+    return '$username и ещё $_temp0 печатают…';
   }
 
   @override
@@ -1400,7 +1418,7 @@ class L10nRu extends L10n {
 
   @override
   String hasKnocked(String user) {
-    return '🚪 $user постучался';
+    return '🚪 $user постучался(лась)';
   }
 
   @override
@@ -1426,7 +1444,13 @@ class L10nRu extends L10n {
 
   @override
   String countFiles(int count) {
-    return '$count файлов';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count файла',
+      one: '$count файл',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1520,7 +1544,7 @@ class L10nRu extends L10n {
 
   @override
   String wrongPinEntered(int seconds) {
-    return 'Wrong pin entered! Try again in $seconds seconds...';
+    return 'Введен неверный пинкод! Повторите попытку через $seconds секунд...';
   }
 
   @override
@@ -1586,12 +1610,6 @@ class L10nRu extends L10n {
   String get groupName => 'Название группы';
 
   @override
-  String get createGroupAndInviteUsers => 'Создать и начать приглашать';
-
-  @override
-  String get groupCanBeFoundViaSearch => 'Группа может быть найдена поиском';
-
-  @override
   String get wrongRecoveryKey =>
       'Простите... судя по всему это неверный ключ восстановления.';
 
@@ -1643,9 +1661,6 @@ class L10nRu extends L10n {
 
   @override
   String get publicSpaces => 'Публичные пространства';
-
-  @override
-  String get addChatOrSubSpace => 'Добавить чат или субпространство';
 
   @override
   String get thisDevice => 'Данное устройство:';
@@ -1765,12 +1780,14 @@ class L10nRu extends L10n {
 
   @override
   String thereAreCountUsersBlocked(num count) {
-    return 'Сейчас $count пользователей заблокировано.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'Перейти к пространству: $space';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'заблокировано $count пользователей',
+      few: 'заблокировано $count пользователя',
+      one: 'заблокирован $count пользователь',
+    );
+    return 'Сейчас $_temp0.';
   }
 
   @override
@@ -1899,10 +1916,10 @@ class L10nRu extends L10n {
   String get compress => 'Сжатие';
 
   @override
-  String get boldText => 'Жирный шрифт';
+  String get boldText => 'Жирный';
 
   @override
-  String get italicText => 'Italic';
+  String get italicText => 'Курсивный';
 
   @override
   String get strikeThrough => 'Перечёркнутый';
@@ -2247,12 +2264,23 @@ class L10nRu extends L10n {
   String get pollHasBeenEnded => 'Опрос завершен';
 
   @override
+  String startedAPoll(String username) {
+    return 'Опрос начат $username';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username проголосовал(а) в опросе';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count голоса(-ов)',
-      one: 'Один голос',
+      other: '# голосов',
+      few: '# голоса',
+      one: '# голос',
     );
     return '$_temp0';
   }
@@ -2269,8 +2297,9 @@ class L10nRu extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count ответа(-ов)',
-      one: 'Один ответ',
+      other: '# ответов',
+      few: '# ответа',
+      one: '# ответ',
     );
     return '$_temp0';
   }
@@ -2339,13 +2368,13 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get logs => 'Архивные записи';
+  String get logs => 'Логи';
 
   @override
-  String get advancedConfigs => 'Расширенные Настройки';
+  String get advancedConfigs => 'Расширенные настройки';
 
   @override
-  String get advancedConfigurations => 'Расширенные конфигурации';
+  String get advancedConfigurations => 'Расширенные настройки';
 
   @override
   String get signIn => 'Войти';
@@ -2355,17 +2384,14 @@ class L10nRu extends L10n {
 
   @override
   String get signUpGreeting =>
-      'FluffyChat децентрализорован! Выберите сервер, где вы хотите сделать свой аккаунт и заходите!';
+      'FluffyChat децентрализорован! Выберите сервер для создания своего аккаунта и поехали!';
 
   @override
   String get signInGreeting =>
-      'У вас есть уже аккаунт в Matrix? Добро пожаловать! Выберите свой сервер и войдите.';
+      'У вас есть уже аккаунт в Matrix? С возвращением! Выберите свой домашний сервер ниже.';
 
   @override
-  String get theProcessWasCanceled => 'Процесс был отменен.';
-
-  @override
-  String get join => 'Присоединиться';
+  String get theProcessWasCanceled => 'Процесс отменён.';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2468,7 +2494,7 @@ class L10nRu extends L10n {
   String get encryptedMessage => 'Зашифрованное сообщение';
 
   @override
-  String get unencryptedMessage => 'Не зашифрованное сообщение';
+  String get unencryptedMessage => 'Незашифрованное сообщение';
 
   @override
   String get messageCanOnlyBeReadByUser =>
@@ -2645,6 +2671,7 @@ class L10nRu extends L10n {
       count,
       locale: localeName,
       other: '$count сообщений',
+      few: '$count сообщения',
       one: 'одно сообщение',
     );
     return 'Переслать $_temp0?';
@@ -2683,7 +2710,14 @@ class L10nRu extends L10n {
 
   @override
   String countActiveCallMembers(int count) {
-    return '$count активные участники звонка';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# активных участников',
+      few: '# активных участника',
+      one: '# активный участник',
+    );
+    return '$_temp0 звонка';
   }
 
   @override
@@ -2772,29 +2806,47 @@ class L10nRu extends L10n {
   String get sharedLocation => 'Общие геометки';
 
   @override
-  String get pasteImage => 'Paste image';
+  String get pasteImage => 'Вставить изображение';
 
   @override
-  String get noImageInClipboard => 'No image in clipboard';
+  String get noImageInClipboard => 'В буфере обмена отсутствуют изображения';
 
   @override
-  String get doYouAlsoWantToBlock => 'Do you also want to block this user?';
+  String get doYouAlsoWantToBlock =>
+      'Вы тоже хотите заблокировать этого пользователя?';
 
   @override
-  String get declineAndBlock => 'Decline and block';
+  String get declineAndBlock => 'Отклонить и заблокировать';
 
   @override
   String senderHasInvitedYouToTheChat(String sender, String nameOrAlias) {
-    return '$sender has invited you to the chat \'$nameOrAlias\'.';
+    return '$sender приглашает Вас в чат \'$nameOrAlias\'.';
   }
 
   @override
   String senderHasInvitedYouToTheSpace(String sender, String nameOrAlias) {
-    return '$sender has invited you to the space \'$nameOrAlias\'.';
+    return '$sender приглашает Вас в пространство \'$nameOrAlias\'.';
   }
 
   @override
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Добавить';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Будет создано в пространстве $space.';
+  }
+
+  @override
+  String get newGroup => 'Новая группа';
+
+  @override
+  String get spoiler => 'Спойлер';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

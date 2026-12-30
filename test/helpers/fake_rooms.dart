@@ -130,9 +130,9 @@ Future<Room> syncJoinedRoom(
   });
   await tester.runAsync(() async {
     await client.handleSync(update);
-    await client.getRoomById(roomId)!.postLoad();
+    await client.getRoomById(RoomId(roomId))!.postLoad();
   });
-  return client.getRoomById(roomId)!;
+  return client.getRoomById(RoomId(roomId))!;
 }
 
 /// Feeds the client a sync in which it has been invited to [roomId], and
@@ -165,5 +165,5 @@ Future<Room> syncInvitedRoom(
     },
   });
   await tester.runAsync(() => client.handleSync(update));
-  return client.getRoomById(roomId)!;
+  return client.getRoomById(RoomId(roomId))!;
 }

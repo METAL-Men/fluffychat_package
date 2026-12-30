@@ -17,6 +17,7 @@ import 'package:fluffychat/pages/chat/events/html_message.dart';
 import 'package:fluffychat/pages/chat/events/image_bubble.dart';
 import 'package:fluffychat/pages/chat/events/message_content.dart';
 import 'package:fluffychat/pages/chat/events/video_player.dart';
+import 'package:fluffychat/widgets/play_pause_icon.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -346,11 +347,11 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.byIcon(Icons.play_arrow_outlined), findsNothing);
+      expect(find.byType(PlayPauseIcon), findsNothing);
 
       await _pumpBubble(tester, client, player(null));
       expect(find.byType(FileSendStatusIndicator), findsNothing);
-      expect(find.byIcon(Icons.play_arrow_outlined), findsOneWidget);
+      expect(find.byType(PlayPauseIcon), findsOneWidget);
     });
   });
 }

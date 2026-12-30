@@ -82,7 +82,7 @@ class L10nIt extends L10n {
   String get account => 'Account';
 
   @override
-  String get accountsAndSettings => 'Accounts and settings';
+  String get accountsAndSettings => 'Account e impostazioni';
 
   @override
   String activatedEndToEndEncryption(String username) {
@@ -523,9 +523,6 @@ class L10nIt extends L10n {
   String get devices => 'Dispositivi';
 
   @override
-  String get directChats => 'Chat dirette';
-
-  @override
   String get displaynameHasBeenChanged => 'Il nominativo è stato cambiato';
 
   @override
@@ -634,9 +631,6 @@ class L10nIt extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => 'Descrizione della chat cambiata';
-
-  @override
-  String get groupIsPublic => 'Il gruppo è pubblico';
 
   @override
   String get groups => 'Gruppi';
@@ -1145,9 +1139,6 @@ class L10nIt extends L10n {
   String get sourceCode => 'Codice sorgente';
 
   @override
-  String get spaceIsPublic => 'Lo spazio è pubblico';
-
-  @override
   String get spaceName => 'Nome dello spazio';
 
   @override
@@ -1195,9 +1186,6 @@ class L10nIt extends L10n {
 
   @override
   String get unblockDevice => 'Sblocca il dispositivo';
-
-  @override
-  String get unknownDevice => 'Dispositivo sconosciuto';
 
   @override
   String get unknownEncryptionAlgorithm =>
@@ -1592,12 +1580,6 @@ class L10nIt extends L10n {
   String get groupName => 'Nome gruppo';
 
   @override
-  String get createGroupAndInviteUsers => 'Crea un gruppo e invita gli utenti';
-
-  @override
-  String get groupCanBeFoundViaSearch => 'Il gruppo può essere cercato';
-
-  @override
   String get wrongRecoveryKey =>
       'Mi dispiace... questa non sembra essere la chiave di recupero corretta.';
 
@@ -1649,9 +1631,6 @@ class L10nIt extends L10n {
 
   @override
   String get publicSpaces => 'Spazio pubblico';
-
-  @override
-  String get addChatOrSubSpace => 'Aggiungi chat o sottospazio';
 
   @override
   String get thisDevice => 'Questo dispositivo:';
@@ -1776,11 +1755,6 @@ class L10nIt extends L10n {
   }
 
   @override
-  String goToSpace(Object space) {
-    return 'Vai allo spazio: $space';
-  }
-
-  @override
   String get markAsUnread => 'Contrassegna come non letto';
 
   @override
@@ -1837,11 +1811,11 @@ class L10nIt extends L10n {
 
   @override
   String updateAvailable(String version) {
-    return 'Update $version available';
+    return 'Aggiornamento $version disponibile';
   }
 
   @override
-  String get download => 'Download';
+  String get download => 'Scarica';
 
   @override
   String get sendCanceled => 'Invio annullato';
@@ -2265,6 +2239,16 @@ class L10nIt extends L10n {
   String get pollHasBeenEnded => 'Il sondaggio è stato concluso';
 
   @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2381,9 +2365,6 @@ class L10nIt extends L10n {
 
   @override
   String get theProcessWasCanceled => 'The process was canceled.';
-
-  @override
-  String get join => 'Unisciti';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2535,7 +2516,7 @@ class L10nIt extends L10n {
   String get unlock => 'Unlock';
 
   @override
-  String get openFile => 'Open file';
+  String get openFile => 'Apri file';
 
   @override
   String get resetAccountWarning =>
@@ -2813,4 +2794,21 @@ class L10nIt extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

@@ -254,7 +254,7 @@ void main() {
       FakeMatrixApi.currentApi!.api['POST']![joinRoute] = (_) => {
         'room_id': newRoomId,
       };
-      expect(client.getRoomById(newRoomId), isNull);
+      expect(client.getRoomById(RoomId(newRoomId)), isNull);
 
       final context = await _pumpChatPage(tester, client, newRoomId);
       expect(find.text(L10n.of(context).loadingPleaseWait), findsWidgets);

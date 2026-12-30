@@ -147,7 +147,8 @@ class MetalUtils {
 
   static Room? getRoomByIdOrAlias(BuildContext context, String idOrAlias) {
     final client = Matrix.of(context).client;
-    return client.getRoomById(idOrAlias) ?? client.getRoomByAlias(idOrAlias);
+    return client.getRoomById(RoomId(idOrAlias)) ??
+        client.getRoomByAlias(RoomAlias(idOrAlias));
   }
 
   /// The canonical router location for [room]'s chat page.
@@ -342,7 +343,7 @@ class _MentionCandidate {
       _slugKey = user.displayName == null
           ? ''
           : slugify(user.displayName!.toLowerCase()),
-      _localpartKey = user.id.localpart?.toLowerCase() ?? '';
+      _localpartKey = user.id.localpart.toLowerCase();
 
   bool isFor(User user) =>
       displayName == user.displayName && avatarUrl == user.avatarUrl;

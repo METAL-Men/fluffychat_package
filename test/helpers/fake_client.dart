@@ -63,7 +63,7 @@ class _FakeClient extends Client {
   bool get encryptionEnabled => claimsEncryption || super.encryptionEnabled;
 
   @override
-  Future<bool> userOwnsEncryptionKeys(String userId) async =>
+  Future<bool> userOwnsEncryptionKeys(UserId userId) async =>
       claimsEncryption || await super.userOwnsEncryptionKeys(userId);
 }
 
@@ -170,10 +170,10 @@ Future<Client> fakeLoggedInClient({
   );
   await client.init(
     newHomeserver: Uri.parse('https://fakeServer.notExisting'),
-    newDeviceID: 'ABCD1234',
+    newDeviceID: const DeviceId('ABCD1234'),
     newDeviceName: 'METAL Connect Test',
     newToken: '1234',
-    newUserID: fakeUserId,
+    newUserID: const UserId(fakeUserId),
     waitForFirstSync: !holdFirstSync,
   );
   // Switching the loop off does not stop a long-poll that is already in

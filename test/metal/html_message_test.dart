@@ -39,7 +39,7 @@ Future<BuildContext> _pumpHtml(
   String html, {
   bool? limitHeight,
 }) async {
-  final room = client.getRoomById(fakeRoomId)!;
+  final room = client.getRoomById(RoomId(fakeRoomId))!;
   const linkStyle = TextStyle(color: Colors.blue);
   void onOpen(_) {}
   await pumpMatrix(

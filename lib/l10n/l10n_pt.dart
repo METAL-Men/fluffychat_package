@@ -520,9 +520,6 @@ class L10nPt extends L10n {
   String get devices => 'Devices';
 
   @override
-  String get directChats => 'Direct Chats';
-
-  @override
   String get displaynameHasBeenChanged => 'Displayname has been changed';
 
   @override
@@ -631,9 +628,6 @@ class L10nPt extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => 'Chat description changed';
-
-  @override
-  String get groupIsPublic => 'Group is public';
 
   @override
   String get groups => 'Groups';
@@ -1137,9 +1131,6 @@ class L10nPt extends L10n {
   String get sourceCode => 'Source code';
 
   @override
-  String get spaceIsPublic => 'Space is public';
-
-  @override
   String get spaceName => 'Space name';
 
   @override
@@ -1187,9 +1178,6 @@ class L10nPt extends L10n {
 
   @override
   String get unblockDevice => 'Unblock Device';
-
-  @override
-  String get unknownDevice => 'Unknown device';
 
   @override
   String get unknownEncryptionAlgorithm => 'Unknown encryption algorithm';
@@ -1334,7 +1322,7 @@ class L10nPt extends L10n {
 
   @override
   String get confirmEventUnpin =>
-      'Are you sure to permanently unpin the event?';
+      'Are you sure you want to permanently unpin the event?';
 
   @override
   String get emojis => 'Emojis';
@@ -1579,12 +1567,6 @@ class L10nPt extends L10n {
   String get groupName => 'Group name';
 
   @override
-  String get createGroupAndInviteUsers => 'Create a group and invite users';
-
-  @override
-  String get groupCanBeFoundViaSearch => 'Group can be found via search';
-
-  @override
   String get wrongRecoveryKey =>
       'Sorry... this does not seem to be the correct recovery key.';
 
@@ -1633,9 +1615,6 @@ class L10nPt extends L10n {
 
   @override
   String get publicSpaces => 'Public spaces';
-
-  @override
-  String get addChatOrSubSpace => 'Add chat or sub space';
 
   @override
   String get thisDevice => 'This device:';
@@ -1756,11 +1735,6 @@ class L10nPt extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'Right now there are $count users blocked.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'Go to space: $space';
   }
 
   @override
@@ -2236,6 +2210,16 @@ class L10nPt extends L10n {
   String get pollHasBeenEnded => 'Poll has been ended';
 
   @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2351,9 +2335,6 @@ class L10nPt extends L10n {
 
   @override
   String get theProcessWasCanceled => 'The process was canceled.';
-
-  @override
-  String get join => 'Join';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2783,6 +2764,23 @@ class L10nPt extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -3262,9 +3260,6 @@ class L10nPtBr extends L10nPt {
   String get devices => 'Dispositivos';
 
   @override
-  String get directChats => 'Conversas diretas';
-
-  @override
   String get displaynameHasBeenChanged => 'O nome de exibição foi alterado';
 
   @override
@@ -3372,9 +3367,6 @@ class L10nPtBr extends L10nPt {
 
   @override
   String get chatDescriptionHasBeenChanged => 'Descrição da conversa alterada';
-
-  @override
-  String get groupIsPublic => 'O grupo é público';
 
   @override
   String get groups => 'Grupos';
@@ -3874,9 +3866,6 @@ class L10nPtBr extends L10nPt {
   String get sourceCode => 'Código-fonte';
 
   @override
-  String get spaceIsPublic => 'O espaço é público';
-
-  @override
   String get spaceName => 'Nome do espaço';
 
   @override
@@ -3924,9 +3913,6 @@ class L10nPtBr extends L10nPt {
 
   @override
   String get unblockDevice => 'Desbloquear dispositivo';
-
-  @override
-  String get unknownDevice => 'Dispositivo desconhecido';
 
   @override
   String get unknownEncryptionAlgorithm =>
@@ -4321,13 +4307,6 @@ class L10nPtBr extends L10nPt {
   String get groupName => 'Nome do grupo';
 
   @override
-  String get createGroupAndInviteUsers => 'Criar um grupo e convidar pessoas';
-
-  @override
-  String get groupCanBeFoundViaSearch =>
-      'Grupos podem ser encontrados por pesquisa';
-
-  @override
   String get wrongRecoveryKey =>
       'Desculpe... esta não parece ser a chave de recuperação correta.';
 
@@ -4376,9 +4355,6 @@ class L10nPtBr extends L10nPt {
 
   @override
   String get publicSpaces => 'Espaços públicos';
-
-  @override
-  String get addChatOrSubSpace => 'Adicionar conversa ou subespaço';
 
   @override
   String get thisDevice => 'Este dispositivo:';
@@ -4500,11 +4476,6 @@ class L10nPtBr extends L10nPt {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'Nesse momento, há $count usuários bloqueados.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'Ir ao espaço: $space';
   }
 
   @override
@@ -5526,9 +5497,6 @@ class L10nPtPt extends L10nPt {
   String get devices => 'Dispositivos';
 
   @override
-  String get directChats => 'Conversas diretas';
-
-  @override
   String get displaynameHasBeenChanged => 'Nome de exibição alterado';
 
   @override
@@ -5614,9 +5582,6 @@ class L10nPtPt extends L10nPt {
 
   @override
   String get group => 'Grupo';
-
-  @override
-  String get groupIsPublic => 'O grupo é público';
 
   @override
   String get groups => 'Grupos';
@@ -6040,9 +6005,6 @@ class L10nPtPt extends L10nPt {
   String get sourceCode => 'Código fonte';
 
   @override
-  String get spaceIsPublic => 'O espaço é público';
-
-  @override
   String get spaceName => 'Nome do espaço';
 
   @override
@@ -6090,9 +6052,6 @@ class L10nPtPt extends L10nPt {
 
   @override
   String get unblockDevice => 'Desbloquear Dispositivo';
-
-  @override
-  String get unknownDevice => 'Dispositivo desconhecido';
 
   @override
   String get unknownEncryptionAlgorithm =>

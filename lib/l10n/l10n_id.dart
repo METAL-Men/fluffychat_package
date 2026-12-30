@@ -27,7 +27,7 @@ class L10nId extends L10n {
   String get draw => 'Gambar';
 
   @override
-  String get undo => 'Batalkan';
+  String get undo => 'Urungkan';
 
   @override
   String get clear => 'Hapus';
@@ -82,7 +82,7 @@ class L10nId extends L10n {
   String get account => 'Akun';
 
   @override
-  String get accountsAndSettings => 'Accounts and settings';
+  String get accountsAndSettings => 'Akun dan pengaturan';
 
   @override
   String activatedEndToEndEncryption(String username) {
@@ -526,9 +526,6 @@ class L10nId extends L10n {
   String get devices => 'Perangkat';
 
   @override
-  String get directChats => 'Chat Langsung';
-
-  @override
   String get displaynameHasBeenChanged => 'Nama tampilan telah diubah';
 
   @override
@@ -637,9 +634,6 @@ class L10nId extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => 'Deskripsi obrolan diubah';
-
-  @override
-  String get groupIsPublic => 'Grup bersifat publik';
 
   @override
   String get groups => 'Grup';
@@ -1144,9 +1138,6 @@ class L10nId extends L10n {
   String get sourceCode => 'Kode sumber';
 
   @override
-  String get spaceIsPublic => 'Space publik';
-
-  @override
   String get spaceName => 'Nama space';
 
   @override
@@ -1194,9 +1185,6 @@ class L10nId extends L10n {
 
   @override
   String get unblockDevice => 'Hilangkan Pemblokiran Perangkat';
-
-  @override
-  String get unknownDevice => 'Perangkat tidak dikenal';
 
   @override
   String get unknownEncryptionAlgorithm => 'Algoritma enkripsi tidak dikenal';
@@ -1588,13 +1576,6 @@ class L10nId extends L10n {
   String get groupName => 'Nama grup';
 
   @override
-  String get createGroupAndInviteUsers =>
-      'Buat sebuah grup dan undang pengguna';
-
-  @override
-  String get groupCanBeFoundViaSearch => 'Grup dapat dicari melalui pencarian';
-
-  @override
   String get wrongRecoveryKey =>
       'Maaf... ini sepertinya bukan kunci pemulihan yang benar.';
 
@@ -1646,9 +1627,6 @@ class L10nId extends L10n {
 
   @override
   String get publicSpaces => 'Space publik';
-
-  @override
-  String get addChatOrSubSpace => 'Tambahkan percakapan atau subspace';
 
   @override
   String get thisDevice => 'Perangkat ini:';
@@ -1773,11 +1751,6 @@ class L10nId extends L10n {
   }
 
   @override
-  String goToSpace(Object space) {
-    return 'Pergi ke space: $space';
-  }
-
-  @override
   String get markAsUnread => 'Tandai sebagai belum dibaca';
 
   @override
@@ -1831,11 +1804,11 @@ class L10nId extends L10n {
 
   @override
   String updateAvailable(String version) {
-    return 'Update $version available';
+    return 'Pembaruan $version tersedia';
   }
 
   @override
-  String get download => 'Download';
+  String get download => 'Unduh';
 
   @override
   String get sendCanceled => 'Pengiriman dibatalkan';
@@ -2248,6 +2221,16 @@ class L10nId extends L10n {
   String get pollHasBeenEnded => 'Polling telah diakhiri';
 
   @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2363,9 +2346,6 @@ class L10nId extends L10n {
 
   @override
   String get theProcessWasCanceled => 'Proses dibatalkan.';
-
-  @override
-  String get join => 'Bergabung';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2637,7 +2617,7 @@ class L10nId extends L10n {
   String get unlockWithBiometrics => 'Buka kunci dengan autentikasi biometrik';
 
   @override
-  String get resetPin => 'Setel ulang PIN';
+  String get resetPin => 'Atur ulang PIN';
 
   @override
   String forwardCountMessages(int count) {
@@ -2755,46 +2735,64 @@ class L10nId extends L10n {
 
   @override
   String unexpectedErrorOccurded(String msg) {
-    return 'Unfortunately, an unexpected error has occurred: $msg';
+    return 'Sayangnya, telah terjadi kesalahan yang tidak terduga: $msg';
   }
 
   @override
   String incomingCallFrom(String user) {
-    return 'Incoming call from $user';
+    return 'Panggilan masuk dari $user';
   }
 
   @override
   String serverRespondedWithError(String error) {
-    return 'The server has replied with an error message: $error';
+    return 'Server telah membalas dengan pesan kesalahan: $error';
   }
 
   @override
-  String get sharedLocation => 'Shared location';
+  String get sharedLocation => 'Lokasi yang dibagikan';
 
   @override
-  String get pasteImage => 'Paste image';
+  String get pasteImage => 'Tempel gambar';
 
   @override
-  String get noImageInClipboard => 'No image in clipboard';
+  String get noImageInClipboard => 'Tidak ada gambar di papan klip';
 
   @override
-  String get doYouAlsoWantToBlock => 'Do you also want to block this user?';
+  String get doYouAlsoWantToBlock =>
+      'Apakah Anda juga ingin memblokir pengguna ini?';
 
   @override
-  String get declineAndBlock => 'Decline and block';
+  String get declineAndBlock => 'Tolak dan blokir';
 
   @override
   String senderHasInvitedYouToTheChat(String sender, String nameOrAlias) {
-    return '$sender has invited you to the chat \'$nameOrAlias\'.';
+    return '$sender telah mengundang Anda ke obrolan \'$nameOrAlias\'.';
   }
 
   @override
   String senderHasInvitedYouToTheSpace(String sender, String nameOrAlias) {
-    return '$sender has invited you to the space \'$nameOrAlias\'.';
+    return '$sender telah mengundang Anda ke space \'$nameOrAlias\'.';
   }
 
   @override
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

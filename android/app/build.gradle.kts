@@ -13,7 +13,7 @@ if (file("google-services.json").exists()) {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4") // For flutter_local_notifications // Workaround for: https://github.com/MaikuB/flutter_local_notifications/issues/2286
-    implementation("androidx.core:core-ktx:1.17.0") // For Android Auto
+    implementation("androidx.core:core-ktx:1.20.0") // For Android Auto
     // METAL: fcm_shared_isolate exposes firebase-messaging without a version
     // (its BoM is implementation-only). With AGP 9 the app's classpath must
     // resolve it, so pin the BoM firebase_core 2.32.0 uses (FirebaseSDKVersion).
@@ -24,7 +24,7 @@ dependencies {
 // Workaround for https://pub.dev/packages/unifiedpush#the-build-fails-because-of-duplicate-classes
 configurations.all {
     // Use the latest version published: https://central.sonatype.com/artifact/com.google.crypto.tink/tink-android
-    val tink = "com.google.crypto.tink:tink-android:1.23.0"
+    val tink = "com.google.crypto.tink:tink-android:1.24.0"
     // You can also use the library declaration catalog
     // val tink = libs.google.tink
     resolutionStrategy {

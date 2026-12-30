@@ -8,8 +8,10 @@ import 'package:fluffychat/config/setting_keys.dart';
 // METAL: upload status on the bubble while the file is sending.
 import 'package:fluffychat/pages/chat/events/file_send_status_indicator.dart';
 import 'package:fluffychat/utils/file_description.dart';
+import 'package:fluffychat/utils/spoiler_extension.dart';
 import 'package:fluffychat/utils/url_launcher.dart';
 import 'package:fluffychat/widgets/mxc_image.dart';
+import 'package:fluffychat/widgets/spoiler.dart';
 import 'package:flutter_linkify/flutter_linkify.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:matrix/matrix.dart';
@@ -55,6 +57,7 @@ class ImageBubble extends StatelessWidget {
     var borderRadius =
         this.borderRadius ?? BorderRadius.circular(AppConfig.borderRadius);
 
+    final isSpoiler = event.isMsc4193Spoiler;
     final fileDescription = event.fileDescription;
     final textColor = this.textColor;
 
@@ -89,7 +92,8 @@ class ImageBubble extends StatelessWidget {
               children: [
                 Hero(
                   tag: event.eventId,
-                  child: AppSettings.showThumbnailsInTimeline.value
+                  child:
+                      AppSettings.showThumbnailsInTimeline.value && !isSpoiler
                       ? MxcImage(
                           cacheKey: event.transactionId ?? event.eventId,
                           cacheName: event.room.id,
@@ -115,6 +119,7 @@ class ImageBubble extends StatelessWidget {
                           fit: fit,
                         ),
                 ),
+                if (isSpoiler) SpoilerWidget(),
                 // METAL: upload status over the image.
                 if (fileSendingStatus != null)
                   FileSendStatusIndicator(fileSendingStatus: fileSendingStatus),

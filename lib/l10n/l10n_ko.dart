@@ -502,9 +502,6 @@ class L10nKo extends L10n {
   String get devices => '기기';
 
   @override
-  String get directChats => '다이렉트 채팅';
-
-  @override
   String get displaynameHasBeenChanged => '표시 이름이 변경되었습니다';
 
   @override
@@ -611,9 +608,6 @@ class L10nKo extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => '채팅 설명 변경됨';
-
-  @override
-  String get groupIsPublic => '그룹 채팅 공개';
 
   @override
   String get groups => '그룹 채팅';
@@ -1108,9 +1102,6 @@ class L10nKo extends L10n {
   String get sourceCode => '소스 코드';
 
   @override
-  String get spaceIsPublic => '스페이스 공개';
-
-  @override
   String get spaceName => '스페이스 이름';
 
   @override
@@ -1157,9 +1148,6 @@ class L10nKo extends L10n {
 
   @override
   String get unblockDevice => '기기 차단 해제';
-
-  @override
-  String get unknownDevice => '알 수 없는 기기';
 
   @override
   String get unknownEncryptionAlgorithm => '알 수 없는 암호화 알고리즘';
@@ -1543,12 +1531,6 @@ class L10nKo extends L10n {
   String get groupName => '그룹 채팅 이름';
 
   @override
-  String get createGroupAndInviteUsers => '그룹 채팅을 생성하고 유저를 초대';
-
-  @override
-  String get groupCanBeFoundViaSearch => '검색으로 그룹 채팅을 찾을 수 있음';
-
-  @override
   String get wrongRecoveryKey => '죄송합니다... 올바른 복구키가 아닌것 같습니다.';
 
   @override
@@ -1595,9 +1577,6 @@ class L10nKo extends L10n {
 
   @override
   String get publicSpaces => '공개 스페이스들';
-
-  @override
-  String get addChatOrSubSpace => '채팅 또는 하위 스페이스 추가';
 
   @override
   String get thisDevice => '이 기기:';
@@ -1716,11 +1695,6 @@ class L10nKo extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return '$count명의 차단된 유저가 있습니다.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return '스페이스로: $space';
   }
 
   @override
@@ -2183,6 +2157,16 @@ class L10nKo extends L10n {
   String get pollHasBeenEnded => 'Poll has been ended';
 
   @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2298,9 +2282,6 @@ class L10nKo extends L10n {
 
   @override
   String get theProcessWasCanceled => 'The process was canceled.';
-
-  @override
-  String get join => 'Join';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2730,4 +2711,21 @@ class L10nKo extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

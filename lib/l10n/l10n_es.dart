@@ -36,7 +36,7 @@ class L10nEs extends L10n {
   String get eraser => 'Borrador';
 
   @override
-  String get crop => 'Cortar';
+  String get crop => 'Recortar';
 
   @override
   String get repeatPassword => 'Repite la contraseña';
@@ -517,9 +517,6 @@ class L10nEs extends L10n {
   String get devices => 'Dispositivos';
 
   @override
-  String get directChats => 'Chat directo';
-
-  @override
   String get displaynameHasBeenChanged => 'El nombre visible ha cambiado';
 
   @override
@@ -631,9 +628,6 @@ class L10nEs extends L10n {
   @override
   String get chatDescriptionHasBeenChanged =>
       'Se ha cambiado la descripción del chat';
-
-  @override
-  String get groupIsPublic => 'El grupo es público';
 
   @override
   String get groups => 'Grupos';
@@ -1144,9 +1138,6 @@ class L10nEs extends L10n {
   String get sourceCode => 'Código fuente';
 
   @override
-  String get spaceIsPublic => 'El espacio es público';
-
-  @override
   String get spaceName => 'Nombre del espacio';
 
   @override
@@ -1194,9 +1185,6 @@ class L10nEs extends L10n {
 
   @override
   String get unblockDevice => 'Desbloquear dispositivo';
-
-  @override
-  String get unknownDevice => 'Dispositivo desconocido';
 
   @override
   String get unknownEncryptionAlgorithm => 'Algoritmo de cifrado desconocido';
@@ -1344,7 +1332,7 @@ class L10nEs extends L10n {
 
   @override
   String get confirmEventUnpin =>
-      '¿Seguro que quiere desfijar permanentemente el evento?';
+      '¿Seguro que desea des fijar permanentemente el evento?';
 
   @override
   String get emojis => 'Emojis';
@@ -1591,13 +1579,6 @@ class L10nEs extends L10n {
   String get groupName => 'Nombre de grupo';
 
   @override
-  String get createGroupAndInviteUsers => 'Crear un grupo e invitar usuarios';
-
-  @override
-  String get groupCanBeFoundViaSearch =>
-      'Los grupos se pueden encontrar buscando';
-
-  @override
   String get wrongRecoveryKey =>
       'Lo siento... esta no parece ser la clave de recuperación correcta.';
 
@@ -1646,9 +1627,6 @@ class L10nEs extends L10n {
 
   @override
   String get publicSpaces => 'Espacios públicos';
-
-  @override
-  String get addChatOrSubSpace => 'Añadir chat o sub espacio';
 
   @override
   String get thisDevice => 'Este dispositivo:';
@@ -1772,11 +1750,6 @@ class L10nEs extends L10n {
   }
 
   @override
-  String goToSpace(Object space) {
-    return 'Ir al espacio: $space';
-  }
-
-  @override
   String get markAsUnread => 'Marcar no leído';
 
   @override
@@ -1833,11 +1806,11 @@ class L10nEs extends L10n {
 
   @override
   String updateAvailable(String version) {
-    return 'Update $version available';
+    return 'Actualización${version}disponible';
   }
 
   @override
-  String get download => 'Download';
+  String get download => 'Descargar';
 
   @override
   String get sendCanceled => 'Envío cancelado';
@@ -2255,6 +2228,16 @@ class L10nEs extends L10n {
   String get pollHasBeenEnded => 'La encuesta ha terminado';
 
   @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2371,9 +2354,6 @@ class L10nEs extends L10n {
 
   @override
   String get theProcessWasCanceled => 'El proceso se ha cancelado.';
-
-  @override
-  String get join => 'Unirse';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2531,278 +2511,298 @@ class L10nEs extends L10n {
 
   @override
   String get resetAccountWarning =>
-      'When you reset your account you will lose the access to your old messages forever. All your current devices need to be verified again. Please only perform this action when you have no other devices left to verify your session and you have lost your recovery key and passphrase!';
+      'Si restableces tu cuenta, perderás el acceso a tus mensajes antiguos para siempre. Todos tus dispositivos deberán verificarse de nuevo. ¡Realiza esta acción solo si ya no te queda ningún otro dispositivo con el que verificar tu sesión y has perdido tu clave de recuperación y tu frase de contraseña!';
 
   @override
   String get newPassphraseDescription =>
-      'FluffyChat uses end to end encryption. To not lose your messages, please choose a strong passphrase to secure your crypto identity and your encrypted message backup.';
+      'FluffyChat usa cifrado de extremo a extremo. Para no perder tus mensajes, elige una frase de contraseña segura que proteja tu identidad criptográfica y la copia de seguridad de tus mensajes cifrados.';
 
   @override
-  String get newPassphrase => 'New passphrase';
+  String get newPassphrase => 'Nueva frase de contraseña';
 
   @override
-  String get repeatPassphrase => 'Repeat passphrase';
+  String get repeatPassphrase => 'Repita la frase de contraseña';
 
   @override
-  String get passphrasesMatch => 'Passphrases match';
+  String get passphrasesMatch => 'Las frases de contraseña coinciden';
 
   @override
-  String get passphraseLengthRequirement => 'At least 12 characters long.';
+  String get passphraseLengthRequirement =>
+      'Debe tener al menos 12 caracteres.';
 
   @override
   String get passphraseUpperAndLowerCaseRequirement =>
-      'Contains uppercase and lowercase characters.';
+      'Contiene mayúsculas y minúsculas.';
 
   @override
   String get passphraseSpecialCharactersRequirement =>
-      'Contains special characters.';
+      'Contiene caracteres especiales.';
 
   @override
-  String get passphraseNumberRequirement => 'Contains one numbers.';
+  String get passphraseNumberRequirement => 'Contiene al menos un número.';
 
   @override
   String get storeRecoveryKeyDescription =>
-      'Please note down your recovery key to be able to restore your encrypted messages and your crypto identity on.';
+      'Por favor, apunta tu clave de recuperación para poder restaurar tus mensajes cifrados y tu identidad criptográfica.';
 
   @override
-  String get saveAsFile => 'Save as file';
+  String get saveAsFile => 'Guardar como archivo';
 
   @override
-  String get youAreReadyToStart => 'You are ready to start!';
+  String get youAreReadyToStart => '¡Estás listo para comenzar!';
 
   @override
-  String get noUserKeyFound => 'No user key found';
+  String get noUserKeyFound => 'No se ha encontrado ninguna clave de usuario';
 
   @override
   String knownSince(String date) {
-    return 'Known since: $date';
+    return 'Visto por primera vez: $date';
   }
 
   @override
-  String get unsignedDevice => 'Unsigned device';
+  String get unsignedDevice => 'Dispositivo no firmado';
 
   @override
-  String get signedDevice => 'Signed device';
+  String get signedDevice => 'Dispositivo firmado';
 
   @override
-  String get noCurve25519KeyFound => 'No curve25519 key found';
+  String get noCurve25519KeyFound =>
+      'No se ha encontrado ninguna clave curve25519';
 
   @override
-  String get messageNotDecryptable => 'Message not decryptable';
+  String get messageNotDecryptable => 'No se puede descifrar el mensaje';
 
   @override
-  String get today => 'Today';
+  String get today => 'Hoy';
 
   @override
-  String get sending => 'Sending';
+  String get sending => 'Enviando';
 
   @override
-  String get generatingThumbnail => 'Generating thumbnail';
+  String get generatingThumbnail => 'Generando miniatura';
 
   @override
-  String get encrypting => 'Encrypting';
+  String get encrypting => 'Cifrando';
 
   @override
-  String get uploading => 'Uploading';
+  String get uploading => 'Subiendo';
 
   @override
-  String get edited => '(edited)';
+  String get edited => '(editado)';
 
   @override
-  String get couldNotBeSent => 'Could not be sent';
+  String get couldNotBeSent => 'No se ha podido enviar';
 
   @override
-  String get yesterday => 'Yesterday';
+  String get yesterday => 'Ayer';
 
   @override
-  String get resetRecoveryKey => 'Reset recovery key';
+  String get resetRecoveryKey => 'Restablecer clave de recuperación';
 
   @override
   String get pleaseEnter6Digits =>
-      'Please enter 6 digits to enable the app lock.';
+      'Por favor, introduce 6 dígitos para activar el bloqueo de la app.';
 
   @override
-  String get disableAppLock => 'Disable app lock';
+  String get disableAppLock => 'Desactivar bloqueo de la app';
 
   @override
   String get disableAppLockAreYouSure =>
-      'Are you sure you want to disable the app lock?';
+      '¿Seguro que quieres desactivar el bloqueo de la app?';
 
   @override
-  String get enableBiometrics => 'Enable biometric authentication';
+  String get enableBiometrics => 'Activar autenticación biométrica';
 
   @override
-  String get disableBiometrics => 'Disable biometric authentication';
+  String get disableBiometrics => 'Desactivar autenticación biométrica';
 
   @override
   String get biometricsDescription =>
-      'With biometric authentication you can unlock the app with your face or your fingerprint. The capabilities depend on your device.';
+      'Con la autenticación biométrica puedes desbloquear la app con tu cara o tu huella dactilar. Las opciones disponibles dependen de tu dispositivo.';
 
   @override
-  String get useAppLock => 'Use app lock';
+  String get useAppLock => 'Usar bloqueo de la app';
 
   @override
-  String get unlockWithBiometrics => 'Unlock with biometric authentication';
+  String get unlockWithBiometrics => 'Desbloquear con autenticación biométrica';
 
   @override
-  String get resetPin => 'Reset pin';
+  String get resetPin => 'Restablecer PIN';
 
   @override
   String forwardCountMessages(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count messages',
-      one: 'one message',
+      other: '$count mensajes',
+      one: 'un mensaje',
     );
-    return 'Forward $_temp0?';
+    return '¿Reenviar $_temp0?';
   }
 
   @override
-  String get loadingMessages => 'Loading messages...';
+  String get loadingMessages => 'Cargando mensajes...';
 
   @override
   String get buildDoesNotSupportFirebase =>
-      'This build does not support firebase cloud messaging.';
+      'Esta compilación no admite Firebase Cloud Messaging.';
 
   @override
   String get unableToRegisterDeviceForFirebase =>
-      'Unable to register device for firebase cloud messaging.';
+      'No se ha podido registrar el dispositivo en Firebase Cloud Messaging.';
 
   @override
-  String get unifiedPushDistributors => 'Unified Push distributors:';
+  String get unifiedPushDistributors => 'Distribuidores de UnifiedPush:';
 
   @override
-  String get doubleTapToReact => 'Double-tap to react';
+  String get doubleTapToReact => 'Toca dos veces para reaccionar';
 
   @override
   String get doubleTapToReactDescription =>
-      'Double-tap a message to react instead of selecting text';
+      'Toca dos veces un mensaje para reaccionar en lugar de seleccionar texto';
 
   @override
-  String get doubleTapReaction => 'Double-tap reaction';
+  String get doubleTapReaction => 'Reacción con doble toque';
 
   @override
-  String get shareCrashReports => 'Share crash reports';
+  String get shareCrashReports => 'Compartir informes de fallos';
 
   @override
   String get shareCrashReportsDescription =>
-      'Automatically share crash reports with the developers?';
+      '¿Compartir automáticamente los informes de fallos con los desarrolladores?';
 
   @override
   String countActiveCallMembers(int count) {
-    return '$count active call members';
+    return '$count participantes activos en la llamada';
   }
 
   @override
-  String get enterCall => 'Enter call';
+  String get enterCall => 'Unirse a la llamada';
 
   @override
   String get videoCallsBetaWarning =>
-      'Video calls are a beta feature. There might be bugs or unexpected behavior. We would be happy to hear about your feedback.';
+      'Las videollamadas son una función en fase beta. Puede haber errores o comportamientos inesperados. Nos encantaría conocer tu opinión.';
 
   @override
-  String get noDevicesFound => 'No devices found';
+  String get noDevicesFound => 'No se han encontrado dispositivos';
 
   @override
-  String get incomingCall => 'Incoming call';
+  String get incomingCall => 'Llamada entrante';
 
   @override
-  String get videoCall => 'Video call';
+  String get videoCall => 'Videollamada';
 
   @override
-  String get voiceCall => 'Voice call';
+  String get voiceCall => 'Llamada de voz';
 
   @override
-  String get missedCall => 'Missed call';
+  String get missedCall => 'Llamada perdida';
 
   @override
-  String get callBack => 'Call back';
+  String get callBack => 'Devolver la llamada';
 
   @override
-  String get hangUp => 'Hang up';
+  String get hangUp => 'Colgar';
 
   @override
-  String get waitingForParticipant => 'Waiting for participant...';
+  String get waitingForParticipant => 'Esperando al participante...';
 
   @override
-  String get decline => 'Decline';
+  String get decline => 'Rechazar';
 
   @override
-  String get startCall => 'Start call';
+  String get startCall => 'Iniciar llamada';
 
   @override
-  String get selectCamera => 'Select camera';
+  String get selectCamera => 'Seleccionar cámara';
 
   @override
-  String get selectMicrophone => 'Select microphone';
+  String get selectMicrophone => 'Seleccionar micrófono';
 
   @override
-  String get selectSpeaker => 'Select speaker';
+  String get selectSpeaker => 'Seleccionar altavoz';
 
   @override
-  String get toggleMicrophone => 'Toggle microphone';
+  String get toggleMicrophone => 'Activar/desactivar micrófono';
 
   @override
-  String get toggleCamera => 'Toggle camera';
+  String get toggleCamera => 'Activar/desactivar camara';
 
   @override
-  String get startScreensharing => 'Start screensharing';
+  String get startScreensharing => 'Compartir pantalla';
 
   @override
-  String get stopScreensharing => 'Stop screensharing';
+  String get stopScreensharing => 'Dejar de compartir pantalla';
 
   @override
-  String get raiseHand => 'Raise hand';
+  String get raiseHand => 'Levantar la mano';
 
   @override
-  String get stopRaiseHand => 'Stop raise hand';
+  String get stopRaiseHand => 'Bajar la mano';
 
   @override
-  String get preferSpeaker => 'Prefer speaker';
+  String get preferSpeaker => 'Priorizar a quien habla';
 
   @override
   String unexpectedErrorOccurded(String msg) {
-    return 'Unfortunately, an unexpected error has occurred: $msg';
+    return 'Lo sentimos, se ha producido un error inesperado: $msg';
   }
 
   @override
   String incomingCallFrom(String user) {
-    return 'Incoming call from $user';
+    return 'Llamada entrante de $user';
   }
 
   @override
   String serverRespondedWithError(String error) {
-    return 'The server has replied with an error message: $error';
+    return 'El servidor ha respondido con un error: $error';
   }
 
   @override
-  String get sharedLocation => 'Shared location';
+  String get sharedLocation => 'Ubicación compartida';
 
   @override
-  String get pasteImage => 'Paste image';
+  String get pasteImage => 'Pegar imagen';
 
   @override
-  String get noImageInClipboard => 'No image in clipboard';
+  String get noImageInClipboard => 'No hay imágenes en el portapapeles';
 
   @override
-  String get doYouAlsoWantToBlock => 'Do you also want to block this user?';
+  String get doYouAlsoWantToBlock =>
+      '¿También quieres bloquear a este usuario?';
 
   @override
-  String get declineAndBlock => 'Decline and block';
+  String get declineAndBlock => 'Rechazar y bloquear';
 
   @override
   String senderHasInvitedYouToTheChat(String sender, String nameOrAlias) {
-    return '$sender has invited you to the chat \'$nameOrAlias\'.';
+    return '$sender te ha invitado al chat \'$nameOrAlias\'.';
   }
 
   @override
   String senderHasInvitedYouToTheSpace(String sender, String nameOrAlias) {
-    return '$sender has invited you to the space \'$nameOrAlias\'.';
+    return '$sender te ha invitado al espacio \'$nameOrAlias\'.';
   }
 
   @override
   String senderMessage(String sender, String message) {
-    return '$sender: $message';
+    return '$sender:$message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

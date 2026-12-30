@@ -515,9 +515,6 @@ class L10nPl extends L10n {
   String get devices => 'Urządzenia';
 
   @override
-  String get directChats => 'Czaty bezpośrednie';
-
-  @override
   String get displaynameHasBeenChanged => 'Nazwa wyświetlana została zmieniona';
 
   @override
@@ -626,9 +623,6 @@ class L10nPl extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => 'Zmieniono opis czatu';
-
-  @override
-  String get groupIsPublic => 'Grupa jest publiczna';
 
   @override
   String get groups => 'Grupy';
@@ -1134,9 +1128,6 @@ class L10nPl extends L10n {
   String get sourceCode => 'Kod żródłowy';
 
   @override
-  String get spaceIsPublic => 'Ustaw jako publiczną';
-
-  @override
   String get spaceName => 'Nazwa przestrzeni';
 
   @override
@@ -1184,9 +1175,6 @@ class L10nPl extends L10n {
 
   @override
   String get unblockDevice => 'Odblokuj urządzenie';
-
-  @override
-  String get unknownDevice => 'Nieznane urządzenie';
 
   @override
   String get unknownEncryptionAlgorithm => 'Nieznany algorytm szyfrowania';
@@ -1582,13 +1570,6 @@ class L10nPl extends L10n {
   String get groupName => 'Nazwa grupy';
 
   @override
-  String get createGroupAndInviteUsers => 'Utwórz grupę i zaproś użytkowników';
-
-  @override
-  String get groupCanBeFoundViaSearch =>
-      'Grupa może być znaleziona poprzez wyszukiwanie';
-
-  @override
   String get wrongRecoveryKey =>
       'Niestety to nie wygląda na poprawny klucz odzyskiwania.';
 
@@ -1638,9 +1619,6 @@ class L10nPl extends L10n {
 
   @override
   String get publicSpaces => 'Przestrzenie publiczne';
-
-  @override
-  String get addChatOrSubSpace => 'Dodaj czat lub podprzestrzeń';
 
   @override
   String get thisDevice => 'To urządzenie:';
@@ -1763,11 +1741,6 @@ class L10nPl extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'Obecnie jest $count zablokowanych użytkowników.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'Przejdź do przestrzeni $space';
   }
 
   @override
@@ -2249,6 +2222,16 @@ class L10nPl extends L10n {
   String get pollHasBeenEnded => 'Ankieta została zakończona';
 
   @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2369,9 +2352,6 @@ class L10nPl extends L10n {
 
   @override
   String get theProcessWasCanceled => 'Proces został anulowany.';
-
-  @override
-  String get join => 'Dołącz';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2803,4 +2783,21 @@ class L10nPl extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

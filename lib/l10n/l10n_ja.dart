@@ -503,9 +503,6 @@ class L10nJa extends L10n {
   String get devices => 'デバイス';
 
   @override
-  String get directChats => 'ダイレクトチャット';
-
-  @override
   String get displaynameHasBeenChanged => '表示名が変更されました';
 
   @override
@@ -612,9 +609,6 @@ class L10nJa extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => 'チャットの説明が変更された';
-
-  @override
-  String get groupIsPublic => 'グループは公開されています';
 
   @override
   String get groups => 'グループ';
@@ -1110,9 +1104,6 @@ class L10nJa extends L10n {
   String get sourceCode => 'ソースコード';
 
   @override
-  String get spaceIsPublic => 'スペースは公開されています';
-
-  @override
   String get spaceName => 'スペース名';
 
   @override
@@ -1159,9 +1150,6 @@ class L10nJa extends L10n {
 
   @override
   String get unblockDevice => 'デバイスをブロック解除する';
-
-  @override
-  String get unknownDevice => '未知デバイス';
 
   @override
   String get unknownEncryptionAlgorithm => '未知の暗号化アルゴリズム';
@@ -1544,12 +1532,6 @@ class L10nJa extends L10n {
   String get groupName => 'グループ名';
 
   @override
-  String get createGroupAndInviteUsers => 'グループを作成してユーザーを招待する';
-
-  @override
-  String get groupCanBeFoundViaSearch => 'グループは検索で見つけることができます';
-
-  @override
   String get wrongRecoveryKey => '申し訳ありません。これは正しい回復キーではないようです。';
 
   @override
@@ -1596,9 +1578,6 @@ class L10nJa extends L10n {
 
   @override
   String get publicSpaces => 'Public spaces';
-
-  @override
-  String get addChatOrSubSpace => 'Add chat or sub space';
 
   @override
   String get thisDevice => 'This device:';
@@ -1719,11 +1698,6 @@ class L10nJa extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'Right now there are $count users blocked.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'Go to space: $space';
   }
 
   @override
@@ -2193,6 +2167,16 @@ class L10nJa extends L10n {
   String get pollHasBeenEnded => 'Poll has been ended';
 
   @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2308,9 +2292,6 @@ class L10nJa extends L10n {
 
   @override
   String get theProcessWasCanceled => '処理はキャンセルされました。';
-
-  @override
-  String get join => '参加';
 
   @override
   String get searchOrEnterHomeserverAddress => 'ホームサーバーのアドレスを検索、または入力する';
@@ -2739,4 +2720,21 @@ class L10nJa extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

@@ -521,9 +521,6 @@ class L10nBe extends L10n {
   String get devices => 'Прылады';
 
   @override
-  String get directChats => 'Асобныя чаты';
-
-  @override
   String get displaynameHasBeenChanged => 'Адлюстроўваемае імя было зменена';
 
   @override
@@ -631,9 +628,6 @@ class L10nBe extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => 'Апісанне чату зменена';
-
-  @override
-  String get groupIsPublic => 'Група публічная';
 
   @override
   String get groups => 'Групы';
@@ -1141,9 +1135,6 @@ class L10nBe extends L10n {
   String get sourceCode => 'Зыходны код';
 
   @override
-  String get spaceIsPublic => 'Прастора публічна';
-
-  @override
   String get spaceName => 'Назва прасторы';
 
   @override
@@ -1192,9 +1183,6 @@ class L10nBe extends L10n {
 
   @override
   String get unblockDevice => 'Разблакіраваць прыладу';
-
-  @override
-  String get unknownDevice => 'Невядомая прылада';
 
   @override
   String get unknownEncryptionAlgorithm => 'Невядомы алгарытм шыфравання';
@@ -1583,13 +1571,6 @@ class L10nBe extends L10n {
   String get groupName => 'Назва групы';
 
   @override
-  String get createGroupAndInviteUsers =>
-      'Стварыць групу і запрасіць карыстальнікаў';
-
-  @override
-  String get groupCanBeFoundViaSearch => 'Група можа быць знойдзена праз пошук';
-
-  @override
   String get wrongRecoveryKey =>
       'Прабачце... гэта не выглядае як ключ аднаўлення.';
 
@@ -1641,9 +1622,6 @@ class L10nBe extends L10n {
 
   @override
   String get publicSpaces => 'Публічныя прасторы';
-
-  @override
-  String get addChatOrSubSpace => 'Дадаць чат ці пад-прастору';
 
   @override
   String get thisDevice => 'Гэта прылада:';
@@ -1764,11 +1742,6 @@ class L10nBe extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'На гэты момант, $count карыстальнікаў заблакіравана.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'Перайсці да прасторы: $space';
   }
 
   @override
@@ -2242,6 +2215,16 @@ class L10nBe extends L10n {
   String get pollHasBeenEnded => 'Апытанне было скончана';
 
   @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2357,9 +2340,6 @@ class L10nBe extends L10n {
 
   @override
   String get theProcessWasCanceled => 'Працэс быў скасаваны.';
-
-  @override
-  String get join => 'Далучыцца';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2791,4 +2771,21 @@ class L10nBe extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

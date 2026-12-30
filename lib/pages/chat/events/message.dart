@@ -42,7 +42,7 @@ class Message extends StatelessWidget {
   final void Function() onSwipe;
   final void Function() onMention;
   final void Function() onEdit;
-  final void Function(String eventId)? enterThread;
+  final void Function(EventId eventId)? enterThread;
   final bool longPressSelect;
   final bool selected;
   final bool singleSelected;
@@ -478,7 +478,9 @@ class Message extends StatelessWidget {
                                                           eventId:
                                                               event
                                                                   .inReplyToEventId() ??
-                                                              '\$fake_event_id',
+                                                              EventId(
+                                                                '\$fake_event_id',
+                                                              ),
                                                           content: {
                                                             'msgtype': 'm.text',
                                                             'body': '...',
@@ -703,124 +705,125 @@ class Message extends StatelessWidget {
                                                     context,
                                                   ).customReaction,
                                                   onPressed: () async {
-                                                    final emoji = await showAdaptiveBottomSheet<String>(
-                                                      context: context,
-                                                      builder: (context) => Scaffold(
-                                                        appBar: AppBar(
-                                                          title: Text(
-                                                            L10n.of(
-                                                              context,
-                                                            ).customReaction,
-                                                          ),
-                                                          leading: CloseButton(
-                                                            onPressed: () =>
-                                                                Navigator.of(
+                                                    final emoji =
+                                                        await showAdaptiveBottomSheet<
+                                                          ({
+                                                            String key,
+                                                            String? shortcode,
+                                                          })
+                                                        >(
+                                                          context: context,
+                                                          builder: (context) => Scaffold(
+                                                            appBar: AppBar(
+                                                              title: Text(
+                                                                L10n.of(
                                                                   context,
-                                                                ).pop(null),
-                                                          ),
-                                                        ),
-                                                        body: SizedBox(
-                                                          height:
-                                                              double.infinity,
-                                                          child: DefaultTabController(
-                                                            length: 2,
-                                                            child: Column(
-                                                              children: [
-                                                                TabBar(
-                                                                  tabs: [
-                                                                    Tab(
-                                                                      text: L10n.of(
-                                                                        context,
-                                                                      ).emojis,
+                                                                ).customReaction,
+                                                              ),
+                                                              leading: CloseButton(
+                                                                onPressed: () =>
+                                                                    Navigator.of(
+                                                                      context,
+                                                                    ).pop(null),
+                                                              ),
+                                                            ),
+                                                            body: SizedBox(
+                                                              height: double
+                                                                  .infinity,
+                                                              child: DefaultTabController(
+                                                                length: 2,
+                                                                child: Column(
+                                                                  children: [
+                                                                    TabBar(
+                                                                      tabs: [
+                                                                        Tab(
+                                                                          text: L10n.of(
+                                                                            context,
+                                                                          ).emojis,
+                                                                        ),
+                                                                        Tab(
+                                                                          text: L10n.of(
+                                                                            context,
+                                                                          ).stickers,
+                                                                        ),
+                                                                      ],
                                                                     ),
-                                                                    Tab(
-                                                                      text: L10n.of(
-                                                                        context,
-                                                                      ).stickers,
+                                                                    Expanded(
+                                                                      child: TabBarView(
+                                                                        children: [
+                                                                          EmojiPicker(
+                                                                            onEmojiSelected:
+                                                                                (
+                                                                                  _,
+                                                                                  emoji,
+                                                                                ) =>
+                                                                                    Navigator.of(
+                                                                                      context,
+                                                                                    ).pop((
+                                                                                      key: emoji.emoji,
+                                                                                      shortcode: null,
+                                                                                    )),
+                                                                            config: Config(
+                                                                              locale: Localizations.localeOf(
+                                                                                context,
+                                                                              ),
+                                                                              emojiViewConfig: const EmojiViewConfig(
+                                                                                backgroundColor: Colors.transparent,
+                                                                              ),
+                                                                              bottomActionBarConfig: const BottomActionBarConfig(
+                                                                                enabled: false,
+                                                                              ),
+                                                                              categoryViewConfig: CategoryViewConfig(
+                                                                                initCategory: Category.SMILEYS,
+                                                                                backspaceColor: theme.colorScheme.primary,
+                                                                                iconColor: theme.colorScheme.primary.withAlpha(
+                                                                                  128,
+                                                                                ),
+                                                                                iconColorSelected: theme.colorScheme.primary,
+                                                                                indicatorColor: theme.colorScheme.primary,
+                                                                                backgroundColor: theme.colorScheme.surface,
+                                                                              ),
+                                                                              skinToneConfig: SkinToneConfig(
+                                                                                dialogBackgroundColor: Color.lerp(
+                                                                                  theme.colorScheme.surface,
+                                                                                  theme.colorScheme.primaryContainer,
+                                                                                  0.75,
+                                                                                )!,
+                                                                                indicatorColor: theme.colorScheme.onSurface,
+                                                                              ),
+                                                                            ),
+                                                                          ),
+                                                                          StickerPickerDialog(
+                                                                            room:
+                                                                                event.room,
+                                                                            usage:
+                                                                                ImagePackUsage.emoticon,
+                                                                            onSelected:
+                                                                                (
+                                                                                  sticker,
+                                                                                  shortcode,
+                                                                                ) =>
+                                                                                    Navigator.of(
+                                                                                      context,
+                                                                                    ).pop((
+                                                                                      key: sticker.url.toString(),
+                                                                                      shortcode: ':$shortcode:',
+                                                                                    )),
+                                                                          ),
+                                                                        ],
+                                                                      ),
                                                                     ),
                                                                   ],
                                                                 ),
-                                                                Expanded(
-                                                                  child: TabBarView(
-                                                                    children: [
-                                                                      EmojiPicker(
-                                                                        onEmojiSelected:
-                                                                            (
-                                                                              _,
-                                                                              emoji,
-                                                                            ) =>
-                                                                                Navigator.of(
-                                                                                  context,
-                                                                                ).pop(
-                                                                                  emoji.emoji,
-                                                                                ),
-                                                                        config: Config(
-                                                                          locale: Localizations.localeOf(
-                                                                            context,
-                                                                          ),
-                                                                          emojiViewConfig: const EmojiViewConfig(
-                                                                            backgroundColor:
-                                                                                Colors.transparent,
-                                                                          ),
-                                                                          bottomActionBarConfig: const BottomActionBarConfig(
-                                                                            enabled:
-                                                                                false,
-                                                                          ),
-                                                                          categoryViewConfig: CategoryViewConfig(
-                                                                            initCategory:
-                                                                                Category.SMILEYS,
-                                                                            backspaceColor:
-                                                                                theme.colorScheme.primary,
-                                                                            iconColor: theme.colorScheme.primary.withAlpha(
-                                                                              128,
-                                                                            ),
-                                                                            iconColorSelected:
-                                                                                theme.colorScheme.primary,
-                                                                            indicatorColor:
-                                                                                theme.colorScheme.primary,
-                                                                            backgroundColor:
-                                                                                theme.colorScheme.surface,
-                                                                          ),
-                                                                          skinToneConfig: SkinToneConfig(
-                                                                            dialogBackgroundColor: Color.lerp(
-                                                                              theme.colorScheme.surface,
-                                                                              theme.colorScheme.primaryContainer,
-                                                                              0.75,
-                                                                            )!,
-                                                                            indicatorColor:
-                                                                                theme.colorScheme.onSurface,
-                                                                          ),
-                                                                        ),
-                                                                      ),
-                                                                      StickerPickerDialog(
-                                                                        room: event
-                                                                            .room,
-                                                                        usage: ImagePackUsage
-                                                                            .emoticon,
-                                                                        onSelected:
-                                                                            (
-                                                                              sticker,
-                                                                            ) =>
-                                                                                Navigator.of(
-                                                                                  context,
-                                                                                ).pop(
-                                                                                  sticker.url.toString(),
-                                                                                ),
-                                                                      ),
-                                                                    ],
-                                                                  ),
-                                                                ),
-                                                              ],
+                                                              ),
                                                             ),
                                                           ),
-                                                        ),
-                                                      ),
-                                                    );
+                                                        );
                                                     if (emoji == null) {
                                                       return;
                                                     }
                                                     if (sentReactions.contains(
-                                                      emoji,
+                                                      emoji.key,
                                                     )) {
                                                       return;
                                                     }
@@ -829,7 +832,9 @@ class Message extends StatelessWidget {
                                                     await event.room
                                                         .sendReaction(
                                                           event.eventId,
-                                                          emoji,
+                                                          emoji.key,
+                                                          shortcode:
+                                                              emoji.shortcode,
                                                         );
                                                   },
                                                 ),
@@ -1017,6 +1022,7 @@ class __AnimateInState extends State<_AnimateIn> {
     if (!widget.animateIn) return widget.child;
     if (!_animationFinished) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
         setState(() {
           _animationFinished = true;
         });

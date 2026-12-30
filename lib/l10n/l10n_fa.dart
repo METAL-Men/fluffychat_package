@@ -508,9 +508,6 @@ class L10nFa extends L10n {
   String get devices => 'دستگاه‌ها';
 
   @override
-  String get directChats => 'چت های مستقیم';
-
-  @override
   String get displaynameHasBeenChanged => 'نام نمایشی تغییر کرد';
 
   @override
@@ -619,9 +616,6 @@ class L10nFa extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => 'توضیحات چت تغییر کرد';
-
-  @override
-  String get groupIsPublic => 'گروه عمومی است';
 
   @override
   String get groups => 'گروه‌ها';
@@ -1124,9 +1118,6 @@ class L10nFa extends L10n {
   String get sourceCode => 'کد منبع';
 
   @override
-  String get spaceIsPublic => 'فضا عمومی است';
-
-  @override
   String get spaceName => 'نام فضا';
 
   @override
@@ -1174,9 +1165,6 @@ class L10nFa extends L10n {
 
   @override
   String get unblockDevice => 'باز کردن دستگاه';
-
-  @override
-  String get unknownDevice => 'دستگاه ناشناس';
 
   @override
   String get unknownEncryptionAlgorithm => 'الگوریتم رمزنگاری ناشناخته';
@@ -1566,12 +1554,6 @@ class L10nFa extends L10n {
   String get groupName => 'نام گروه';
 
   @override
-  String get createGroupAndInviteUsers => 'ساختن گروه و دعوت کاربران';
-
-  @override
-  String get groupCanBeFoundViaSearch => 'گروه با جستجو قابل یافتن است';
-
-  @override
   String get wrongRecoveryKey =>
       'متأسفیم... به نظر میرسد این کلید بازیابی درست نباشد.';
 
@@ -1621,9 +1603,6 @@ class L10nFa extends L10n {
 
   @override
   String get publicSpaces => 'فضاهای عمومی';
-
-  @override
-  String get addChatOrSubSpace => 'افزودن چت یا زیرفضا';
 
   @override
   String get thisDevice => 'این دستگاه:';
@@ -1744,11 +1723,6 @@ class L10nFa extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'اکنون $count کاربر مسدود شده‌اند.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'رفتن به فضا: $space';
   }
 
   @override
@@ -2220,6 +2194,16 @@ class L10nFa extends L10n {
   String get pollHasBeenEnded => 'این نظرسنجی پایان یافته است';
 
   @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
+
+  @override
   String countVotes(int count) {
     return '$count رای دیگر';
   }
@@ -2323,9 +2307,6 @@ class L10nFa extends L10n {
 
   @override
   String get theProcessWasCanceled => 'فرآیند لغو شد.';
-
-  @override
-  String get join => 'عضویت';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2755,4 +2736,21 @@ class L10nFa extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

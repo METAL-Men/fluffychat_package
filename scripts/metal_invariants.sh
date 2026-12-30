@@ -79,7 +79,9 @@ check_code_has() {
   else fail "$1" "'$3' not found in $2"; fi
 }
 
-BP=lib/utils/background_push.dart
+BP=lib/utils/notifications/background_push.dart
+FCM=lib/utils/notifications/fcm.dart
+PH=lib/utils/notifications/push_helper.dart
 SK=lib/config/setting_keys.dart
 AC=lib/config/app_config.dart
 
@@ -89,8 +91,12 @@ check_has "CFG-3 data_message key" "$BP" "'data_message':"
 check_has "CFG-3 pusher format from setting" "$BP" "AppSettings.pushNotificationsPusherFormat.value"
 
 # CFG-4: Firebase push switched on
-check_has "CFG-4 FcmSharedIsolate imported" "$BP" "import 'package:fcm_shared_isolate/fcm_shared_isolate.dart';"
-check_has "CFG-4 firebaseEnabled = true" "$BP" "firebaseEnabled = true;"
+# (since 2.12.1 upstream swaps lib/utils/notifications/fcm.dart, a stub without
+# Google services, for scripts/firebase/fcm.dart; METAL commits the real one)
+check_has "CFG-4 FcmSharedIsolate exported" "$FCM" "export 'package:fcm_shared_isolate/fcm_shared_isolate.dart';"
+check_has "CFG-4 fcmEnabled = true" "$FCM" "const fcmEnabled = true;"
+check_has "CFG-4 background_push uses fcm.dart" "$BP" "import 'package:fluffychat/utils/notifications/fcm.dart';"
+check_has "CFG-4 firebaseEnabled = fcmEnabled" "$BP" "bool firebaseEnabled = fcmEnabled;"
 if [ ! -f "$BP" ]; then fail "CFG-4 no GOOGLE_SERVICES markers" "missing file $BP"
 elif tr -d '\r' < "$BP" | grep -qF "<GOOGLE_SERVICES>"; then
   fail "CFG-4 no GOOGLE_SERVICES markers" "marker found in $BP"
@@ -144,11 +150,11 @@ check_absent "LIST-5 showUpdateSnackBar" "showUpdateSnackBar" "$CHATLIST"
 check_absent "LIST-6 unverified-devices-warning" "oneOfYourDevicesIsNotVerified" "$CHATLIST"
 check_absent "LIST-6 unverified-devices-check" "deviceKeys.values" "$CHATLIST"
 
-# LIST-3: the chat list row and the space view use METAL's UnreadBubble. Since
+# LIST-3: the chat list row and the space view's row use METAL's UnreadBubble. Since
 # one-layer batch B that is the fork file itself, so both import it by package
 # path, and the file must still be METAL's (one size, onSurface dot).
 UB=lib/pages/chat_list/unread_bubble.dart
-for f in lib/pages/chat_list/chat_list_item.dart lib/pages/chat_list/space_view.dart; do
+for f in lib/pages/chat_list/chat_list_item.dart lib/pages/chat_list/space_list_item.dart; do
   check_code_has "LIST-3 unread_bubble import in $(basename "$f")" "$f" \
     "import 'package:fluffychat/pages/chat_list/unread_bubble.dart';"
 done
@@ -164,6 +170,18 @@ check_has "canEncrypt = false" "$AC" "canEncrypt = false"
 # encrypted only if it is on.
 check_code_has "CHAT-11 Encryption menu entry behind canEncrypt"   lib/widgets/chat_settings_popup_menu.dart "if (AppConfig.canEncrypt)"
 check_code_has "CHAT-25 DM from the member dialog follows canEncrypt"   lib/widgets/adaptive_dialogs/user_dialog.dart "enableEncryption: AppConfig.canEncrypt,"
+
+# Members cannot create spaces (AppConfig.canCreateNewSpace): every way to
+# /rooms/newspace must be behind the switch within the 16 lines above it. The
+# route itself is closed by the app (AppConfig.restrictedPaths).
+check_code_has "SPACE-1 canCreateNewSpace = false" "$AC" "static bool canCreateNewSpace = false;"
+check_code_has "SPACE-1 newspace is a restricted path" "$AC" "restrictedPaths = <String>['newspace'];"
+bad=$(grep -rnF "/rooms/newspace" lib --include=*.dart | tr -d '\r' | while IFS=: read -r f n _; do
+    s=$((n - 16)); [ "$s" -lt 1 ] && s=1
+    sed -n "${s},${n}p" "$f" | tr -d '\r' | grep -q 'AppConfig.canCreateNewSpace' || echo "$f:$n"
+  done || true)
+if [ -z "$bad" ]; then ok "SPACE-1 every link to newspace is behind canCreateNewSpace"
+else fail "SPACE-1 every link to newspace is behind canCreateNewSpace" "$bad"; fi
 
 # Post-login route: with encryption off, no login path may go to /backup
 # (the "Set up chat backup" screen). Every one goes through
@@ -192,23 +210,23 @@ $bad"; fi
 # Calls are off: a ring-type RTC push must go through the METAL gate before
 # it can reach callkit, or Accept crashes once the app manifest removes the
 # call permissions (startForeground phoneCall type, Android 14+).
-check_code_has "CALLS-1 push_helper imports the incoming-call gate" lib/utils/push_helper.dart "import 'package:fluffychat/metal/utils/incoming_call_gate.dart';"
-check_code_has "CALLS-1 push_helper gates the ring on metalShouldShowIncomingCall" lib/utils/push_helper.dart "if (metalShouldShowIncomingCall("
-check_code_has "CALLS-1 push_helper asks metalCallsAvailable" lib/utils/push_helper.dart "callsAvailable: await metalCallsAvailable(client),"
+check_code_has "CALLS-1 push_helper imports the incoming-call gate" "$PH" "import 'package:fluffychat/metal/utils/incoming_call_gate.dart';"
+check_code_has "CALLS-1 push_helper gates the ring on metalShouldShowIncomingCall" "$PH" "if (metalShouldShowIncomingCall("
+check_code_has "CALLS-1 push_helper asks metalCallsAvailable" "$PH" "callsAvailable: await metalCallsAvailable(client),"
 
 check_code_has "CALLS-2 switch ships off (flip only with the app manifest call permissions)" lib/metal/utils/incoming_call_gate.dart "const bool kMetalCallsPermissionsPresent = false;"
 check_code_has "CALLS-2 gate ANDs the switch" lib/metal/utils/incoming_call_gate.dart "if (!permissionsPresent) return false;"
 check_code_has "CALLS-2 call button uses the gate" lib/pages/chat/chat.dart "if (!await metalCallsAvailable(room.client)) return;"
 check_code_has "CALLS-2 join button gated on supportLiveKitCalls" lib/pages/chat/chat_view.dart "if (hasActiveGroupCall && controller.supportLiveKitCalls)"
 check_code_has "CALLS-2 callkit startCall guarded in call_view_model" lib/pages/call/call_view_model.dart "if (PlatformInfos.isMobile && kMetalCallsPermissionsPresent) {"
-check_code_has "CALLS-1 ring-ignored branch kept" lib/utils/push_helper.dart "Logs().i('Push helper: ring ignored, calls are off.');"
+check_code_has "CALLS-1 ring-ignored branch kept" "$PH" "Logs().i('Push helper: ring ignored, calls are off.');"
 check_code_has "PUSH-FG foreground notification title is the METAL app name" lib/utils/start_push_foreground_service.dart "notificationTitle: AppConfig.applicationName,"
 if grep -q "notificationTitle: 'FluffyChat'" lib/utils/start_push_foreground_service.dart; then fail "PUSH-FG no literal FluffyChat foreground title" "lib/utils/start_push_foreground_service.dart"; else ok "PUSH-FG no literal FluffyChat foreground title"; fi
 check_code_has "CALLS-2 chat ?action=call gated" lib/pages/chat/chat.dart "if (widget.action == 'call' && await metalCallsAvailable(room.client))"
-check_code_has "CALLS-2 web/desktop ring dialog gated" lib/widgets/local_notifications_extension.dart "kMetalCallsPermissionsPresent) {"
+check_code_has "CALLS-2 web/desktop ring dialog gated" lib/utils/notifications/show_local_notification.dart "kMetalCallsPermissionsPresent) {"
 # Only one place may start callkit's incoming-call UI, and only behind the gate.
 bad=$(grep -rnE "_showIncomingCall\(|FlutterCallkitIncoming\.(startCall|showCallkitIncoming)" lib --include=*.dart | tr -d '\r' \
-  | grep -vE '^lib/(utils/push_helper|pages/call/call_view_model)\.dart:' || true)
+  | grep -vE '^lib/(utils/notifications/push_helper|pages/call/call_view_model)\.dart:' || true)
 if [ -z "$bad" ]; then ok "CALLS-2 no other callkit entry point"
 else fail "CALLS-2 no other callkit entry point" "gate it on kMetalCallsPermissionsPresent:
 $bad"; fi

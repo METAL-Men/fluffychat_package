@@ -159,7 +159,7 @@ class _ClientChooserButtonState extends State<ClientChooserButton> {
                   future: client.fetchOwnProfile(),
                   builder: (context, snapshot) {
                     final displayname =
-                        snapshot.data?.displayName ?? client.userID!.localpart!;
+                        snapshot.data?.displayName ?? client.userID!.localpart;
                     return Row(
                       key: ValueKey('switch_account_$displayname'),
                       children: [

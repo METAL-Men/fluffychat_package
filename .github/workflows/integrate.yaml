@@ -13,6 +13,7 @@ jobs:
       - name: Check licenses
         uses: fsfe/reuse-action@v6
       - run: ./scripts/generate-locale-config.sh
+      - run: ./scripts/sync-ios-localizations.sh
       - run: git diff --exit-code
       - uses: subosito/flutter-action@v2
         with:
@@ -35,9 +36,13 @@ jobs:
       - name: Check for unused translations
         run: |
           dart pub global activate sweeper
-          # METAL: these keys are only used by upstream UI that METAL removed or
-          # commented out; they stay in the .arb files so upstream merges stay clean.
-          dart pub global run sweeper check --keep 'accountsAndSettings,changeYourAvatar,hideRedactedMessagesBody,oneOfYourDevicesIsNotVerified,removeYourAvatar'
+          # METAL: accountsAndSettings and the keys after it are only used by upstream UI
+          # that METAL removed or commented out; they stay in the .arb files so upstream
+          # merges stay clean.
+          # sweeper only scans Dart, so keep the keys the iOS Notification Service Extension uses:
+          ios_keys=$(grep -ohE 'String\(localized: "[A-Za-z0-9]+", defaultValue:' "ios/Notification Service Extension/"*.swift |
+            sed -E 's/^String\(localized: "([A-Za-z0-9]+)".*/\1/' | sort -u | paste -sd, -)
+          dart pub global run sweeper check --keep "$ios_keys,accountsAndSettings,changeYourAvatar,hideRedactedMessagesBody,oneOfYourDevicesIsNotVerified,removeYourAvatar"
       - run: flutter analyze
       - name: Search unused dependencies
         run: |
@@ -54,6 +59,8 @@ jobs:
             echo "❌ Found commented-out Dart code ending with semicolon."
             exit 1
           fi
+      # METAL: upstream's "Check for checked in google services" step is left out:
+      # METAL commits Firebase (fcm_shared_isolate 0.2.0, lib/utils/notifications/fcm.dart).
       - name: Add Firebase Messaging
         run: ./scripts/add-firebase-messaging.sh
       - run: flutter analyze
@@ -109,8 +116,6 @@ jobs:
         with:
           flutter-version-file: .fvmrc
           cache: true
-      - uses: dtolnay/rust-toolchain@stable
-      - run: rustup component add rust-src --toolchain nightly-x86_64-unknown-linux-gnu
       - run: flutter pub get
       - name: Prepare web
         run: ./scripts/prepare-web.sh
@@ -143,32 +148,26 @@ jobs:
 
   build_debug_ios:
     needs: [ code_tests ]
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           flutter-version-file: .fvmrc
           cache: true
-      - name: Use specific XCode version
-        run: sudo xcode-select --switch /Applications/Xcode_26.3.app
-      - uses: dtolnay/rust-toolchain@stable
       - run: ./scripts/add-firebase-messaging.sh
       - run: flutter pub get
       - run: flutter build ios --no-codesign
 
   build_debug_macos:
     needs: [ code_tests ]
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           flutter-version-file: .fvmrc
           cache: true
-      - name: Use specific XCode version
-        run: sudo xcode-select --switch /Applications/Xcode_26.3.app
-      - uses: dtolnay/rust-toolchain@stable
       - name: Use ad-hoc code signing
         run: |
           sed -i '' \

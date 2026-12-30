@@ -523,9 +523,6 @@ class L10nGa extends L10n {
   String get devices => 'Gléasanna';
 
   @override
-  String get directChats => 'Comhráite Díreacha';
-
-  @override
   String get displaynameHasBeenChanged => 'Athraíodh an t-ainm taispeána';
 
   @override
@@ -636,9 +633,6 @@ class L10nGa extends L10n {
   @override
   String get chatDescriptionHasBeenChanged =>
       'Athraíodh cur síos ar an gcomhrá';
-
-  @override
-  String get groupIsPublic => 'Tá an grúpa poiblí';
 
   @override
   String get groups => 'Grúpaí';
@@ -1147,9 +1141,6 @@ class L10nGa extends L10n {
   String get sourceCode => 'Cód foinseach';
 
   @override
-  String get spaceIsPublic => 'Tá an spás poiblí';
-
-  @override
   String get spaceName => 'Ainm an spáis';
 
   @override
@@ -1197,9 +1188,6 @@ class L10nGa extends L10n {
 
   @override
   String get unblockDevice => 'Díbhlocáil Gléas';
-
-  @override
-  String get unknownDevice => 'Gléas anaithnid';
 
   @override
   String get unknownEncryptionAlgorithm => 'Algartam criptithe anaithnid';
@@ -1348,7 +1336,7 @@ class L10nGa extends L10n {
 
   @override
   String get confirmEventUnpin =>
-      'An bhfuil tú cinnte an t-imeacht a dhíphionnáil go buan?';
+      'An bhfuil tú cinnte gur mian leat an imeacht a dhíphionáil go buan?';
 
   @override
   String get emojis => 'Emojis';
@@ -1594,14 +1582,6 @@ class L10nGa extends L10n {
   String get groupName => 'Ainm an ghrúpa';
 
   @override
-  String get createGroupAndInviteUsers =>
-      'Cruthaigh grúpa agus tabhair cuireadh d\'úsáideoirí';
-
-  @override
-  String get groupCanBeFoundViaSearch =>
-      'Is féidir teacht ar ghrúpa trí chuardach';
-
-  @override
   String get wrongRecoveryKey =>
       'Tá brón orm... Ní cosúil gurb é seo an eochair aisghabhála ceart.';
 
@@ -1651,9 +1631,6 @@ class L10nGa extends L10n {
 
   @override
   String get publicSpaces => 'Spásanna poiblí';
-
-  @override
-  String get addChatOrSubSpace => 'Cuir comhrá nó fo-spás leis';
 
   @override
   String get thisDevice => 'An gléas seo:';
@@ -1775,11 +1752,6 @@ class L10nGa extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'Faoi láthair tá bac curtha ar úsáideoirí $count.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'Téigh go dtí an spás: $space';
   }
 
   @override
@@ -2260,6 +2232,16 @@ class L10nGa extends L10n {
   String get pollHasBeenEnded => 'Tá deireadh leis an pobalbhreith';
 
   @override
+  String startedAPoll(String username) {
+    return 'Chuir $username tús le pobalbhreith';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return 'Vótáil $username i bpobalbhreith';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2377,9 +2359,6 @@ class L10nGa extends L10n {
 
   @override
   String get theProcessWasCanceled => 'Cuireadh an próiseas ar ceal.';
-
-  @override
-  String get join => 'Téigh i';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2815,4 +2794,21 @@ class L10nGa extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Cuir leis';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Cruthófar sa spás $space é.';
+  }
+
+  @override
+  String get newGroup => 'Grúpa nua';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

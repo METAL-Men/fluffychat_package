@@ -79,7 +79,7 @@ void main() {
     });
 
     test('a room found by alias gives its name', () async {
-      final room = client.getRoomByAlias(fakeRoomAlias)!;
+      final room = client.getRoomByAlias(RoomAlias(fakeRoomAlias))!;
 
       expect(
         await RoomNameResolver.resolveRoomName(fakeRoomAlias, client),

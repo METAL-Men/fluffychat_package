@@ -64,6 +64,8 @@ abstract class FluffyThemes {
     );
     final isColumnMode = FluffyThemes.isColumnMode(context);
     return ThemeData(
+      // Only registered in screenshot tests, which have no system font fallback.
+      fontFamilyFallback: const ['NotoColorEmoji'],
       visualDensity: VisualDensity.standard,
       useMaterial3: true,
       brightness: brightness,
@@ -129,8 +131,7 @@ abstract class FluffyThemes {
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
         strokeCap: StrokeCap.round,
-        color: colorScheme.primary,
-        refreshBackgroundColor: colorScheme.primaryContainer,
+        circularTrackColor: colorScheme.primaryContainer,
       ),
       snackBarTheme: isColumnMode
           ? const SnackBarThemeData(
@@ -145,7 +146,10 @@ abstract class FluffyThemes {
           foregroundColor: colorScheme.onSecondaryContainer,
           elevation: 0,
           padding: const EdgeInsets.all(16),
-          textStyle: const TextStyle(fontSize: 16),
+          // Based on the platform typography to keep its font family.
+          textStyle: Typography.material2021().black.labelLarge?.copyWith(
+            fontSize: 16,
+          ),
         ),
       ),
     );

@@ -518,9 +518,6 @@ class L10nCa extends L10n {
   String get devices => 'Dispositius';
 
   @override
-  String get directChats => 'Xats directes';
-
-  @override
   String get displaynameHasBeenChanged => 'Ha canviat l\'àlies';
 
   @override
@@ -630,9 +627,6 @@ class L10nCa extends L10n {
   @override
   String get chatDescriptionHasBeenChanged =>
       'Ha canviat la descripció del xat';
-
-  @override
-  String get groupIsPublic => 'El grup és públic';
 
   @override
   String get groups => 'Grups';
@@ -1141,9 +1135,6 @@ class L10nCa extends L10n {
   String get sourceCode => 'Codi font';
 
   @override
-  String get spaceIsPublic => 'L’espai és públic';
-
-  @override
   String get spaceName => 'Nom de l’espai';
 
   @override
@@ -1191,9 +1182,6 @@ class L10nCa extends L10n {
 
   @override
   String get unblockDevice => 'Desbloqueja dispositiu';
-
-  @override
-  String get unknownDevice => 'Dispositiu desconegut';
 
   @override
   String get unknownEncryptionAlgorithm =>
@@ -1589,13 +1577,6 @@ class L10nCa extends L10n {
   String get groupName => 'Nom del grup';
 
   @override
-  String get createGroupAndInviteUsers => 'Crea un grup i convida-hi usuàrïis';
-
-  @override
-  String get groupCanBeFoundViaSearch =>
-      'El grup es pot trobar per la cerca general';
-
-  @override
   String get wrongRecoveryKey =>
       'Malauradament, aquesta clau de recuperació no és la correcta.';
 
@@ -1645,9 +1626,6 @@ class L10nCa extends L10n {
 
   @override
   String get publicSpaces => 'Espais públics';
-
-  @override
-  String get addChatOrSubSpace => 'Afegeix un xat o un subespai';
 
   @override
   String get thisDevice => 'Aquest dispositiu:';
@@ -1770,11 +1748,6 @@ class L10nCa extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'Ara mateix hi ha $count usuàriïs bloquejadis.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'Ves a l\'espai $space';
   }
 
   @override
@@ -2252,6 +2225,16 @@ class L10nCa extends L10n {
   String get pollHasBeenEnded => 'Ha acabat l\'enquesta';
 
   @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2368,9 +2351,6 @@ class L10nCa extends L10n {
 
   @override
   String get theProcessWasCanceled => 'S\'ha canceŀlat el procés.';
-
-  @override
-  String get join => 'Entra';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2800,4 +2780,21 @@ class L10nCa extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

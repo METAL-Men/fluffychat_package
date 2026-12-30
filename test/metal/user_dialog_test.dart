@@ -142,7 +142,7 @@ void main() {
           () => _openDialog(
             tester,
             client,
-            Profile(userId: _carol, displayName: 'Carol Example'),
+            Profile(userId: const UserId(_carol), displayName: 'Carol Example'),
           ),
         );
 
@@ -181,14 +181,21 @@ void main() {
       (tester) async {
         final client = await pumpLoggedInClient(tester);
 
-        await _withBackend({
-          _carol: {
-            'email': 'carol@example.com',
-            'city': 'Seattle',
-            'country': 'USA',
-            'roles': <String>[],
+        await _withBackend(
+          {
+            _carol: {
+              'email': 'carol@example.com',
+              'city': 'Seattle',
+              'country': 'USA',
+              'roles': <String>[],
+            },
           },
-        }, () => _openDialog(tester, client, Profile(userId: _carol)));
+          () => _openDialog(
+            tester,
+            client,
+            Profile(userId: const UserId(_carol)),
+          ),
+        );
 
         expect(_details(tester), [
           ('carol@example.com', null),
@@ -213,7 +220,11 @@ void main() {
         final client = await pumpLoggedInClient(tester);
 
         await _withBackend({_carol: _carolDetails}, () async {
-          await _openDialog(tester, client, Profile(userId: _carol));
+          await _openDialog(
+            tester,
+            client,
+            Profile(userId: const UserId(_carol)),
+          );
 
           await tester.tap(find.text('carol@example.com'));
           await tester.pump();
@@ -242,7 +253,11 @@ void main() {
 
         await _withBackend(
           {},
-          () => _openDialog(tester, client, Profile(userId: _carol)),
+          () => _openDialog(
+            tester,
+            client,
+            Profile(userId: const UserId(_carol)),
+          ),
         );
 
         expect(_details(tester), isEmpty);
@@ -261,7 +276,10 @@ void main() {
         // would encrypt the chat unless the dialog says not to.
         final client = await pumpLoggedInClient(tester, claimEncryption: true);
         expect(client.encryptionEnabled, isTrue);
-        expect(await client.userOwnsEncryptionKeys(_carol), isTrue);
+        expect(
+          await client.userOwnsEncryptionKeys(const UserId(_carol)),
+          isTrue,
+        );
         // The new room is already known when the server answers createRoom, so
         // the SDK does not have to wait for a sync to deliver it.
         await tester.runAsync(
@@ -280,7 +298,11 @@ void main() {
 
         late GoRouter router;
         await _withBackend({_carol: _carolDetails}, () async {
-          router = await _openDialog(tester, client, Profile(userId: _carol));
+          router = await _openDialog(
+            tester,
+            client,
+            Profile(userId: const UserId(_carol)),
+          );
           expect(
             find.descendant(
               of: _chatButton(),
@@ -314,7 +336,7 @@ void main() {
       (tester) async {
         final client = await pumpLoggedInClient(tester);
         expect(
-          client.getDirectChatFromUserId(fakeDirectChatUserId),
+          client.getDirectChatFromUserId(const UserId(fakeDirectChatUserId)),
           fakeRoomId,
         );
 
@@ -323,7 +345,7 @@ void main() {
           () => _openDialog(
             tester,
             client,
-            Profile(userId: fakeDirectChatUserId),
+            Profile(userId: const UserId(fakeDirectChatUserId)),
           ),
         );
 
@@ -406,7 +428,7 @@ void main() {
                     onPressed: () => UserDialog.show(
                       context: context,
                       profile: Profile(
-                        userId: _carol,
+                        userId: const UserId(_carol),
                         displayName: 'Carol Example',
                       ),
                     ),
@@ -490,7 +512,7 @@ void main() {
                 builder: (context) => TextButton(
                   onPressed: () => UserDialog.show(
                     context: context,
-                    profile: Profile(userId: _carol),
+                    profile: Profile(userId: const UserId(_carol)),
                   ),
                   child: const Text('open profile'),
                 ),

@@ -529,9 +529,6 @@ class L10nTa extends L10n {
   String get devices => 'சாதனங்கள்';
 
   @override
-  String get directChats => 'நேரடி அரட்டைகள்';
-
-  @override
   String get displaynameHasBeenChanged => 'காட்சி பெயர் மாற்றப்பட்டுள்ளது';
 
   @override
@@ -641,9 +638,6 @@ class L10nTa extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => 'அரட்டை விளக்கம் மாற்றப்பட்டது';
-
-  @override
-  String get groupIsPublic => 'குழு பொது';
 
   @override
   String get groups => 'குழுக்கள்';
@@ -1152,9 +1146,6 @@ class L10nTa extends L10n {
   String get sourceCode => 'மூலக் குறியீடு';
 
   @override
-  String get spaceIsPublic => 'இடம் பொது';
-
-  @override
   String get spaceName => 'விண்வெளி பெயர்';
 
   @override
@@ -1203,9 +1194,6 @@ class L10nTa extends L10n {
 
   @override
   String get unblockDevice => 'சாதனத்தைத் தடைசெய்க';
-
-  @override
-  String get unknownDevice => 'தெரியாத சாதனம்';
 
   @override
   String get unknownEncryptionAlgorithm => 'அறியப்படாத குறியாக்க வழிமுறை';
@@ -1601,13 +1589,6 @@ class L10nTa extends L10n {
   String get groupName => 'குழு பெயர்';
 
   @override
-  String get createGroupAndInviteUsers =>
-      'ஒரு குழுவை உருவாக்கி பயனர்களை அழைக்கவும்';
-
-  @override
-  String get groupCanBeFoundViaSearch => 'தேடல் வழியாக குழுவை காணலாம்';
-
-  @override
   String get wrongRecoveryKey =>
       'மன்னிக்கவும் ... இது சரியான மீட்பு விசையாகத் தெரியவில்லை.';
 
@@ -1657,9 +1638,6 @@ class L10nTa extends L10n {
 
   @override
   String get publicSpaces => 'பொது இடங்கள்';
-
-  @override
-  String get addChatOrSubSpace => 'அரட்டை அல்லது துணை இடத்தைச் சேர்க்கவும்';
 
   @override
   String get thisDevice => 'இந்த சாதனம்:';
@@ -1782,11 +1760,6 @@ class L10nTa extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'இப்போது $count பயனர்கள் தடுக்கப்பட்டுள்ளனர்.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'இடைவெளிக்குச் செல்லுங்கள்: $space';
   }
 
   @override
@@ -2264,6 +2237,16 @@ class L10nTa extends L10n {
   String get pollHasBeenEnded => 'கருத்துக்கணிப்பு முடிந்தது';
 
   @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2381,9 +2364,6 @@ class L10nTa extends L10n {
 
   @override
   String get theProcessWasCanceled => 'செயல்முறை கைவிடப்பட்டது.';
-
-  @override
-  String get join => 'சேர்';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2815,4 +2795,21 @@ class L10nTa extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

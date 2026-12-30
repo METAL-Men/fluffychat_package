@@ -459,10 +459,10 @@ class L10nAr extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count participants',
-      one: '1 participant',
+      other: '$count مشاركين',
+      one: 'مشارك واحد',
     );
-    return '$_temp0';
+    return '$count$_temp0';
   }
 
   @override
@@ -513,9 +513,6 @@ class L10nAr extends L10n {
 
   @override
   String get devices => 'الأجهزة';
-
-  @override
-  String get directChats => 'محادثات مباشرة';
 
   @override
   String get displaynameHasBeenChanged => 'غُيِّر الاسم العلني';
@@ -625,9 +622,6 @@ class L10nAr extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => 'تغير وصف المجموعة';
-
-  @override
-  String get groupIsPublic => 'المجموعة عامة';
 
   @override
   String get groups => 'المجموعات';
@@ -1130,9 +1124,6 @@ class L10nAr extends L10n {
   String get sourceCode => 'الشفرة المصدرية';
 
   @override
-  String get spaceIsPublic => 'عام في المساحة';
-
-  @override
   String get spaceName => 'اسم المساحة';
 
   @override
@@ -1179,9 +1170,6 @@ class L10nAr extends L10n {
 
   @override
   String get unblockDevice => 'ألغ حظر الجهاز';
-
-  @override
-  String get unknownDevice => 'جهز مجهول';
 
   @override
   String get unknownEncryptionAlgorithm => 'خوارزمية تشفير مجهولة';
@@ -1569,12 +1557,6 @@ class L10nAr extends L10n {
   String get groupName => 'أسم المجموعة';
 
   @override
-  String get createGroupAndInviteUsers => 'إنشاء مجموعة ودعوة المستخدمين';
-
-  @override
-  String get groupCanBeFoundViaSearch => 'يمكن العثور على المجموعة عبر البحث';
-
-  @override
   String get wrongRecoveryKey =>
       'عذرًا... لا يبدو أن هذا هو مفتاح الاسترداد الصحيح.';
 
@@ -1622,9 +1604,6 @@ class L10nAr extends L10n {
 
   @override
   String get publicSpaces => 'مساحة عامة';
-
-  @override
-  String get addChatOrSubSpace => 'إضافة دردشة أو مساحة فرعية';
 
   @override
   String get thisDevice => 'هذا الجهاز:';
@@ -1745,11 +1724,6 @@ class L10nAr extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'يوجد حاليًا $count من المستخدمين المحظورين.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'انتقل إلى المساحة: $space';
   }
 
   @override
@@ -2219,12 +2193,22 @@ class L10nAr extends L10n {
   String get pollHasBeenEnded => 'تم إنهاء التصويت';
 
   @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count votes',
-      one: 'One vote',
+      other: '$count أصوات',
+      one: 'صوت واحد',
     );
     return '$_temp0';
   }
@@ -2241,8 +2225,8 @@ class L10nAr extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count replies',
-      one: 'One reply',
+      other: '$count ردود',
+      one: 'رد واحد',
     );
     return '$_temp0';
   }
@@ -2334,9 +2318,6 @@ class L10nAr extends L10n {
 
   @override
   String get theProcessWasCanceled => 'تم إلغاء العملية.';
-
-  @override
-  String get join => 'انضمام';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2613,10 +2594,10 @@ class L10nAr extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count messages',
-      one: 'one message',
+      other: '$count رسالة',
+      one: 'رسالة واحدة',
     );
-    return 'Forward $_temp0?';
+    return 'إعادة توجيه $_temp0؟';
   }
 
   @override
@@ -2660,7 +2641,7 @@ class L10nAr extends L10n {
 
   @override
   String get videoCallsBetaWarning =>
-      'Video calls are a beta feature. There might be bugs or unexpected behavior. We would be happy to hear about your feedback.';
+      'مكالمات الفيديو ميزة تجريبية (بيتا). قد تواجه بعض الأخطاء أو سلوكيات غير متوقعة. يسعدنا تلقّي ملاحظاتك.';
 
   @override
   String get noDevicesFound => 'No devices found';
@@ -2766,4 +2747,21 @@ class L10nAr extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }
