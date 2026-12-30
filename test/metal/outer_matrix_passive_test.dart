@@ -7,7 +7,9 @@
 // FluffyChatApp's outer Navigator find `Matrix.of(context)`. METAL's dialog
 // wrappers build a `Matrix` for the dialog's lifetime for the same reason.
 // None of these may also register everything the app's own `Matrix`
-// registers, or every client event is handled twice.
+// registers, or every client event is handled twice. Nor may one shut the
+// shared clients down when it goes away: FluffyChat 2.12.1 disposes them in
+// `MatrixState.dispose`, which would cut the member off after any dialog.
 
 import 'package:fluffychat/metal/metal_app_shell.dart';
 import 'package:fluffychat/metal/utils/show_matrix_dialog.dart';
@@ -46,6 +48,16 @@ Future<Client> _pumpApp(WidgetTester tester) async {
   );
   await pumpL10n(tester);
   return client;
+}
+
+/// Whether [client] still syncs. A disposed client skips the request without
+/// an error, and there is no way to bring it back.
+Future<bool> _stillSyncs(WidgetTester tester, Client client) async {
+  var syncs = 0;
+  final sub = client.onSync.stream.listen((_) => syncs++);
+  await tester.runAsync(client.oneShotSync);
+  await tester.runAsync(sub.cancel);
+  return syncs > 0;
 }
 
 void main() {
@@ -119,4 +131,35 @@ void main() {
       expect(dialogMatrix.client, same(client));
     },
   );
+
+  testWidgetsThenUnmount(
+    'closing a showMatrixDialog leaves the client running',
+    (tester) async {
+      final client = await _pumpApp(tester);
+      const dialogKey = ValueKey('outer_matrix_dialog');
+      expect(await _stillSyncs(tester, client), isTrue);
+
+      // ignore: unawaited_futures
+      showMatrixDialog<void>(
+        context: tester.element(find.byKey(_pageKey)),
+        builder: (_) => const SizedBox(key: dialogKey),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      Navigator.of(tester.element(find.byKey(dialogKey))).pop();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byKey(dialogKey), findsNothing);
+
+      expect(await _stillSyncs(tester, client), isTrue);
+    },
+  );
+
+  testWidgetsThenUnmount("the app's own Matrix still stops the client", (
+    tester,
+  ) async {
+    final client = await _pumpApp(tester);
+    await unmountAndRunOutTimers(tester);
+    expect(await _stillSyncs(tester, client), isFalse);
+  });
 }

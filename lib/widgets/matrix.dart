@@ -498,9 +498,13 @@ class MatrixState extends State<Matrix> {
 
     // Otherwise the clients keep syncing and hold their http connections
     // (e.g. integration tests restart the app in the same process):
-    for (final client in widget.clients) {
-      client.dispose(closeDatabase: false);
-      client.httpClient.close();
+    // METAL: a passive Matrix (see Matrix.listensToClients) only borrows the
+    // clients, so closing a dialog must not stop them.
+    if (widget.listensToClients) {
+      for (final client in widget.clients) {
+        client.dispose(closeDatabase: false);
+        client.httpClient.close();
+      }
     }
 
     super.dispose();
