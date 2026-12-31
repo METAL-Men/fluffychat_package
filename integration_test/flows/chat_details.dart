@@ -3,9 +3,11 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'package:fluffychat/metal/utils/metal_utils.dart'; // METAL
 import 'package:fluffychat/widgets/adaptive_dialogs/dialog_text_field.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:matrix/matrix.dart' show EventTypes; // METAL
 
 import '../data/environment_constants.dart';
 import '../utils/fluffy_chat_tester.dart';
@@ -14,6 +16,11 @@ import 'chat_flows.dart';
 
 Future<void> chatDetails(WidgetTester widgetTester) =>
     widgetTester.startFluffyChatTest().then((tester) => tester._chatDetails());
+
+// METAL: the timeline leaves out the event types METAL hides.
+final bool _hidesMemberEvents = MetalUtils.getListOfEventsToHide().contains(
+  EventTypes.RoomMember,
+);
 
 extension on FluffyChatTester {
   Future<void> _chatDetails() async {
@@ -52,7 +59,10 @@ extension on FluffyChatTester {
     await tapOn('Invite');
     await waitFor('Invited');
     await goBack();
-    await waitFor(find.textContaining('You invited $user2Name'));
+    // METAL: only where the timeline shows membership changes.
+    if (!_hidesMemberEvents) {
+      await waitFor(find.textContaining('You invited $user2Name'));
+    }
 
     // Upgrade the room, which makes Alice the owner and invites Bob again:
     await tapOn(name);
@@ -64,7 +74,10 @@ extension on FluffyChatTester {
     await tapOn('Yes');
     await tapOn('Enter new chat');
     await waitUntilGone('Enter new chat');
-    await waitFor(find.textContaining('You invited $user2Name'));
+    // METAL: only where the timeline shows membership changes.
+    if (!_hidesMemberEvents) {
+      await waitFor(find.textContaining('You invited $user2Name'));
+    }
 
     // Moderator rights:
     await tapOn(name);
@@ -139,10 +152,14 @@ extension on FluffyChatTester {
     await tapOn('Kick from chat');
     await tapOn(Key('ok_cancel_alert_dialog_ok_button'));
     await wait();
+    // METAL: the participant list proves it where the timeline does not.
+    if (_hidesMemberEvents) await waitUntilGone(user2Name);
     await goBack();
-    await waitFor(
-      find.textContaining('You have withdrawn the invitation for $user2Name'),
-    );
+    if (!_hidesMemberEvents) {
+      await waitFor(
+        find.textContaining('You have withdrawn the invitation for $user2Name'),
+      );
+    }
     await goBack();
   }
 }

@@ -312,23 +312,24 @@ extension on FluffyChatTester {
     await waitFor(text);
   }
 
-  /// Creates a group through the UI, invites user 2 through the UI, lets user
-  /// 2 accept, and leaves the new group's chat open. Returns user 1's room.
+  /// Creates a group through the UI with user 2 selected on the new group
+  /// page, lets user 2 accept, and leaves the new group's chat open. Returns
+  /// user 1's room.
   Future<Room> _createGroupWithUser2(Client user2, String groupName) async {
     final user2Id = user2.userID!;
 
     await tapOn(FloatingActionButton);
     await tapOn('Create group');
-    await enterText(TextField, groupName);
-    await scrollUntilVisible('Create a group and invite users');
-    await tapOn('Create a group and invite users');
+    await enterText(TextField, groupName, index: 0);
 
-    // Invite page: search for user 2 by Matrix ID and invite.
-    await waitFor('Invite contact');
-    await enterText(TextField, user2Id, index: 0);
-    final inviteTile = find.widgetWithText(ListTile, user2Id);
-    await waitFor(inviteTile);
-    await tapOn(find.descendant(of: inviteTile, matching: find.text('Invite')));
+    // Search for user 2 by Matrix ID on the same page and select them.
+    await enterText(TextField, user2Id, index: 1);
+    final userTile = find.widgetWithText(CheckboxListTile, user2Id);
+    await waitFor(userTile);
+    await tapOn(userTile);
+    await waitFor(FilterChip);
+    await tapOn('Create');
+    await waitFor(Key('chat_input_field'));
 
     final room = await _eventually<Room>(
       () async => _appClient.rooms.firstWhereOrNull((r) => r.name == groupName),
@@ -372,11 +373,6 @@ extension on FluffyChatTester {
       'user 2 joined in the room state of user 1',
     );
 
-    // Leave the invite page and the chat's default page, open the group.
-    await goBack();
-    await goBack();
-    await tapOn(groupName);
-    await waitFor(Key('chat_input_field'));
     return room;
   }
 
@@ -667,12 +663,17 @@ extension on FluffyChatTester {
 
       await tapOn(FloatingActionButton);
       await tapOn('Create group');
-      await enterText(TextField, groupName);
-      await scrollUntilVisible('Create a group and invite users');
-      await tapOn('Create a group and invite users');
+      await enterText(TextField, groupName, index: 0);
+      await tapOn('Create');
+      await waitFor(Key('chat_input_field'));
 
-      // The invite screen: title "Invite contact", a search field, and a
-      // tile with an "Invite" button for every result.
+      // The invite screen, opened from the chat details: title "Invite
+      // contact", a search field, and a tile with an "Invite" button for every
+      // result.
+      await tapOn(groupName);
+      await waitFor('Chat details');
+      await scrollUntilVisible('Invite');
+      await tapOn('Invite');
       await waitFor('Invite contact');
       await enterText(TextField, user2Id, index: 0);
       final inviteTile = find.widgetWithText(ListTile, user2Id);
@@ -704,11 +705,14 @@ extension on FluffyChatTester {
         reason: 'user 1 must record user 2 as invited, not joined',
       );
 
-      // ... and the invite screen now lists user 2 as a participant, whose
-      // button is disabled so a second invite cannot be sent.
-      await waitFor(
-        find.descendant(of: inviteTile, matching: find.text('Participant')),
+      // ... and the invite screen now lists user 2 as invited, and the button
+      // is disabled so a second invite cannot be sent.
+      final invitedButton = find.descendant(
+        of: inviteTile,
+        matching: find.widgetWithText(TextButton, 'Invited'),
       );
+      await waitFor(invitedButton);
+      expect(tester.widget<TextButton>(invitedButton).onPressed, isNull);
     });
   }
 
@@ -821,9 +825,9 @@ extension on FluffyChatTester {
       await tapOn(find.byTooltip('Edit image'));
       final rotateRight = find.byTooltip('Rotate right');
       await waitFor(rotateRight);
-      // The invite page's "Contact has been invited to the group" SnackBar
-      // can still cover the button for about 4 s, and a tap on it is lost
-      // (see _sendTextInOpenChat). Wait until the button is hit-testable.
+      // A SnackBar can still cover the button for about 4 s, and a tap on it
+      // is lost (see _sendTextInOpenChat). Wait until the button is
+      // hit-testable.
       await _eventually<bool>(
         () async =>
             rotateRight.hitTestable().evaluate().isNotEmpty ? true : null,

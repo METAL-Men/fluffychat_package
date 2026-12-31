@@ -46,12 +46,10 @@ extension ChatFlows on FluffyChatTester {
     await tapOn('Leave');
     await waitFor(ChatList);
 
+    // METAL: the menu has no archive entry, so upstream's steps that open and
+    // clear the archive are left out. Check that it stays that way.
     await tapOn(Key('accounts_and_settings_buttons'));
-    await tapOn('Archive');
-    await waitFor(groupChatName);
-    await tapOn('Clear archive');
-    await tapOn('Yes');
-    await waitUntilGone(groupChatName);
-    await goBack();
+    await waitFor('Settings');
+    expect(find.text('Archive'), findsNothing);
   }
 }
