@@ -90,6 +90,8 @@ extension on FluffyChatTester {
       );
       if (await isVisible(more)) {
         await tapOn(more);
+        // The list opens on joined members and Bob is only invited so far.
+        await tapOn('1 invited');
         await waitFor(user2Name);
         await goBack();
       }
