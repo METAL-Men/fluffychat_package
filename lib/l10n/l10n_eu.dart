@@ -518,9 +518,6 @@ class L10nEu extends L10n {
   String get devices => 'Gailuak';
 
   @override
-  String get directChats => 'Banakako txatak';
-
-  @override
   String get displaynameHasBeenChanged => 'Ezizena aldatu da';
 
   @override
@@ -629,9 +626,6 @@ class L10nEu extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => 'Txataren deskribapena aldatu da';
-
-  @override
-  String get groupIsPublic => 'Taldea publikoa da';
 
   @override
   String get groups => 'Taldeak';
@@ -1138,9 +1132,6 @@ class L10nEu extends L10n {
   String get sourceCode => 'Iturburu kodea';
 
   @override
-  String get spaceIsPublic => 'Gunea publikoa da';
-
-  @override
   String get spaceName => 'Gunearen izena';
 
   @override
@@ -1188,9 +1179,6 @@ class L10nEu extends L10n {
 
   @override
   String get unblockDevice => 'Desblokeatu gailua';
-
-  @override
-  String get unknownDevice => 'Gailu ezezaguna';
 
   @override
   String get unknownEncryptionAlgorithm => 'Zifratze-algoritmo ezezaguna';
@@ -1578,14 +1566,6 @@ class L10nEu extends L10n {
   String get groupName => 'Taldearen izena';
 
   @override
-  String get createGroupAndInviteUsers =>
-      'Sortu talde bat eta gonbidatu partaideak';
-
-  @override
-  String get groupCanBeFoundViaSearch =>
-      'Bilaketa erabiliz aurkitu daiteke taldea';
-
-  @override
   String get wrongRecoveryKey =>
       'Barka baina ez dirudi berreskuratze-gako zuzena denik.';
 
@@ -1634,9 +1614,6 @@ class L10nEu extends L10n {
 
   @override
   String get publicSpaces => 'Gune publikoak';
-
-  @override
-  String get addChatOrSubSpace => 'Gehitu txata edo azpi-gunea';
 
   @override
   String get thisDevice => 'Gailu hau:';
@@ -1757,11 +1734,6 @@ class L10nEu extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'Une honetan $count erabiltzaile daude blokeatuta.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'Joan $space gunera';
   }
 
   @override
@@ -2240,6 +2212,16 @@ class L10nEu extends L10n {
   String get pollHasBeenEnded => 'Bozketa amaitu da';
 
   @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2356,9 +2338,6 @@ class L10nEu extends L10n {
 
   @override
   String get theProcessWasCanceled => 'Eragiketa bertan behera utzi da.';
-
-  @override
-  String get join => 'Batu';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2788,4 +2767,21 @@ class L10nEu extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

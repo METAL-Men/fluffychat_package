@@ -516,9 +516,6 @@ class L10nHu extends L10n {
   String get devices => 'Eszközök';
 
   @override
-  String get directChats => 'Privát Csevegések';
-
-  @override
   String get displaynameHasBeenChanged => 'A megjelenítési név megváltozott';
 
   @override
@@ -628,9 +625,6 @@ class L10nHu extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => 'A csevegés leírás megváltozott';
-
-  @override
-  String get groupIsPublic => 'A csoport nyilvános';
 
   @override
   String get groups => 'Csoportok';
@@ -1137,9 +1131,6 @@ class L10nHu extends L10n {
   String get sourceCode => 'Forráskód';
 
   @override
-  String get spaceIsPublic => 'A tér publikus';
-
-  @override
   String get spaceName => 'Tér név';
 
   @override
@@ -1187,9 +1178,6 @@ class L10nHu extends L10n {
 
   @override
   String get unblockDevice => 'Eszköz blokkolás feloldása';
-
-  @override
-  String get unknownDevice => 'Ismeretlen eszköz';
 
   @override
   String get unknownEncryptionAlgorithm => 'Ismeretlen titkosítási algoritmus';
@@ -1579,14 +1567,6 @@ class L10nHu extends L10n {
   String get groupName => 'Csoport név';
 
   @override
-  String get createGroupAndInviteUsers =>
-      'Hozzon létre egy csoportot és hívjon meg felhasználókat';
-
-  @override
-  String get groupCanBeFoundViaSearch =>
-      'A csoportokat kereséssel találhatja meg';
-
-  @override
   String get wrongRecoveryKey =>
       'Sajnos, úgy tűnik hibásan adta meg a visszaállítási kulcsot.';
 
@@ -1636,9 +1616,6 @@ class L10nHu extends L10n {
 
   @override
   String get publicSpaces => 'Nyilvános terek';
-
-  @override
-  String get addChatOrSubSpace => 'Csevegés vagy al-tér hozzáadása';
 
   @override
   String get thisDevice => 'Ez az eszköz:';
@@ -1759,11 +1736,6 @@ class L10nHu extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'Jelenleg $count felhasználó van letiltva.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'Ugrás a $space térre';
   }
 
   @override
@@ -2243,6 +2215,16 @@ class L10nHu extends L10n {
   String get pollHasBeenEnded => 'Poll has been ended';
 
   @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2358,9 +2340,6 @@ class L10nHu extends L10n {
 
   @override
   String get theProcessWasCanceled => 'The process was canceled.';
-
-  @override
-  String get join => 'Join';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2790,4 +2769,21 @@ class L10nHu extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

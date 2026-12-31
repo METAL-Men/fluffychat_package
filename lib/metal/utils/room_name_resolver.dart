@@ -95,8 +95,8 @@ class RoomNameResolver {
     try {
       // Tier 1: Check if the room is already known to the client
       final existingRoom =
-          client.getRoomById(roomIdOrAlias) ??
-          client.getRoomByAlias(roomIdOrAlias);
+          client.getRoomById(RoomId(roomIdOrAlias)) ??
+          client.getRoomByAlias(RoomAlias(roomIdOrAlias));
       if (existingRoom != null) {
         final roomName = existingRoom.getLocalizedDisplayname();
         final roomInfo = RoomInfo(
@@ -114,7 +114,7 @@ class RoomNameResolver {
 
       // Tier 2: Try to get room information directly from room state
       try {
-        final roomState = await client.getRoomState(roomIdOrAlias);
+        final roomState = await client.getRoomState(RoomId(roomIdOrAlias));
         final nameEvent = roomState.firstWhereOrNull(
           (event) => event.type == EventTypes.RoomName,
         );

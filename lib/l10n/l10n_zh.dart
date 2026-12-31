@@ -499,9 +499,6 @@ class L10nZh extends L10n {
   String get devices => '设备';
 
   @override
-  String get directChats => '私聊';
-
-  @override
   String get displaynameHasBeenChanged => '昵称已更改';
 
   @override
@@ -606,9 +603,6 @@ class L10nZh extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => '聊天描述已被更改';
-
-  @override
-  String get groupIsPublic => '群组是公开的';
 
   @override
   String get groups => '群组';
@@ -1099,9 +1093,6 @@ class L10nZh extends L10n {
   String get sourceCode => '源代码';
 
   @override
-  String get spaceIsPublic => '空间是公开的';
-
-  @override
   String get spaceName => '空间名称';
 
   @override
@@ -1148,9 +1139,6 @@ class L10nZh extends L10n {
 
   @override
   String get unblockDevice => '解除屏蔽设备';
-
-  @override
-  String get unknownDevice => '未知设备';
 
   @override
   String get unknownEncryptionAlgorithm => '未知加密算法';
@@ -1290,7 +1278,7 @@ class L10nZh extends L10n {
   String get pinMessage => '置顶到聊天室';
 
   @override
-  String get confirmEventUnpin => '你确定要永久性取消置顶此事件吗？';
+  String get confirmEventUnpin => '确定要永久性取消置顶此事件吗？';
 
   @override
   String get emojis => '表情符号';
@@ -1524,12 +1512,6 @@ class L10nZh extends L10n {
   String get groupName => '群组名称';
 
   @override
-  String get createGroupAndInviteUsers => '创建群组并邀请用户';
-
-  @override
-  String get groupCanBeFoundViaSearch => '可通过搜索找到该群组';
-
-  @override
   String get wrongRecoveryKey => '抱歉…这似乎不是正确的恢复密钥。';
 
   @override
@@ -1576,9 +1558,6 @@ class L10nZh extends L10n {
 
   @override
   String get publicSpaces => '公开空间';
-
-  @override
-  String get addChatOrSubSpace => '添加聊天或子空间';
 
   @override
   String get thisDevice => '此设备：';
@@ -1695,11 +1674,6 @@ class L10nZh extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return '目前有 $count 名用户被封禁。';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return '转到空间：$space';
   }
 
   @override
@@ -2144,6 +2118,16 @@ class L10nZh extends L10n {
   String get pollHasBeenEnded => '投票已结束';
 
   @override
+  String startedAPoll(String username) {
+    return '$username 启动了投票';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username 投了票';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2255,9 +2239,6 @@ class L10nZh extends L10n {
 
   @override
   String get theProcessWasCanceled => '过程被取消。';
-
-  @override
-  String get join => '加入';
 
   @override
   String get searchOrEnterHomeserverAddress => '搜索或输入 homeserver 地址';
@@ -2668,6 +2649,23 @@ class L10nZh extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => '添加';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return '将在 $space 空间中创建。';
+  }
+
+  @override
+  String get newGroup => '新建群';
+
+  @override
+  String get spoiler => '剧透';
+
+  @override
+  String get groupNameHint => 'Cupcake 粉丝俱乐部';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3116,9 +3114,6 @@ class L10nZhHant extends L10nZh {
   String get devices => '裝置';
 
   @override
-  String get directChats => '直接傳訊';
-
-  @override
   String get displaynameHasBeenChanged => '顯示名稱已被變更';
 
   @override
@@ -3223,9 +3218,6 @@ class L10nZhHant extends L10nZh {
 
   @override
   String get chatDescriptionHasBeenChanged => '聊天室描述已變更';
-
-  @override
-  String get groupIsPublic => '群組是公開的';
 
   @override
   String get groups => '群組';
@@ -3708,9 +3700,6 @@ class L10nZhHant extends L10nZh {
   String get sourceCode => '原始碼';
 
   @override
-  String get spaceIsPublic => '空間是公開的';
-
-  @override
   String get spaceName => '空間名稱';
 
   @override
@@ -3757,9 +3746,6 @@ class L10nZhHant extends L10nZh {
 
   @override
   String get unblockDevice => '解除鎖定裝置';
-
-  @override
-  String get unknownDevice => '未知裝置';
 
   @override
   String get unknownEncryptionAlgorithm => '未知的加密演算法';
@@ -4134,12 +4120,6 @@ class L10nZhHant extends L10nZh {
   String get groupName => '群組名稱';
 
   @override
-  String get createGroupAndInviteUsers => '建立群組並邀請使用者';
-
-  @override
-  String get groupCanBeFoundViaSearch => '可以透過搜尋找到群組';
-
-  @override
   String get wrongRecoveryKey => '抱歉......這似乎不是正確的恢復密鑰。';
 
   @override
@@ -4186,9 +4166,6 @@ class L10nZhHant extends L10nZh {
 
   @override
   String get publicSpaces => '公共空間';
-
-  @override
-  String get addChatOrSubSpace => '新增聊天室或子空間';
 
   @override
   String get thisDevice => '這個裝置：';
@@ -4305,11 +4282,6 @@ class L10nZhHant extends L10nZh {
   @override
   String thereAreCountUsersBlocked(num count) {
     return '目前有 $count 名使用者被封鎖。';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return '前往空間：$space';
   }
 
   @override

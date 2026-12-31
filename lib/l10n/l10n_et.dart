@@ -522,9 +522,6 @@ class L10nEt extends L10n {
   String get devices => 'Seadmed';
 
   @override
-  String get directChats => 'Otsevestlused';
-
-  @override
   String get displaynameHasBeenChanged => 'Kuvatav nimi on muudetud';
 
   @override
@@ -634,9 +631,6 @@ class L10nEt extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => 'Vestluse kirjeldus on muutunud';
-
-  @override
-  String get groupIsPublic => 'Jututuba on avalik';
 
   @override
   String get groups => 'Jututoad';
@@ -1144,9 +1138,6 @@ class L10nEt extends L10n {
   String get sourceCode => 'Lähtekood';
 
   @override
-  String get spaceIsPublic => 'Kogukond on avalik';
-
-  @override
   String get spaceName => 'Kogukonna nimi';
 
   @override
@@ -1194,9 +1185,6 @@ class L10nEt extends L10n {
 
   @override
   String get unblockDevice => 'Eemalda seadmelt blokeering';
-
-  @override
-  String get unknownDevice => 'Tundmatu seade';
 
   @override
   String get unknownEncryptionAlgorithm => 'Tundmatu krüptoalgoritm';
@@ -1589,13 +1577,6 @@ class L10nEt extends L10n {
   String get groupName => 'Jututoa nimi';
 
   @override
-  String get createGroupAndInviteUsers =>
-      'Lisa jututuba ja kutsu sinna kasutajaid';
-
-  @override
-  String get groupCanBeFoundViaSearch => 'Jututuba on leitav otsinguga';
-
-  @override
   String get wrongRecoveryKey =>
       'Vabandust..., see ei tundu olema korrektne taastevõti.';
 
@@ -1646,9 +1627,6 @@ class L10nEt extends L10n {
 
   @override
   String get publicSpaces => 'Avalikud kogukonnad';
-
-  @override
-  String get addChatOrSubSpace => 'Lisa vestlus või alamkogukond';
 
   @override
   String get thisDevice => 'See seade:';
@@ -1770,11 +1748,6 @@ class L10nEt extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'Hetkel on $count blokeeritud kasutajat.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'Vaata kogukonda: $space';
   }
 
   @override
@@ -2257,6 +2230,16 @@ class L10nEt extends L10n {
   String get pollHasBeenEnded => 'Küsitlus on lõppenud';
 
   @override
+  String startedAPoll(String username) {
+    return '$username koostas küsitluse';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username hääletas küsitluses';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2373,9 +2356,6 @@ class L10nEt extends L10n {
 
   @override
   String get theProcessWasCanceled => 'Protsess on katkestatud.';
-
-  @override
-  String get join => 'Liitu';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2807,4 +2787,21 @@ class L10nEt extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Lisa';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Loodakse „$space“ kogukonda.';
+  }
+
+  @override
+  String get newGroup => 'Uus grupp';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

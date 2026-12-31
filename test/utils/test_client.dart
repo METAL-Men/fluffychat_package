@@ -24,6 +24,7 @@ Future<Client> prepareTestClient({
   bool loggedIn = false,
   Uri? homeserver,
   String id = 'FluffyChat Widget Test',
+  FakeMatrixApi? httpClient,
 }) async {
   await setUpVodozemac();
   SharedPreferences.setMockInitialValues({});
@@ -33,7 +34,7 @@ Future<Client> prepareTestClient({
   homeserver ??= Uri.parse('https://fakeserver.notexisting');
   final client = Client(
     'FluffyChat Widget Tests',
-    httpClient: FakeMatrixApi(),
+    httpClient: httpClient ?? FakeMatrixApi(),
     verificationMethods: {
       KeyVerificationMethod.numbers,
       KeyVerificationMethod.emoji,
@@ -53,10 +54,10 @@ Future<Client> prepareTestClient({
   );
   await client.init(
     newHomeserver: Uri.parse('https://fakeServer.notExisting'),
-    newDeviceID: 'ABCD1234',
+    newDeviceID: DeviceId('ABCD1234'),
     newDeviceName: 'Screenshot Tester',
     newToken: '1234',
-    newUserID: '@test:fakeServer.notExisting',
+    newUserID: UserId('@test:fakeServer.notExisting'),
     newOlmAccount: pickledOlmAccount,
   );
   return client;

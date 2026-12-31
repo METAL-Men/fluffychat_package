@@ -143,7 +143,7 @@ class L10nFr extends L10n {
 
   @override
   String answeredTheCall(String senderName) {
-    return '$senderName a répondu à l\'appel';
+    return '$senderName a répondu à l’appel';
   }
 
   @override
@@ -175,7 +175,7 @@ class L10nFr extends L10n {
 
   @override
   String get askSSSSSign =>
-      'Pour pouvoir faire signer l\'autre personne, veuillez entrer la phrase de passe de votre trousseau sécurisé ou votre clé de récupération.';
+      'Pour pouvoir faire signer l’autre personne, veuillez entrer la phrase de passe de votre trousseau sécurisé ou votre clé de récupération.';
 
   @override
   String askVerificationRequest(String username) {
@@ -184,14 +184,14 @@ class L10nFr extends L10n {
 
   @override
   String get autoplayImages =>
-      'Lire automatiquement les autocollants et les émojis animés';
+      'Lire automatiquement les autocollants et les émoticônes animés';
 
   @override
   String badServerLoginTypesException(
     String serverVersions,
     String supportedVersions,
   ) {
-    return 'Le serveur d\'accueil prend en charge les types de connexion :\n$serverVersions\nMais cette application ne prend en charge que :\n$supportedVersions';
+    return 'Le serveur d’accueil prend en charge les types de connexion :\n$serverVersions\nMais cette application ne prend en charge que :\n$supportedVersions';
   }
 
   @override
@@ -229,7 +229,7 @@ class L10nFr extends L10n {
   }
 
   @override
-  String get blockDevice => 'Bloquer l\'appareil';
+  String get blockDevice => 'Bloquer l’appareil';
 
   @override
   String get blocked => 'Bloqué';
@@ -239,15 +239,15 @@ class L10nFr extends L10n {
 
   @override
   String cantOpenUri(String uri) {
-    return 'Impossible d\'ouvrir l\'URI $uri';
+    return 'Impossible d\'ouvrir l’URI $uri';
   }
 
   @override
-  String get changeDeviceName => 'Modifier le nom de l\'appareil';
+  String get changeDeviceName => 'Modifier le nom de l’appareil';
 
   @override
   String changedTheChatAvatar(String username) {
-    return '$username a changé l\'image de la discussion';
+    return '$username a changé l’image de la discussion';
   }
 
   @override
@@ -267,12 +267,12 @@ class L10nFr extends L10n {
 
   @override
   String changedTheDisplaynameTo(String username, String displayname) {
-    return '$username a changé son nom en : \'$displayname\'';
+    return '$username a changé son nom d\'affichage en : \'$displayname\'';
   }
 
   @override
   String changedTheGuestAccessRules(String username) {
-    return '$username a changé les règles d\'accès à la discussion pour les invités';
+    return '$username a changé les règles d’accès à la discussion pour les invités';
   }
 
   @override
@@ -282,22 +282,22 @@ class L10nFr extends L10n {
 
   @override
   String changedTheHistoryVisibility(String username) {
-    return '$username a changé la visibilité de l\'historique de la discussion';
+    return '$username a changé la visibilité de l’historique de la discussion';
   }
 
   @override
   String changedTheHistoryVisibilityTo(String username, String rules) {
-    return '$username a changé la visibilité de l\'historique de la discussion en : $rules';
+    return '$username a changé la visibilité de l’historique de la discussion en : $rules';
   }
 
   @override
   String changedTheJoinRules(String username) {
-    return '$username a changé les règles d\'accès à la discussion';
+    return '$username a changé les règles d’accès à la discussion';
   }
 
   @override
   String changedTheJoinRulesTo(String username, String joinRules) {
-    return '$username a changé les règles d\'accès à la discussion en : $joinRules';
+    return '$username a changé les règles d’accès à la discussion en : $joinRules';
   }
 
   @override
@@ -312,14 +312,14 @@ class L10nFr extends L10n {
 
   @override
   String changedTheRoomInvitationLink(String username) {
-    return '$username a changé le lien d\'invitation';
+    return '$username a changé le lien d’invitation';
   }
 
   @override
   String get changePassword => 'Changer de mot de passe';
 
   @override
-  String get changeTheHomeserver => 'Changer le serveur d\'accueil';
+  String get changeTheHomeserver => 'Changer le serveur d’accueil';
 
   @override
   String get changeTheme => 'Changez votre style';
@@ -433,7 +433,7 @@ class L10nFr extends L10n {
   }
 
   @override
-  String get compareEmojiMatch => 'Veuillez comparer les émojis';
+  String get compareEmojiMatch => 'Veuillez comparer les émoticônes';
 
   @override
   String get compareNumbersMatch => 'Veuillez comparer les chiffres';
@@ -471,7 +471,7 @@ class L10nFr extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count participants',
+      other: '$count participant·e·s',
       one: '1 participant',
     );
     return '$_temp0';
@@ -526,9 +526,6 @@ class L10nFr extends L10n {
 
   @override
   String get devices => 'Appareils';
-
-  @override
-  String get directChats => 'Discussions directes';
 
   @override
   String get displaynameHasBeenChanged => 'Renommage effectué';
@@ -597,7 +594,7 @@ class L10nFr extends L10n {
 
   @override
   String get enableEncryptionWarning =>
-      'Vous ne pourrez plus désactiver le chiffrement. Êtes-vous sûr(e) ?';
+      'Vous ne pourrez plus désactiver le chiffrement. Êtes-vous sûr·e ?';
 
   @override
   String get encrypted => 'Chiffré';
@@ -642,9 +639,6 @@ class L10nFr extends L10n {
   @override
   String get chatDescriptionHasBeenChanged =>
       'La description du salon a changé';
-
-  @override
-  String get groupIsPublic => 'Le groupe est public';
 
   @override
   String get groups => 'Groupes';
@@ -882,7 +876,7 @@ class L10nFr extends L10n {
   String get noPermission => 'Aucune permission';
 
   @override
-  String get noRoomsFound => 'Aucun salon trouvé…';
+  String get noRoomsFound => 'Aucun salons trouvé…';
 
   @override
   String get notifications => 'Notifications';
@@ -993,7 +987,7 @@ class L10nFr extends L10n {
   String get privacy => 'Vie privée';
 
   @override
-  String get publicRooms => 'Salons publics';
+  String get publicRooms => 'Salons Publics';
 
   @override
   String get reason => 'Motif';
@@ -1155,9 +1149,6 @@ class L10nFr extends L10n {
   String get sourceCode => 'Code source';
 
   @override
-  String get spaceIsPublic => 'L\'espace est public';
-
-  @override
   String get spaceName => 'Nom de l\'espace';
 
   @override
@@ -1187,10 +1178,10 @@ class L10nFr extends L10n {
   String get systemTheme => 'Système';
 
   @override
-  String get theyDontMatch => 'Elles ne correspondent pas';
+  String get theyDontMatch => 'Elles Ne Correspondent Pas';
 
   @override
-  String get theyMatch => 'Elles correspondent';
+  String get theyMatch => 'Elles Correspondent';
 
   @override
   String get tooManyRequestsWarning =>
@@ -1205,10 +1196,7 @@ class L10nFr extends L10n {
   }
 
   @override
-  String get unblockDevice => 'Retirer le blocage sur l\'appareil';
-
-  @override
-  String get unknownDevice => 'Appareil inconnu';
+  String get unblockDevice => 'Débloquer l\'Appareil';
 
   @override
   String get unknownEncryptionAlgorithm => 'Algorithme de chiffrement inconnu';
@@ -1256,7 +1244,7 @@ class L10nFr extends L10n {
   String get verified => 'Vérifié';
 
   @override
-  String get verifyStart => 'Commencer la vérification';
+  String get verifyStart => 'Commencer la Vérification';
 
   @override
   String get verifySuccess => 'La vérification a été effectuée avec succès !';
@@ -1284,7 +1272,7 @@ class L10nFr extends L10n {
 
   @override
   String get waitingPartnerEmoji =>
-      'En attente de l\'acceptation de l\'émoji par le partenaire…';
+      'En attente de l\'acceptation de l\'émoticône par le partenaire…';
 
   @override
   String get waitingPartnerNumbers =>
@@ -1357,10 +1345,10 @@ class L10nFr extends L10n {
 
   @override
   String get confirmEventUnpin =>
-      'Voulez-vous vraiment désépingler définitivement l\'événement ?';
+      'Voulez-vous vraiment désépingler définitivement l\'événement ?';
 
   @override
-  String get emojis => 'Émojis';
+  String get emojis => 'Émoticônes';
 
   @override
   String get unsupportedAndroidVersion =>
@@ -1386,7 +1374,7 @@ class L10nFr extends L10n {
 
   @override
   String youHaveWithdrawnTheInvitationFor(String user) {
-    return 'Vous avez retiré l\'invitation pour $user';
+    return 'Vous avez invalidé l\'invitation pour $user';
   }
 
   @override
@@ -1401,12 +1389,12 @@ class L10nFr extends L10n {
 
   @override
   String youKicked(String user) {
-    return '👞 Vous avez dégagé $user';
+    return '👞 Vous avez expulsé $user';
   }
 
   @override
   String youKickedAndBanned(String user) {
-    return '🙅 Vous avez dégagé et banni $user';
+    return '🙅 Vous avez expulsé et banni $user';
   }
 
   @override
@@ -1509,7 +1497,7 @@ class L10nFr extends L10n {
   String get jumpToLastReadMessage => 'Aller au dernier message lu';
 
   @override
-  String get readUpToHere => 'Lisez jusqu’ici';
+  String get readUpToHere => 'Lu jusqu’ici';
 
   @override
   String get jump => 'Sauter';
@@ -1606,14 +1594,6 @@ class L10nFr extends L10n {
   String get groupName => 'Nom du groupe';
 
   @override
-  String get createGroupAndInviteUsers =>
-      'Créer un groupe et inviter des utilisateurs/trices';
-
-  @override
-  String get groupCanBeFoundViaSearch =>
-      'Le groupe peut être trouvé via la recherche';
-
-  @override
   String get wrongRecoveryKey =>
       'Désolé... il ne semble pas s\'agir de la bonne clé de récupération.';
 
@@ -1665,9 +1645,6 @@ class L10nFr extends L10n {
 
   @override
   String get publicSpaces => 'Espaces publics';
-
-  @override
-  String get addChatOrSubSpace => 'Ajouter une discussion ou un sous-espace';
 
   @override
   String get thisDevice => 'Cet appareil :';
@@ -1790,11 +1767,6 @@ class L10nFr extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'Actuellement, il y a $count utilisateurs/trices bloqués.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'Aller dans l\'espace : $space';
   }
 
   @override
@@ -2282,6 +2254,16 @@ class L10nFr extends L10n {
   String get pollHasBeenEnded => 'Le sondage à pris fin';
 
   @override
+  String startedAPoll(String username) {
+    return '$username a démarré un sondage';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username à voté dans un sondage';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2399,9 +2381,6 @@ class L10nFr extends L10n {
 
   @override
   String get theProcessWasCanceled => 'Le processus a été annulé.';
-
-  @override
-  String get join => 'Rejoindre';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2727,7 +2706,7 @@ class L10nFr extends L10n {
 
   @override
   String get videoCallsBetaWarning =>
-      'Les appels vidéos sont une fonctionnalité en beta. Il peut y avoir des bugs ou des comportements inattendus. Nous serons heureux d\'entendre vos retours.';
+      'Veuillez noter que les appels vidéo sont actuellement en version bêta. Ils peuvent ne pas fonctionner comme prévu ou ne pas fonctionner du tout sur toutes les plateformes.';
 
   @override
   String get noDevicesFound => 'Aucun appareil trouvé';
@@ -2832,6 +2811,23 @@ class L10nFr extends L10n {
 
   @override
   String senderMessage(String sender, String message) {
-    return '$sender: $message';
+    return '$sender : $message';
   }
+
+  @override
+  String get add => 'Ajouter';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Va être créé dans l\'espace $space.';
+  }
+
+  @override
+  String get newGroup => 'Nouveau groupe';
+
+  @override
+  String get spoiler => 'Masqué';
+
+  @override
+  String get groupNameHint => 'Les passionnés de biscuits';
 }

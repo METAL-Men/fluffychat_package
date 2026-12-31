@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'l10n_ar.dart' deferred as l10n_ar;
@@ -130,8 +130,7 @@ abstract class L10n {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -139,9 +138,7 @@ abstract class L10n {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1056,12 +1053,6 @@ abstract class L10n {
   /// **'Devices'**
   String get devices;
 
-  /// No description provided for @directChats.
-  ///
-  /// In en, this message translates to:
-  /// **'Direct Chats'**
-  String get directChats;
-
   /// No description provided for @displaynameHasBeenChanged.
   ///
   /// In en, this message translates to:
@@ -1265,12 +1256,6 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Chat description changed'**
   String get chatDescriptionHasBeenChanged;
-
-  /// No description provided for @groupIsPublic.
-  ///
-  /// In en, this message translates to:
-  /// **'Group is public'**
-  String get groupIsPublic;
 
   /// No description provided for @groups.
   ///
@@ -2142,12 +2127,6 @@ abstract class L10n {
   /// **'Source code'**
   String get sourceCode;
 
-  /// No description provided for @spaceIsPublic.
-  ///
-  /// In en, this message translates to:
-  /// **'Space is public'**
-  String get spaceIsPublic;
-
   /// No description provided for @spaceName.
   ///
   /// In en, this message translates to:
@@ -2231,12 +2210,6 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Unblock Device'**
   String get unblockDevice;
-
-  /// No description provided for @unknownDevice.
-  ///
-  /// In en, this message translates to:
-  /// **'Unknown device'**
-  String get unknownDevice;
 
   /// No description provided for @unknownEncryptionAlgorithm.
   ///
@@ -2487,7 +2460,7 @@ abstract class L10n {
   /// No description provided for @confirmEventUnpin.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure to permanently unpin the event?'**
+  /// **'Are you sure you want to permanently unpin the event?'**
   String get confirmEventUnpin;
 
   /// No description provided for @emojis.
@@ -2886,18 +2859,6 @@ abstract class L10n {
   /// **'Group name'**
   String get groupName;
 
-  /// No description provided for @createGroupAndInviteUsers.
-  ///
-  /// In en, this message translates to:
-  /// **'Create a group and invite users'**
-  String get createGroupAndInviteUsers;
-
-  /// No description provided for @groupCanBeFoundViaSearch.
-  ///
-  /// In en, this message translates to:
-  /// **'Group can be found via search'**
-  String get groupCanBeFoundViaSearch;
-
   /// No description provided for @wrongRecoveryKey.
   ///
   /// In en, this message translates to:
@@ -2993,12 +2954,6 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Public spaces'**
   String get publicSpaces;
-
-  /// No description provided for @addChatOrSubSpace.
-  ///
-  /// In en, this message translates to:
-  /// **'Add chat or sub space'**
-  String get addChatOrSubSpace;
 
   /// No description provided for @thisDevice.
   ///
@@ -3185,12 +3140,6 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Right now there are {count} users blocked.'**
   String thereAreCountUsersBlocked(num count);
-
-  /// No description provided for @goToSpace.
-  ///
-  /// In en, this message translates to:
-  /// **'Go to space: {space}'**
-  String goToSpace(Object space);
 
   /// No description provided for @markAsUnread.
   ///
@@ -4014,6 +3963,18 @@ abstract class L10n {
   /// **'Poll has been ended'**
   String get pollHasBeenEnded;
 
+  /// No description provided for @startedAPoll.
+  ///
+  /// In en, this message translates to:
+  /// **'{username} started a poll'**
+  String startedAPoll(String username);
+
+  /// No description provided for @votedInAPoll.
+  ///
+  /// In en, this message translates to:
+  /// **'{username} voted in a poll'**
+  String votedInAPoll(String username);
+
   /// No description provided for @countVotes.
   ///
   /// In en, this message translates to:
@@ -4199,12 +4160,6 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'The process was canceled.'**
   String get theProcessWasCanceled;
-
-  /// No description provided for @join.
-  ///
-  /// In en, this message translates to:
-  /// **'Join'**
-  String get join;
 
   /// No description provided for @searchOrEnterHomeserverAddress.
   ///
@@ -4961,6 +4916,36 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'{sender}: {message}'**
   String senderMessage(String sender, String message);
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @willBeCreatedInSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Will be created in space {space}.'**
+  String willBeCreatedInSpace(String space);
+
+  /// No description provided for @newGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'New group'**
+  String get newGroup;
+
+  /// No description provided for @spoiler.
+  ///
+  /// In en, this message translates to:
+  /// **'Spoiler'**
+  String get spoiler;
+
+  /// No description provided for @groupNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Cupcake fan club'**
+  String get groupNameHint;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

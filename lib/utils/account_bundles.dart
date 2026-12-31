@@ -101,6 +101,6 @@ extension AccountBundlesExtension on Client {
     final data = AccountBundles.fromJson(
       accountData[accountBundlesType]?.content ?? {},
     );
-    return data.prefix!;
+    return data.prefix ?? '';
   }
 }

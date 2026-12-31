@@ -133,7 +133,7 @@ Future<String> _describeFileSend(
   String roomId,
   String fileName,
 ) async {
-  final room = client.getRoomById(roomId);
+  final room = client.getRoomById(RoomId(roomId));
   if (room == null) return 'room $roomId not found in the user 1 client';
   final Timeline timeline;
   try {
@@ -215,7 +215,7 @@ extension on FluffyChatTester {
     String roomId,
     bool Function(Event event) test,
   ) async {
-    final room = client.getRoomById(roomId);
+    final room = client.getRoomById(RoomId(roomId));
     if (room == null) return null;
     final timeline = await room.getTimeline();
     try {
@@ -224,6 +224,12 @@ extension on FluffyChatTester {
       timeline.cancelSubscriptions();
     }
   }
+
+  /// The membership of [userId] as synced to the database. A room that is only
+  /// partly loaded keeps new members out of `room.getState`, and nothing on
+  /// METAL's chat page loads them because it hides the membership lines.
+  Future<Membership?> _storedMembership(Room room, String userId) async =>
+      (await room.client.database.getUser(UserId(userId), room))?.membership;
 
   /// Shows the chat list. The app router is static, so a flow that ended in a
   /// chat would otherwise leave the next flow (and the final logout) there.
@@ -312,23 +318,24 @@ extension on FluffyChatTester {
     await waitFor(text);
   }
 
-  /// Creates a group through the UI, invites user 2 through the UI, lets user
-  /// 2 accept, and leaves the new group's chat open. Returns user 1's room.
+  /// Creates a group through the UI with user 2 selected on the new group
+  /// page, lets user 2 accept, and leaves the new group's chat open. Returns
+  /// user 1's room.
   Future<Room> _createGroupWithUser2(Client user2, String groupName) async {
     final user2Id = user2.userID!;
 
     await tapOn(FloatingActionButton);
     await tapOn('Create group');
-    await enterText(TextField, groupName);
-    await scrollUntilVisible('Create a group and invite users');
-    await tapOn('Create a group and invite users');
+    await enterText(TextField, groupName, index: 0);
 
-    // Invite page: search for user 2 by Matrix ID and invite.
-    await waitFor('Invite contact');
-    await enterText(TextField, user2Id, index: 0);
-    final inviteTile = find.widgetWithText(ListTile, user2Id);
-    await waitFor(inviteTile);
-    await tapOn(find.descendant(of: inviteTile, matching: find.text('Invite')));
+    // Search for user 2 by Matrix ID on the same page and select them.
+    await enterText(TextField, user2Id, index: 1);
+    final userTile = find.widgetWithText(CheckboxListTile, user2Id);
+    await waitFor(userTile);
+    await tapOn(userTile);
+    await waitFor(FilterChip);
+    await tapOn('Create');
+    await waitFor(Key('chat_input_field'));
 
     final room = await _eventually<Room>(
       () async => _appClient.rooms.firstWhereOrNull((r) => r.name == groupName),
@@ -337,11 +344,7 @@ extension on FluffyChatTester {
 
     // User 1's client records the invite for user 2.
     await _eventually<bool>(
-      () async =>
-          room
-                  .getState(EventTypes.RoomMember, user2Id)
-                  ?.content['membership'] ==
-              Membership.invite.name
+      () async => await _storedMembership(room, user2Id) == Membership.invite
           ? true
           : null,
       'invite for user 2 in the room state of user 1',
@@ -362,21 +365,12 @@ extension on FluffyChatTester {
 
     // User 1's client sees user 2 as joined.
     await _eventually<bool>(
-      () async =>
-          room
-                  .getState(EventTypes.RoomMember, user2Id)
-                  ?.content['membership'] ==
-              Membership.join.name
+      () async => await _storedMembership(room, user2Id) == Membership.join
           ? true
           : null,
       'user 2 joined in the room state of user 1',
     );
 
-    // Leave the invite page and the chat's default page, open the group.
-    await goBack();
-    await goBack();
-    await tapOn(groupName);
-    await waitFor(Key('chat_input_field'));
     return room;
   }
 
@@ -414,12 +408,12 @@ extension on FluffyChatTester {
 
       // User 2 accepts the DM invite before the message is sent.
       final invited = await _eventually<Room>(() async {
-        final r = user2.getRoomById(dmRoomId);
+        final r = user2.getRoomById(RoomId(dmRoomId));
         return r != null && r.membership == Membership.invite ? r : null;
       }, 'DM invite on user 2');
       await invited.join();
       await _eventually<Room>(() async {
-        final r = user2.getRoomById(dmRoomId);
+        final r = user2.getRoomById(RoomId(dmRoomId));
         return r != null && r.membership == Membership.join ? r : null;
       }, 'user 2 joined the DM in its own client');
 
@@ -448,7 +442,7 @@ extension on FluffyChatTester {
       expect(received.body, text);
       expect(received.messageType, MessageTypes.Text);
       expect(
-        user2.getRoomById(dmRoomId)?.isDirectChat,
+        user2.getRoomById(RoomId(dmRoomId))?.isDirectChat,
         isTrue,
         reason: 'the room must be a direct chat for user 2',
       );
@@ -525,8 +519,9 @@ extension on FluffyChatTester {
       );
       await tester.pumpAndSettle();
       await waitFor('Send image');
-      // Compression would re-encode the PNG; keep the bytes for the check.
-      await tapOn(find.byType(Switch));
+      // Compression (the first switch, the second is "Spoiler") would re-encode
+      // the PNG; keep the bytes for the check.
+      await tapOn(find.byType(Switch), index: 0);
       await tapOn('Send');
 
       final Event sent;
@@ -667,12 +662,17 @@ extension on FluffyChatTester {
 
       await tapOn(FloatingActionButton);
       await tapOn('Create group');
-      await enterText(TextField, groupName);
-      await scrollUntilVisible('Create a group and invite users');
-      await tapOn('Create a group and invite users');
+      await enterText(TextField, groupName, index: 0);
+      await tapOn('Create');
+      await waitFor(Key('chat_input_field'));
 
-      // The invite screen: title "Invite contact", a search field, and a
-      // tile with an "Invite" button for every result.
+      // The invite screen, opened from the chat details: title "Invite
+      // contact", a search field, and a tile with an "Invite" button for every
+      // result.
+      await tapOn(groupName);
+      await waitFor('Chat details');
+      await scrollUntilVisible('Invite');
+      await tapOn('Invite');
       await waitFor('Invite contact');
       await enterText(TextField, user2Id, index: 0);
       final inviteTile = find.widgetWithText(ListTile, user2Id);
@@ -704,11 +704,14 @@ extension on FluffyChatTester {
         reason: 'user 1 must record user 2 as invited, not joined',
       );
 
-      // ... and the invite screen now lists user 2 as a participant, whose
-      // button is disabled so a second invite cannot be sent.
-      await waitFor(
-        find.descendant(of: inviteTile, matching: find.text('Participant')),
+      // ... and the invite screen now lists user 2 as invited, and the button
+      // is disabled so a second invite cannot be sent.
+      final invitedButton = find.descendant(
+        of: inviteTile,
+        matching: find.widgetWithText(TextButton, 'Invited'),
       );
+      await waitFor(invitedButton);
+      expect(tester.widget<TextButton>(invitedButton).onPressed, isNull);
     });
   }
 
@@ -821,9 +824,9 @@ extension on FluffyChatTester {
       await tapOn(find.byTooltip('Edit image'));
       final rotateRight = find.byTooltip('Rotate right');
       await waitFor(rotateRight);
-      // The invite page's "Contact has been invited to the group" SnackBar
-      // can still cover the button for about 4 s, and a tap on it is lost
-      // (see _sendTextInOpenChat). Wait until the button is hit-testable.
+      // A SnackBar can still cover the button for about 4 s, and a tap on it
+      // is lost (see _sendTextInOpenChat). Wait until the button is
+      // hit-testable.
       await _eventually<bool>(
         () async =>
             rotateRight.hitTestable().evaluate().isNotEmpty ? true : null,
@@ -841,8 +844,9 @@ extension on FluffyChatTester {
       await tester.pumpAndSettle();
       await waitFor('Send image');
 
-      // Compression would re-encode the PNG; keep the bytes for the check.
-      await tapOn(find.byType(Switch));
+      // Compression (the first switch, the second is "Spoiler") would re-encode
+      // the PNG; keep the bytes for the check.
+      await tapOn(find.byType(Switch), index: 0);
       await tapOn('Send');
 
       // The fresh room holds this one image only, so it is found by type,

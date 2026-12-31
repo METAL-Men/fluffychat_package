@@ -30,7 +30,7 @@ class L10nTr extends L10n {
   String get undo => 'Geri';
 
   @override
-  String get clear => 'Sil';
+  String get clear => 'Temizle';
 
   @override
   String get eraser => 'Silgi';
@@ -161,13 +161,14 @@ class L10nTr extends L10n {
 
   @override
   String get areGuestsAllowedToJoin =>
-      'Misafir kullanıcıların katılmasına izin veriliyor mu';
+      'Misafir kullanıcıların katılmasına izin veriliyor mu?';
 
   @override
   String get areYouSure => 'Emin misiniz?';
 
   @override
-  String get discardEdits => 'You have unsaved changes. Discard your edits?';
+  String get discardEdits =>
+      'Kaydedilmemiş değişiklikleriniz var. Düzenlemeleriniz atılsın mı?';
 
   @override
   String get areYouSureYouWantToLogout =>
@@ -251,12 +252,12 @@ class L10nTr extends L10n {
 
   @override
   String changedTheChatDescription(Object username) {
-    return '$username changed the chat description';
+    return '$username sohbet açıklamasını değiştirdi';
   }
 
   @override
   String changedTheChatName(Object username) {
-    return '$username changed the chat name';
+    return '$username sohbet adını değiştirdi';
   }
 
   @override
@@ -462,7 +463,13 @@ class L10nTr extends L10n {
 
   @override
   String countParticipants(int count) {
-    return '$count katılımcı';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count katılımcı',
+      one: '1 katılımcı',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -514,9 +521,6 @@ class L10nTr extends L10n {
 
   @override
   String get devices => 'Aygıtlar';
-
-  @override
-  String get directChats => 'Doğrudan Sohbetler';
 
   @override
   String get displaynameHasBeenChanged => 'Görünen ad değiştirildi';
@@ -630,9 +634,6 @@ class L10nTr extends L10n {
   String get chatDescriptionHasBeenChanged => 'Sohbet açıklaması değişti';
 
   @override
-  String get groupIsPublic => 'Grup herkese açık';
-
-  @override
   String get groups => 'Gruplar';
 
   @override
@@ -726,7 +727,7 @@ class L10nTr extends L10n {
   }
 
   @override
-  String get isTyping => 'yazıyor…';
+  String get isTyping => 'yazıyor';
 
   @override
   String joinedTheChat(String username) {
@@ -1029,14 +1030,14 @@ class L10nTr extends L10n {
 
   @override
   String sendingFilesDoNotExit(int count) {
-    return 'Sending $count files... Please do not exit!';
+    return '$count dosya gönderiliyor... Lütfen çıkmayın!';
   }
 
   @override
   String get roomVersion => 'Oda sürümü';
 
   @override
-  String get compressingVideo => 'Compressing video...';
+  String get compressingVideo => 'Video sıkıştırılıyor...';
 
   @override
   String get saveFile => 'Dosyayı kaydet';
@@ -1136,9 +1137,6 @@ class L10nTr extends L10n {
   String get sourceCode => 'Kaynak kodları';
 
   @override
-  String get spaceIsPublic => 'Alan herkese açık';
-
-  @override
   String get spaceName => 'Alan adı';
 
   @override
@@ -1186,9 +1184,6 @@ class L10nTr extends L10n {
 
   @override
   String get unblockDevice => 'Aygıtın Engellemesini Kaldır';
-
-  @override
-  String get unknownDevice => 'Bilinmeyen aygıt';
 
   @override
   String get unknownEncryptionAlgorithm => 'Bilinmeyen şifreleme algoritması';
@@ -1523,7 +1518,7 @@ class L10nTr extends L10n {
 
   @override
   String get roomUpgradeDescription =>
-      'Sohbet daha sonra yeni oda sürümüyle yeniden oluşturulacaktır. Tüm katılımcılara yeni sohbete geçmeleri gerektiği bildirilecektir. Oda sürümleri hakkında daha fazla bilgiyi https://spec.matrix.org/latest/rooms/ adresinde bulabilirsiniz.';
+      'Sohbet daha sonra yeni oda sürümüyle yeniden oluşturulacak. Tüm katılımcılara yeni sohbete geçmeleri gerektiği bildirilecek. Oda sürümleri hakkında daha fazla bilgiyi https://spec.matrix.org/latest/rooms/ adresinde bulabilirsiniz';
 
   @override
   String get removeDevicesDescription =>
@@ -1569,21 +1564,13 @@ class L10nTr extends L10n {
   }
 
   @override
-  String get searchChatsRooms =>
-      '#sohbetler, @kullanıcılar... için arama yapın';
+  String get searchChatsRooms => '#sohbetler, @kullanıcılar arayın...';
 
   @override
   String get nothingFound => 'Hiçbir şey bulunamadı...';
 
   @override
   String get groupName => 'Grup ismi';
-
-  @override
-  String get createGroupAndInviteUsers =>
-      'Bir grup oluşturun ve kullanıcıları davet edin';
-
-  @override
-  String get groupCanBeFoundViaSearch => 'Grup, arama ile bulunabilir';
 
   @override
   String get wrongRecoveryKey =>
@@ -1636,9 +1623,6 @@ class L10nTr extends L10n {
 
   @override
   String get publicSpaces => 'Herkese açık alanlar';
-
-  @override
-  String get addChatOrSubSpace => 'Sohbet veya alt alan ekle';
 
   @override
   String get thisDevice => 'Bu aygıt:';
@@ -1763,11 +1747,6 @@ class L10nTr extends L10n {
   }
 
   @override
-  String goToSpace(Object space) {
-    return 'Alana git: $space';
-  }
-
-  @override
   String get markAsUnread => 'Okunmadı olarak işaretle';
 
   @override
@@ -1822,11 +1801,11 @@ class L10nTr extends L10n {
 
   @override
   String updateAvailable(String version) {
-    return 'Update $version available';
+    return '$version güncellemesi kullanılabilir';
   }
 
   @override
-  String get download => 'Download';
+  String get download => 'İndir';
 
   @override
   String get sendCanceled => 'Gönderme iptal edildi';
@@ -1853,7 +1832,7 @@ class L10nTr extends L10n {
   String get continueText => 'Devam et';
 
   @override
-  String get blur => 'Blur:';
+  String get blur => 'Bulanıklık:';
 
   @override
   String get opacity => 'Şeffaflık:';
@@ -1915,875 +1894,902 @@ class L10nTr extends L10n {
       'Sohbete girilemiyor. Belki başka birileri konuşmayı kapatmış olabilir.';
 
   @override
-  String get previous => 'Previous';
+  String get previous => 'Önceki';
 
   @override
   String get otherPartyNotLoggedIn =>
-      'The other party is currently not logged in and therefore cannot receive messages!';
+      'Karşı taraf şu anda oturum açmamış, bu yüzden ileti alamıyor!';
 
   @override
   String appWantsToUseForLogin(String server) {
-    return 'Use \'$server\' to log in';
+    return 'Oturum açmak için \'$server\' kullan';
   }
 
   @override
   String get appWantsToUseForLoginDescription =>
-      'You hereby allow the app and website to share information about you.';
+      'Bu işlemle uygulamanın ve web sitesinin sizinle ilgili bilgileri paylaşmasına izin vermiş olursunuz.';
 
   @override
-  String get open => 'Open';
+  String get open => 'Aç';
 
   @override
-  String get waitingForServer => 'Waiting for server...';
+  String get waitingForServer => 'Sunucu bekleniyor...';
 
   @override
-  String get newChatRequest => '📩 New chat request';
+  String get newChatRequest => '📩 Yeni sohbet isteği';
 
   @override
-  String get contentNotificationSettings => 'Content notification settings';
+  String get contentNotificationSettings => 'İçerik bildirim ayarları';
 
   @override
-  String get generalNotificationSettings => 'General notification settings';
+  String get generalNotificationSettings => 'Genel bildirim ayarları';
 
   @override
-  String get roomNotificationSettings => 'Room notification settings';
+  String get roomNotificationSettings => 'Oda bildirim ayarları';
 
   @override
   String get userSpecificNotificationSettings =>
-      'User specific notification settings';
+      'Kullanıcıya özel bildirim ayarları';
 
   @override
-  String get otherNotificationSettings => 'Other notification settings';
+  String get otherNotificationSettings => 'Diğer bildirim ayarları';
 
   @override
-  String get notificationRuleContainsUserName => 'Contains User Name';
+  String get notificationRuleContainsUserName => 'Kullanıcı Adını İçerir';
 
   @override
   String get notificationRuleContainsUserNameDescription =>
-      'Notifies the user when a message contains their username.';
+      'Bir ileti kullanıcı adınızı içerdiğinde sizi bilgilendirir.';
 
   @override
-  String get notificationRuleMaster => 'Mute all notifications';
+  String get notificationRuleMaster => 'Tüm bildirimleri sessize al';
 
   @override
   String get notificationRuleMasterDescription =>
-      'Overrides all other rules and disables all notifications.';
+      'Diğer tüm kuralları geçersiz kılar ve tüm bildirimleri kapatır.';
 
   @override
-  String get notificationRuleSuppressNotices => 'Suppress Automated Messages';
+  String get notificationRuleSuppressNotices => 'Otomatik İletileri Bastır';
 
   @override
   String get notificationRuleSuppressNoticesDescription =>
-      'Suppresses notifications from automated clients like bots.';
+      'Botlar gibi otomatik istemcilerden gelen bildirimleri bastırır.';
 
   @override
-  String get notificationRuleInviteForMe => 'Invite for Me';
+  String get notificationRuleInviteForMe => 'Bana Gelen Davet';
 
   @override
   String get notificationRuleInviteForMeDescription =>
-      'Notifies the user when they are invited to a room.';
+      'Bir odaya davet edildiğinizde sizi bilgilendirir.';
 
   @override
-  String get notificationRuleMemberEvent => 'Member Event';
+  String get notificationRuleMemberEvent => 'Üyelik Olayı';
 
   @override
   String get notificationRuleMemberEventDescription =>
-      'Suppresses notifications for membership events.';
+      'Üyelik olaylarına ilişkin bildirimleri bastırır.';
 
   @override
-  String get notificationRuleIsUserMention => 'User Mention';
+  String get notificationRuleIsUserMention => 'Kullanıcıdan Bahsedilmesi';
 
   @override
   String get notificationRuleIsUserMentionDescription =>
-      'Notifies the user when they are directly mentioned in a message.';
+      'Bir iletide sizden doğrudan bahsedildiğinde sizi bilgilendirir.';
 
   @override
-  String get notificationRuleContainsDisplayName => 'Contains Display Name';
+  String get notificationRuleContainsDisplayName => 'Görünen Adı İçerir';
 
   @override
   String get notificationRuleContainsDisplayNameDescription =>
-      'Notifies the user when a message contains their display name.';
+      'Bir ileti görünen adınızı içerdiğinde sizi bilgilendirir.';
 
   @override
-  String get notificationRuleIsRoomMention => 'Room Mention';
+  String get notificationRuleIsRoomMention => 'Odadan Bahsedilmesi';
 
   @override
   String get notificationRuleIsRoomMentionDescription =>
-      'Notifies the user when there is a room mention.';
+      'Bir odadan bahsedildiğinde sizi bilgilendirir.';
 
   @override
-  String get notificationRuleRoomnotif => 'Room Notification';
+  String get notificationRuleRoomnotif => 'Oda Bildirimi';
 
   @override
   String get notificationRuleRoomnotifDescription =>
-      'Notifies the user when a message contains \'@room\'.';
+      'Bir ileti \'@room\' içerdiğinde sizi bilgilendirir.';
 
   @override
-  String get notificationRuleTombstone => 'Tombstone';
+  String get notificationRuleTombstone => 'Kapatılan Oda';
 
   @override
   String get notificationRuleTombstoneDescription =>
-      'Notifies the user about room deactivation messages.';
+      'Oda kapatma iletileri hakkında sizi bilgilendirir.';
 
   @override
-  String get notificationRuleReaction => 'Reaction';
+  String get notificationRuleReaction => 'Tepki';
 
   @override
   String get notificationRuleReactionDescription =>
-      'Suppresses notifications for reactions.';
+      'Tepkilere ilişkin bildirimleri bastırır.';
 
   @override
-  String get notificationRuleRoomServerAcl => 'Room Server ACL';
+  String get notificationRuleRoomServerAcl => 'Oda Sunucusu ACL';
 
   @override
   String get notificationRuleRoomServerAclDescription =>
-      'Suppresses notifications for room server access control lists (ACL).';
+      'Oda sunucusu erişim denetim listelerine (ACL) ilişkin bildirimleri bastırır.';
 
   @override
-  String get notificationRuleSuppressEdits => 'Suppress Edits';
+  String get notificationRuleSuppressEdits => 'Düzenlemeleri Bastır';
 
   @override
   String get notificationRuleSuppressEditsDescription =>
-      'Suppresses notifications for edited messages.';
+      'Düzenlenen iletilere ilişkin bildirimleri bastırır.';
 
   @override
-  String get notificationRuleCall => 'Call';
+  String get notificationRuleCall => 'Arama';
 
   @override
   String get notificationRuleCallDescription =>
-      'Notifies the user about calls.';
+      'Aramalar hakkında sizi bilgilendirir.';
 
   @override
-  String get notificationRuleEncryptedRoomOneToOne =>
-      'Encrypted Room One-to-One';
+  String get notificationRuleEncryptedRoomOneToOne => 'Şifreli Bire Bir Oda';
 
   @override
   String get notificationRuleEncryptedRoomOneToOneDescription =>
-      'Notifies the user about messages in encrypted one-to-one rooms.';
+      'Şifreli bire bir odalardaki iletiler hakkında sizi bilgilendirir.';
 
   @override
-  String get notificationRuleRoomOneToOne => 'Room One-to-One';
+  String get notificationRuleRoomOneToOne => 'Bire Bir Oda';
 
   @override
   String get notificationRuleRoomOneToOneDescription =>
-      'Notifies the user about messages in one-to-one rooms.';
+      'Bire bir odalardaki iletiler hakkında sizi bilgilendirir.';
 
   @override
-  String get notificationRuleMessage => 'Message';
+  String get notificationRuleMessage => 'İleti';
 
   @override
   String get notificationRuleMessageDescription =>
-      'Notifies the user about general messages.';
+      'Genel iletiler hakkında sizi bilgilendirir.';
 
   @override
-  String get notificationRuleEncrypted => 'Encrypted';
+  String get notificationRuleEncrypted => 'Şifreli';
 
   @override
   String get notificationRuleEncryptedDescription =>
-      'Notifies the user about messages in encrypted rooms.';
+      'Şifreli odalardaki iletiler hakkında sizi bilgilendirir.';
 
   @override
   String get notificationRuleJitsi => 'Jitsi';
 
   @override
   String get notificationRuleJitsiDescription =>
-      'Notifies the user about Jitsi widget events.';
+      'Jitsi araç olayları hakkında sizi bilgilendirir.';
 
   @override
-  String get notificationRuleServerAcl => 'Suppress Server ACL Events';
+  String get notificationRuleServerAcl => 'Sunucu ACL Olaylarını Bastır';
 
   @override
   String get notificationRuleServerAclDescription =>
-      'Suppresses notifications for Server ACL events.';
+      'Sunucu ACL olaylarına ilişkin bildirimleri bastırır.';
 
   @override
   String unknownPushRule(String rule) {
-    return 'Unknown push rule \'$rule\'';
+    return 'Bilinmeyen anlık bildirim kuralı \'$rule\'';
   }
 
   @override
   String sentVoiceMessage(String sender, String duration) {
-    return '🎙️ $duration - Voice message from $sender';
+    return '🎙️ $duration - $sender kişisinden sesli ileti';
   }
 
   @override
   String get deletePushRuleCanNotBeUndone =>
-      'If you delete this notification setting, this can not be undone.';
+      'Bu bildirim ayarını silerseniz bu işlem geri alınamaz.';
 
   @override
-  String get more => 'More';
+  String get more => 'Daha fazla';
 
   @override
-  String get shareKeysWith => 'Share keys with...';
+  String get shareKeysWith => 'Anahtarları şununla paylaş...';
 
   @override
   String get shareKeysWithDescription =>
-      'Which devices should be trusted so that they can read along your messages in encrypted chats?';
+      'Şifreli sohbetlerde iletilerinizi okuyabilmeleri için hangi cihazlara güvenilsin?';
 
   @override
-  String get allDevices => 'All devices';
+  String get allDevices => 'Tüm cihazlar';
 
   @override
   String get crossVerifiedDevicesIfEnabled =>
-      'Cross verified devices if enabled';
+      'Etkinse çapraz doğrulanmış cihazlar';
 
   @override
-  String get crossVerifiedDevices => 'Cross verified devices';
+  String get crossVerifiedDevices => 'Çapraz doğrulanmış cihazlar';
 
   @override
-  String get verifiedDevicesOnly => 'Verified devices only';
+  String get verifiedDevicesOnly => 'Yalnızca doğrulanmış cihazlar';
 
   @override
-  String get takeAPhoto => 'Take a photo';
+  String get takeAPhoto => 'Fotoğraf çek';
 
   @override
-  String get recordAVideo => 'Record a video';
+  String get recordAVideo => 'Video kaydet';
 
   @override
-  String get optionalMessage => '(Optional) message...';
+  String get optionalMessage => '(İsteğe bağlı) ileti...';
 
   @override
-  String get notSupportedOnThisDevice => 'Not supported on this device';
+  String get notSupportedOnThisDevice => 'Bu cihazda desteklenmiyor';
 
   @override
-  String get enterNewChat => 'Enter new chat';
+  String get enterNewChat => 'Yeni sohbete gir';
 
   @override
-  String get approve => 'Approve';
+  String get approve => 'Onayla';
 
   @override
-  String get youHaveKnocked => 'You have knocked';
+  String get youHaveKnocked => 'Kapıyı çaldınız';
 
   @override
   String get pleaseWaitUntilInvited =>
-      'Please wait now, until someone from the room invites you.';
+      'Lütfen odadan biri sizi davet edene kadar bekleyin.';
 
   @override
-  String get commandHint_logout => 'Logout your current device';
+  String get commandHint_logout => 'Geçerli cihazınızda oturumu kapatın';
 
   @override
-  String get commandHint_logoutall => 'Logout all active devices';
+  String get commandHint_logoutall => 'Tüm etkin cihazlarda oturumu kapatın';
 
   @override
-  String get displayNavigationRail => 'Show navigation rail on mobile';
+  String get displayNavigationRail => 'Mobilde gezinme çubuğunu göster';
 
   @override
-  String get customReaction => 'Custom reaction';
+  String get customReaction => 'Özel tepki';
 
   @override
-  String get moreEvents => 'More events';
+  String get moreEvents => 'Daha fazla olay';
 
   @override
-  String get showMore => 'Show more';
+  String get showMore => 'Daha fazla göster';
 
   @override
-  String get showLess => 'Show less';
+  String get showLess => 'Daha az göster';
 
   @override
-  String get declineInvitation => 'Decline invitation';
+  String get declineInvitation => 'Daveti reddet';
 
   @override
-  String get noMessagesYet => 'No messages yet';
+  String get noMessagesYet => 'Henüz ileti yok';
 
   @override
   String get longPressToRecordVoiceMessage =>
-      'Long press to record voice message.';
+      'Sesli ileti kaydetmek için basılı tutun.';
 
   @override
-  String get pause => 'Pause';
+  String get pause => 'Duraklat';
 
   @override
-  String get resume => 'Resume';
+  String get resume => 'Sürdür';
 
   @override
   String get removeFromSpaceDescription =>
-      'The chat will be removed from the space but still appear in your chat list.';
+      'Sohbet alandan kaldırılacak ancak sohbet listenizde görünmeye devam edecek.';
 
   @override
   String countChats(int chats) {
-    return '$chats chats';
+    return '$chats sohbet';
   }
 
   @override
   String spaceMemberOf(String spaces) {
-    return 'Space member of $spaces';
+    return '$spaces alanının üyesi';
   }
 
   @override
   String spaceMemberOfCanKnock(String spaces) {
-    return 'Space member of $spaces can knock';
+    return '$spaces alanının üyeleri kapıyı çalabilir';
   }
 
   @override
-  String get startPoll => 'Start poll';
+  String get startPoll => 'Anket başlat';
 
   @override
-  String get endPoll => 'End poll';
+  String get endPoll => 'Anketi bitir';
 
   @override
-  String get answersVisible => 'Answers visible';
+  String get answersVisible => 'Yanıtlar görünür';
 
   @override
-  String get pollQuestion => 'Poll question';
+  String get pollQuestion => 'Anket sorusu';
 
   @override
-  String get answerOption => 'Answer option';
+  String get answerOption => 'Yanıt seçeneği';
 
   @override
-  String get addAnswerOption => 'Add answer option';
+  String get addAnswerOption => 'Yanıt seçeneği ekle';
 
   @override
-  String get allowMultipleAnswers => 'Allow multiple answers';
+  String get allowMultipleAnswers => 'Birden çok yanıta izin ver';
 
   @override
-  String get pollHasBeenEnded => 'Poll has been ended';
+  String get pollHasBeenEnded => 'Anket sona erdi';
+
+  @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
 
   @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count votes',
-      one: 'One vote',
+      other: '$count oy',
+      one: 'Bir oy',
     );
     return '$_temp0';
   }
 
   @override
   String get answersWillBeVisibleWhenPollHasEnded =>
-      'Answers will be visible when poll has ended';
+      'Yanıtlar anket sona erdiğinde görünür olacak';
 
   @override
-  String get replyInThread => 'Reply in thread';
+  String get replyInThread => 'Konu dizisinde yanıtla';
 
   @override
   String countReplies(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count replies',
-      one: 'One reply',
+      other: '$count yanıt',
+      one: 'Bir yanıt',
     );
     return '$_temp0';
   }
 
   @override
-  String get thread => 'Thread';
+  String get thread => 'Konu dizisi';
 
   @override
-  String get backToMainChat => 'Back to main chat';
+  String get backToMainChat => 'Ana sohbete dön';
 
   @override
-  String get saveChanges => 'Save changes';
+  String get saveChanges => 'Değişiklikleri kaydet';
 
   @override
-  String get createSticker => 'Create sticker or emoji';
+  String get createSticker => 'Çıkartma veya emoji oluştur';
 
   @override
-  String get useAsSticker => 'Use as sticker';
+  String get useAsSticker => 'Çıkartma olarak kullan';
 
   @override
-  String get useAsEmoji => 'Use as emoji';
+  String get useAsEmoji => 'Emoji olarak kullan';
 
   @override
-  String get stickerPackNameAlreadyExists => 'Sticker pack name already exists';
+  String get stickerPackNameAlreadyExists => 'Bu çıkartma paketi adı zaten var';
 
   @override
-  String get newStickerPack => 'New sticker pack';
+  String get newStickerPack => 'Yeni çıkartma paketi';
 
   @override
-  String get stickerPackName => 'Sticker pack name';
+  String get stickerPackName => 'Çıkartma paketi adı';
 
   @override
-  String get attribution => 'Attribution';
+  String get attribution => 'Atıf';
 
   @override
-  String get skipChatBackup => 'Skip chat backup';
+  String get skipChatBackup => 'Sohbet yedeklemesini atla';
 
   @override
   String get skipChatBackupWarning =>
-      'Are you sure? Without enabling the chat backup you may lose access to your messages if you switch your device.';
+      'Emin misiniz? Sohbet yedeklemesini etkinleştirmezseniz cihazınızı değiştirdiğinizde iletilerinize erişimi kaybedebilirsiniz.';
 
   @override
-  String get noMoreResultsFound => 'No more results found';
+  String get noMoreResultsFound => 'Başka sonuç bulunamadı';
 
   @override
   String chatSearchedUntil(String time) {
-    return 'Chat searched until $time';
+    return 'Sohbet $time tarihine kadar arandı';
   }
 
   @override
-  String get federationBaseUrl => 'Federation Base URL';
+  String get federationBaseUrl => 'Federasyon Temel Adresi';
 
   @override
-  String get clientWellKnownInformation => 'Client-Well-Known Information:';
+  String get clientWellKnownInformation => 'Client-Well-Known Bilgileri:';
 
   @override
-  String get baseUrl => 'Base URL';
+  String get baseUrl => 'Temel Adres';
 
   @override
-  String get identityServer => 'Identity Server:';
+  String get identityServer => 'Kimlik Sunucusu:';
 
   @override
   String versionWithNumber(String version) {
-    return 'Version: $version';
+    return 'Sürüm: $version';
   }
 
   @override
-  String get logs => 'Logs';
+  String get logs => 'Günlükler';
 
   @override
-  String get advancedConfigs => 'Advanced Configs';
+  String get advancedConfigs => 'Gelişmiş Yapılandırmalar';
 
   @override
-  String get advancedConfigurations => 'Advanced configurations';
+  String get advancedConfigurations => 'Gelişmiş yapılandırmalar';
 
   @override
-  String get signIn => 'Sign in';
+  String get signIn => 'Oturum aç';
 
   @override
-  String get createNewAccount => 'Create new account';
+  String get createNewAccount => 'Yeni hesap oluştur';
 
   @override
   String get signUpGreeting =>
-      'FluffyChat is decentralized! Select a server where you want to create your account and let\'s go!';
+      'FluffyChat merkeziyetsizdir! Hesabınızı oluşturmak istediğiniz bir sunucu seçin ve başlayalım!';
 
   @override
   String get signInGreeting =>
-      'You already have an account in Matrix? Welcome back! Select your homeserver and sign in.';
+      'Matrix\'te zaten bir hesabınız var mı? Tekrar hoş geldiniz! Ana sunucunuzu seçin ve oturum açın.';
 
   @override
-  String get theProcessWasCanceled => 'The process was canceled.';
-
-  @override
-  String get join => 'Join';
+  String get theProcessWasCanceled => 'İşlem iptal edildi.';
 
   @override
   String get searchOrEnterHomeserverAddress =>
-      'Search or enter homeserver address';
+      'Ana sunucu adresini arayın veya girin';
 
   @override
-  String get matrixId => 'Matrix ID';
+  String get matrixId => 'Matrix kimliği';
 
   @override
-  String get setPowerLevel => 'Set power level';
+  String get setPowerLevel => 'Yetki düzeyini ayarla';
 
   @override
-  String get makeModerator => 'Make moderator';
+  String get makeModerator => 'Moderatör yap';
 
   @override
-  String get makeAdmin => 'Make admin';
+  String get makeAdmin => 'Yönetici yap';
 
   @override
-  String get removeModeratorRights => 'Remove moderator rights';
+  String get removeModeratorRights => 'Moderatör yetkilerini kaldır';
 
   @override
-  String get removeAdminRights => 'Remove admin rights';
+  String get removeAdminRights => 'Yönetici yetkilerini kaldır';
 
   @override
-  String get powerLevel => 'Power level';
+  String get powerLevel => 'Yetki düzeyi';
 
   @override
   String get setPowerLevelDescription =>
-      'Power levels define what a member is allowed to do in this room and usually range between 0 and 100.';
+      'Yetki düzeyleri bir üyenin bu odada neler yapabileceğini belirler ve genellikle 0 ile 100 arasında değişir.';
 
   @override
-  String get owner => 'Owner';
+  String get owner => 'Sahip';
 
   @override
-  String get mute => 'Mute';
+  String get mute => 'Sessize al';
 
   @override
-  String get createNewChat => 'Create new chat';
+  String get createNewChat => 'Yeni sohbet oluştur';
 
   @override
-  String get reset => 'Reset';
+  String get reset => 'Sıfırla';
 
   @override
-  String get supportFluffyChat => 'Support FluffyChat';
+  String get supportFluffyChat => 'FluffyChat\'i destekle';
 
   @override
-  String get support => 'Support';
+  String get support => 'Destek';
 
   @override
-  String get setLowPriority => 'Set low priority';
+  String get setLowPriority => 'Düşük öncelikli yap';
 
   @override
-  String get unsetLowPriority => 'Unset low priority';
+  String get unsetLowPriority => 'Düşük önceliği kaldır';
 
   @override
-  String get playSoundOnNotification => 'Play sound on notification';
+  String get playSoundOnNotification => 'Bildirimde ses çal';
 
   @override
-  String get addTag => 'Add tag';
+  String get addTag => 'Etiket ekle';
 
   @override
-  String get removeTag => 'Remove tag';
+  String get removeTag => 'Etiketi kaldır';
 
   @override
-  String get tagName => 'Tag name';
+  String get tagName => 'Etiket adı';
 
   @override
-  String get createNewTag => 'Create new tag';
+  String get createNewTag => 'Yeni etiket oluştur';
 
   @override
-  String get hideRoomsInSpaces => 'Hide rooms that are in a space';
+  String get hideRoomsInSpaces => 'Bir alanda bulunan odaları gizle';
 
   @override
   String get possibleByYou =>
-      'This release was only possible thanks to your support. FluffyChat remains free, open-source, and entirely community-driven.';
+      'Bu sürüm yalnızca sizin desteğinizle mümkün oldu. FluffyChat ücretsiz, açık kaynaklı ve tamamen topluluk odaklı olmaya devam ediyor.';
 
   @override
-  String get showThumbnailsInTimeline => 'Show thumbnails of images and videos';
+  String get showThumbnailsInTimeline =>
+      'Görsellerin ve videoların küçük resimlerini göster';
 
   @override
-  String get appSubtitle => 'Secure [matrix] Communication';
+  String get appSubtitle => 'Güvenli [matrix] İletişimi';
 
   @override
   String get appDescription =>
-      'Communicate encrypted over the decentralized [matrix] network in an easy and accessible way for everyone.';
+      'Merkeziyetsiz [matrix] ağı üzerinden, herkes için kolay ve erişilebilir biçimde şifreli iletişim kurun.';
 
   @override
-  String get interactiveVerification => 'Interactive verification';
+  String get interactiveVerification => 'Etkileşimli doğrulama';
 
   @override
   String get interactiveVerificationDescription =>
-      'If you are next to each other or communicate via a secure channel then you can verify all devices at once by comparing a security number or emojis.';
+      'Yan yanaysanız veya güvenli bir kanal üzerinden iletişim kuruyorsanız, bir güvenlik numarasını veya emojileri karşılaştırarak tüm cihazları tek seferde doğrulayabilirsiniz.';
 
   @override
   String countUnverifiedDevices(int count) {
-    return '$count unverified devices in the chat.';
+    return 'Sohbette $count doğrulanmamış cihaz var.';
   }
 
   @override
-  String get encryptedMessage => 'Encrypted message';
+  String get encryptedMessage => 'Şifreli ileti';
 
   @override
-  String get unencryptedMessage => 'Unencrypted message';
+  String get unencryptedMessage => 'Şifrelenmemiş ileti';
 
   @override
   String get messageCanOnlyBeReadByUser =>
-      'Your message is end to end encrypted and can only be read by this user:';
+      'İletiniz uçtan uca şifrelidir ve yalnızca şu kullanıcı tarafından okunabilir:';
 
   @override
   String get messageCanOnlyBeReadByUsers =>
-      'Your message is end to end encrypted and can only be read by these users:';
+      'İletiniz uçtan uca şifrelidir ve yalnızca şu kullanıcılar tarafından okunabilir:';
 
   @override
   String publicKey(String key) {
-    return 'Public key: $key';
+    return 'Açık anahtar: $key';
   }
 
   @override
-  String get deviceIdentityKey => 'Device identity key';
+  String get deviceIdentityKey => 'Cihaz kimlik anahtarı';
 
   @override
   String get restoreBootstrapEmptyDevicesDescription =>
-      'Please enter your passphrase or recovery key to verify this device and get access to your encrypted message backup.';
+      'Bu cihazı doğrulamak ve şifreli ileti yedeğinize erişmek için lütfen parolanızı veya kurtarma anahtarınızı girin.';
 
   @override
   String get restoreBootstrapDevicesDescription =>
-      'Please pick one of your other devices, to verify this session:';
+      'Bu oturumu doğrulamak için lütfen diğer cihazlarınızdan birini seçin:';
 
   @override
-  String get resetAccount => 'Reset account';
+  String get resetAccount => 'Hesabı sıfırla';
 
   @override
-  String get restoreCryptoIdentity => 'Restore Crypto Identity';
+  String get restoreCryptoIdentity => 'Kripto Kimliğini Geri Yükle';
 
   @override
-  String get resetCryptoIdentity => 'Reset Crypto Identity';
+  String get resetCryptoIdentity => 'Kripto Kimliğini Sıfırla';
 
   @override
-  String get setUpCryptoIdentity => 'Set Up Crypto Identity';
+  String get setUpCryptoIdentity => 'Kripto Kimliğini Kur';
 
   @override
   String get waitingForKeys =>
-      'Waiting for keys... Please keep the other device active.';
+      'Anahtarlar bekleniyor... Lütfen diğer cihazı etkin tutun.';
 
   @override
-  String get noKeysTransmitted => 'No keys transmitted. Please try again.';
+  String get noKeysTransmitted =>
+      'Hiçbir anahtar aktarılmadı. Lütfen yeniden deneyin.';
 
   @override
-  String get unlock => 'Unlock';
+  String get unlock => 'Kilidi aç';
 
   @override
-  String get openFile => 'Open file';
+  String get openFile => 'Dosyayı aç';
 
   @override
   String get resetAccountWarning =>
-      'When you reset your account you will lose the access to your old messages forever. All your current devices need to be verified again. Please only perform this action when you have no other devices left to verify your session and you have lost your recovery key and passphrase!';
+      'Hesabınızı sıfırladığınızda eski iletilerinize erişiminizi kalıcı olarak kaybedersiniz. Mevcut tüm cihazlarınızın yeniden doğrulanması gerekir. Bu işlemi yalnızca oturumunuzu doğrulayacak başka cihazınız kalmadıysa ve kurtarma anahtarınızı ile parolanızı kaybettiyseniz yapın!';
 
   @override
   String get newPassphraseDescription =>
-      'FluffyChat uses end to end encryption. To not lose your messages, please choose a strong passphrase to secure your crypto identity and your encrypted message backup.';
+      'FluffyChat uçtan uca şifreleme kullanır. İletilerinizi kaybetmemek için lütfen kripto kimliğinizi ve şifreli ileti yedeğinizi korumak üzere güçlü bir parola seçin.';
 
   @override
-  String get newPassphrase => 'New passphrase';
+  String get newPassphrase => 'Yeni parola';
 
   @override
-  String get repeatPassphrase => 'Repeat passphrase';
+  String get repeatPassphrase => 'Parolayı yinele';
 
   @override
-  String get passphrasesMatch => 'Passphrases match';
+  String get passphrasesMatch => 'Parolalar eşleşiyor';
 
   @override
-  String get passphraseLengthRequirement => 'At least 12 characters long.';
+  String get passphraseLengthRequirement => 'En az 12 karakter uzunluğunda.';
 
   @override
   String get passphraseUpperAndLowerCaseRequirement =>
-      'Contains uppercase and lowercase characters.';
+      'Büyük ve küçük harf içeriyor.';
 
   @override
   String get passphraseSpecialCharactersRequirement =>
-      'Contains special characters.';
+      'Özel karakter içeriyor.';
 
   @override
-  String get passphraseNumberRequirement => 'Contains one numbers.';
+  String get passphraseNumberRequirement => 'Bir rakam içeriyor.';
 
   @override
   String get storeRecoveryKeyDescription =>
-      'Please note down your recovery key to be able to restore your encrypted messages and your crypto identity on.';
+      'Şifreli iletilerinizi ve kripto kimliğinizi geri yükleyebilmek için lütfen kurtarma anahtarınızı not edin.';
 
   @override
-  String get saveAsFile => 'Save as file';
+  String get saveAsFile => 'Dosya olarak kaydet';
 
   @override
-  String get youAreReadyToStart => 'You are ready to start!';
+  String get youAreReadyToStart => 'Başlamaya hazırsınız!';
 
   @override
-  String get noUserKeyFound => 'No user key found';
+  String get noUserKeyFound => 'Kullanıcı anahtarı bulunamadı';
 
   @override
   String knownSince(String date) {
-    return 'Known since: $date';
+    return 'Şu tarihten beri biliniyor: $date';
   }
 
   @override
-  String get unsignedDevice => 'Unsigned device';
+  String get unsignedDevice => 'İmzalanmamış cihaz';
 
   @override
-  String get signedDevice => 'Signed device';
+  String get signedDevice => 'İmzalanmış cihaz';
 
   @override
-  String get noCurve25519KeyFound => 'No curve25519 key found';
+  String get noCurve25519KeyFound => 'curve25519 anahtarı bulunamadı';
 
   @override
-  String get messageNotDecryptable => 'Message not decryptable';
+  String get messageNotDecryptable => 'İletinin şifresi çözülemiyor';
 
   @override
-  String get today => 'Today';
+  String get today => 'Bugün';
 
   @override
-  String get sending => 'Sending';
+  String get sending => 'Gönderiliyor';
 
   @override
-  String get generatingThumbnail => 'Generating thumbnail';
+  String get generatingThumbnail => 'Küçük resim oluşturuluyor';
 
   @override
-  String get encrypting => 'Encrypting';
+  String get encrypting => 'Şifreleniyor';
 
   @override
-  String get uploading => 'Uploading';
+  String get uploading => 'Yükleniyor';
 
   @override
-  String get edited => '(edited)';
+  String get edited => '(düzenlendi)';
 
   @override
-  String get couldNotBeSent => 'Could not be sent';
+  String get couldNotBeSent => 'Gönderilemedi';
 
   @override
-  String get yesterday => 'Yesterday';
+  String get yesterday => 'Dün';
 
   @override
-  String get resetRecoveryKey => 'Reset recovery key';
+  String get resetRecoveryKey => 'Kurtarma anahtarını sıfırla';
 
   @override
   String get pleaseEnter6Digits =>
-      'Please enter 6 digits to enable the app lock.';
+      'Uygulama kilidini etkinleştirmek için lütfen 6 haneli bir sayı girin.';
 
   @override
-  String get disableAppLock => 'Disable app lock';
+  String get disableAppLock => 'Uygulama kilidini devre dışı bırak';
 
   @override
   String get disableAppLockAreYouSure =>
-      'Are you sure you want to disable the app lock?';
+      'Uygulama kilidini devre dışı bırakmak istediğinizden emin misiniz?';
 
   @override
-  String get enableBiometrics => 'Enable biometric authentication';
+  String get enableBiometrics => 'Biyometrik kimlik doğrulamayı etkinleştir';
 
   @override
-  String get disableBiometrics => 'Disable biometric authentication';
+  String get disableBiometrics =>
+      'Biyometrik kimlik doğrulamayı devre dışı bırak';
 
   @override
   String get biometricsDescription =>
-      'With biometric authentication you can unlock the app with your face or your fingerprint. The capabilities depend on your device.';
+      'Biyometrik kimlik doğrulamayla uygulamanın kilidini yüzünüz veya parmak izinizle açabilirsiniz. Olanaklar cihazınıza bağlıdır.';
 
   @override
-  String get useAppLock => 'Use app lock';
+  String get useAppLock => 'Uygulama kilidini kullan';
 
   @override
-  String get unlockWithBiometrics => 'Unlock with biometric authentication';
+  String get unlockWithBiometrics => 'Biyometrik kimlik doğrulamayla kilidi aç';
 
   @override
-  String get resetPin => 'Reset pin';
+  String get resetPin => 'PIN\'i sıfırla';
 
   @override
   String forwardCountMessages(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count messages',
-      one: 'one message',
+      other: '$count ileti',
+      one: 'Bir ileti',
     );
-    return 'Forward $_temp0?';
+    return '$_temp0 iletilsin mi?';
   }
 
   @override
-  String get loadingMessages => 'Loading messages...';
+  String get loadingMessages => 'İletiler yükleniyor...';
 
   @override
   String get buildDoesNotSupportFirebase =>
-      'This build does not support firebase cloud messaging.';
+      'Bu derleme Firebase Cloud Messaging\'i desteklemiyor.';
 
   @override
   String get unableToRegisterDeviceForFirebase =>
-      'Unable to register device for firebase cloud messaging.';
+      'Cihaz Firebase Cloud Messaging için kaydedilemiyor.';
 
   @override
-  String get unifiedPushDistributors => 'Unified Push distributors:';
+  String get unifiedPushDistributors => 'Unified Push dağıtıcıları:';
 
   @override
-  String get doubleTapToReact => 'Double-tap to react';
+  String get doubleTapToReact => 'Tepki vermek için iki kez dokun';
 
   @override
   String get doubleTapToReactDescription =>
-      'Double-tap a message to react instead of selecting text';
+      'Metin seçmek yerine tepki vermek için bir iletiye iki kez dokunun';
 
   @override
-  String get doubleTapReaction => 'Double-tap reaction';
+  String get doubleTapReaction => 'İki kez dokunma tepkisi';
 
   @override
-  String get shareCrashReports => 'Share crash reports';
+  String get shareCrashReports => 'Çökme raporlarını paylaş';
 
   @override
   String get shareCrashReportsDescription =>
-      'Automatically share crash reports with the developers?';
+      'Çökme raporları geliştiricilerle otomatik olarak paylaşılsın mı?';
 
   @override
   String countActiveCallMembers(int count) {
-    return '$count active call members';
+    return '$count etkin arama katılımcısı';
   }
 
   @override
-  String get enterCall => 'Enter call';
+  String get enterCall => 'Aramaya katıl';
 
   @override
   String get videoCallsBetaWarning =>
-      'Video calls are a beta feature. There might be bugs or unexpected behavior. We would be happy to hear about your feedback.';
+      'Görüntülü aramalar beta aşamasında bir özelliktir. Hatalar veya beklenmedik davranışlar olabilir. Geri bildiriminizi duymaktan memnuniyet duyarız.';
 
   @override
-  String get noDevicesFound => 'No devices found';
+  String get noDevicesFound => 'Cihaz bulunamadı';
 
   @override
-  String get incomingCall => 'Incoming call';
+  String get incomingCall => 'Gelen arama';
 
   @override
-  String get videoCall => 'Video call';
+  String get videoCall => 'Görüntülü arama';
 
   @override
-  String get voiceCall => 'Voice call';
+  String get voiceCall => 'Sesli arama';
 
   @override
-  String get missedCall => 'Missed call';
+  String get missedCall => 'Cevapsız arama';
 
   @override
-  String get callBack => 'Call back';
+  String get callBack => 'Geri ara';
 
   @override
-  String get hangUp => 'Hang up';
+  String get hangUp => 'Aramayı sonlandır';
 
   @override
-  String get waitingForParticipant => 'Waiting for participant...';
+  String get waitingForParticipant => 'Katılımcı bekleniyor...';
 
   @override
-  String get decline => 'Decline';
+  String get decline => 'Reddet';
 
   @override
-  String get startCall => 'Start call';
+  String get startCall => 'Arama başlat';
 
   @override
-  String get selectCamera => 'Select camera';
+  String get selectCamera => 'Kamera seç';
 
   @override
-  String get selectMicrophone => 'Select microphone';
+  String get selectMicrophone => 'Mikrofon seç';
 
   @override
-  String get selectSpeaker => 'Select speaker';
+  String get selectSpeaker => 'Hoparlör seç';
 
   @override
-  String get toggleMicrophone => 'Toggle microphone';
+  String get toggleMicrophone => 'Mikrofonu aç/kapat';
 
   @override
-  String get toggleCamera => 'Toggle camera';
+  String get toggleCamera => 'Kamerayı aç/kapat';
 
   @override
-  String get startScreensharing => 'Start screensharing';
+  String get startScreensharing => 'Ekran paylaşımını başlat';
 
   @override
-  String get stopScreensharing => 'Stop screensharing';
+  String get stopScreensharing => 'Ekran paylaşımını durdur';
 
   @override
-  String get raiseHand => 'Raise hand';
+  String get raiseHand => 'El kaldır';
 
   @override
-  String get stopRaiseHand => 'Stop raise hand';
+  String get stopRaiseHand => 'Eli indir';
 
   @override
-  String get preferSpeaker => 'Prefer speaker';
+  String get preferSpeaker => 'Hoparlörü tercih et';
 
   @override
   String unexpectedErrorOccurded(String msg) {
-    return 'Unfortunately, an unexpected error has occurred: $msg';
+    return 'Ne yazık ki beklenmeyen bir hata oluştu: $msg';
   }
 
   @override
   String incomingCallFrom(String user) {
-    return 'Incoming call from $user';
+    return '$user kişisinden gelen arama';
   }
 
   @override
   String serverRespondedWithError(String error) {
-    return 'The server has replied with an error message: $error';
+    return 'Sunucu bir hata iletisiyle yanıt verdi: $error';
   }
 
   @override
-  String get sharedLocation => 'Shared location';
+  String get sharedLocation => 'Paylaşılan konum';
 
   @override
-  String get pasteImage => 'Paste image';
+  String get pasteImage => 'Görsel yapıştır';
 
   @override
-  String get noImageInClipboard => 'No image in clipboard';
+  String get noImageInClipboard => 'Panoda görsel yok';
 
   @override
-  String get doYouAlsoWantToBlock => 'Do you also want to block this user?';
+  String get doYouAlsoWantToBlock =>
+      'Bu kullanıcıyı da engellemek istiyor musunuz?';
 
   @override
-  String get declineAndBlock => 'Decline and block';
+  String get declineAndBlock => 'Reddet ve engelle';
 
   @override
   String senderHasInvitedYouToTheChat(String sender, String nameOrAlias) {
-    return '$sender has invited you to the chat \'$nameOrAlias\'.';
+    return '$sender sizi \'$nameOrAlias\' sohbetine davet etti.';
   }
 
   @override
   String senderHasInvitedYouToTheSpace(String sender, String nameOrAlias) {
-    return '$sender has invited you to the space \'$nameOrAlias\'.';
+    return '$sender sizi \'$nameOrAlias\' alanına davet etti.';
   }
 
   @override
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

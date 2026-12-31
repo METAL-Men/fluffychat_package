@@ -9,34 +9,34 @@ class L10nHr extends L10n {
   L10nHr([String locale = 'hr']) : super(locale);
 
   @override
-  String get editImage => 'Edit image';
+  String get editImage => 'Uredi sliku';
 
   @override
-  String get rotateLeft => 'Rotate left';
+  String get rotateLeft => 'Okreni lijevo';
 
   @override
-  String get rotateRight => 'Rotate right';
+  String get rotateRight => 'Okreni desno';
 
   @override
-  String get mirror => 'Mirror';
+  String get mirror => 'Zrcali';
 
   @override
-  String get save => 'Save';
+  String get save => 'Spremi';
 
   @override
-  String get draw => 'Draw';
+  String get draw => 'Crtaj';
 
   @override
-  String get undo => 'Undo';
+  String get undo => 'Poništi';
 
   @override
-  String get clear => 'Clear';
+  String get clear => 'Izbriši';
 
   @override
-  String get eraser => 'Eraser';
+  String get eraser => 'Gumica';
 
   @override
-  String get crop => 'Crop';
+  String get crop => 'Odreži';
 
   @override
   String get repeatPassword => 'Ponovi lozinku';
@@ -82,7 +82,7 @@ class L10nHr extends L10n {
   String get account => 'Račun';
 
   @override
-  String get accountsAndSettings => 'Accounts and settings';
+  String get accountsAndSettings => 'Računi i postavke';
 
   @override
   String activatedEndToEndEncryption(String username) {
@@ -166,7 +166,8 @@ class L10nHr extends L10n {
   String get areYouSure => 'Stvarno to želiš?';
 
   @override
-  String get discardEdits => 'You have unsaved changes. Discard your edits?';
+  String get discardEdits =>
+      'Imaš nespremljenih promjena. Odbaciti tvoje promjene?';
 
   @override
   String get areYouSureYouWantToLogout => 'Stvarno se želiš odjaviti?';
@@ -522,9 +523,6 @@ class L10nHr extends L10n {
   String get devices => 'Uređaji';
 
   @override
-  String get directChats => 'Izravni chatovi';
-
-  @override
   String get displaynameHasBeenChanged => 'Prikazno ime je promijenjeno';
 
   @override
@@ -635,9 +633,6 @@ class L10nHr extends L10n {
   String get chatDescriptionHasBeenChanged => 'Opis chata je promijenjen';
 
   @override
-  String get groupIsPublic => 'Grupa je javna';
-
-  @override
   String get groups => 'Grupe';
 
   @override
@@ -732,7 +727,7 @@ class L10nHr extends L10n {
   }
 
   @override
-  String get isTyping => 'tipka …';
+  String get isTyping => 'tipka';
 
   @override
   String joinedTheChat(String username) {
@@ -1034,14 +1029,14 @@ class L10nHr extends L10n {
 
   @override
   String sendingFilesDoNotExit(int count) {
-    return 'Sending $count files... Please do not exit!';
+    return 'Šalju se $count datoteke … Nemoj izaći!';
   }
 
   @override
   String get roomVersion => 'Verzija sobe';
 
   @override
-  String get compressingVideo => 'Compressing video...';
+  String get compressingVideo => 'Komprimiranje videa …';
 
   @override
   String get saveFile => 'Spremi datoteku';
@@ -1141,9 +1136,6 @@ class L10nHr extends L10n {
   String get sourceCode => 'Izvorni kȏd';
 
   @override
-  String get spaceIsPublic => 'Prostor je javan';
-
-  @override
   String get spaceName => 'Ime prostora';
 
   @override
@@ -1191,9 +1183,6 @@ class L10nHr extends L10n {
 
   @override
   String get unblockDevice => 'Deblokiraj uređaj';
-
-  @override
-  String get unknownDevice => 'Nepoznat uređaj';
 
   @override
   String get unknownEncryptionAlgorithm => 'Nepoznat algoritam šifriranja';
@@ -1584,12 +1573,6 @@ class L10nHr extends L10n {
   String get groupName => 'Ime grupe';
 
   @override
-  String get createGroupAndInviteUsers => 'Stvori grupu i pozovi korisnike';
-
-  @override
-  String get groupCanBeFoundViaSearch => 'Grupa se može pronaći putem pretrage';
-
-  @override
   String get wrongRecoveryKey =>
       'Oprosti … čini se da ovo nije ispravan ključ za obnavljanje.';
 
@@ -1638,9 +1621,6 @@ class L10nHr extends L10n {
 
   @override
   String get publicSpaces => 'Javni prostori';
-
-  @override
-  String get addChatOrSubSpace => 'Dodaj chat ili podpodručje';
 
   @override
   String get thisDevice => 'Ovaj uređaj:';
@@ -1766,11 +1746,6 @@ class L10nHr extends L10n {
   }
 
   @override
-  String goToSpace(Object space) {
-    return 'Idi u prostor: $space';
-  }
-
-  @override
   String get markAsUnread => 'Označi kao nepročitano';
 
   @override
@@ -1825,11 +1800,11 @@ class L10nHr extends L10n {
 
   @override
   String updateAvailable(String version) {
-    return 'Update $version available';
+    return 'Dostupna je nova verzija $version';
   }
 
   @override
-  String get download => 'Download';
+  String get download => 'Preuzmi';
 
   @override
   String get sendCanceled => 'Slanje je prekinuto';
@@ -2182,10 +2157,10 @@ class L10nHr extends L10n {
   String get moreEvents => 'Više događaja';
 
   @override
-  String get showMore => 'Show more';
+  String get showMore => 'Prikaži više';
 
   @override
-  String get showLess => 'Show less';
+  String get showLess => 'Prikaži manje';
 
   @override
   String get declineInvitation => 'Odbij poziv';
@@ -2245,6 +2220,16 @@ class L10nHr extends L10n {
 
   @override
   String get pollHasBeenEnded => 'Anketa je završena';
+
+  @override
+  String startedAPoll(String username) {
+    return '$username je pokrenuo/la anketu';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username je glasao/la u anketi';
+  }
 
   @override
   String countVotes(int count) {
@@ -2351,451 +2336,468 @@ class L10nHr extends L10n {
   String get advancedConfigurations => 'Napredne konfiguracije';
 
   @override
-  String get signIn => 'Sign in';
+  String get signIn => 'Prijavi se';
 
   @override
-  String get createNewAccount => 'Create new account';
+  String get createNewAccount => 'Stvori novi račun';
 
   @override
   String get signUpGreeting =>
-      'FluffyChat is decentralized! Select a server where you want to create your account and let\'s go!';
+      'FluffyChat je decentraliziran! Odaberi server na kojem želiš stvoriti svoj račun i kreni!';
 
   @override
   String get signInGreeting =>
-      'You already have an account in Matrix? Welcome back! Select your homeserver and sign in.';
+      'Već imaš račun u Matrixu? Dobro došao, dobro došla natrag! Odaberi svoj homeserver i prijavi se.';
 
   @override
-  String get theProcessWasCanceled => 'The process was canceled.';
-
-  @override
-  String get join => 'Join';
+  String get theProcessWasCanceled => 'Proces je otkazan.';
 
   @override
   String get searchOrEnterHomeserverAddress =>
-      'Search or enter homeserver address';
+      'Pretraži ili unesi adresu kućnog servera';
 
   @override
   String get matrixId => 'Matrix ID';
 
   @override
-  String get setPowerLevel => 'Set power level';
+  String get setPowerLevel => 'Postavi razinu snage';
 
   @override
-  String get makeModerator => 'Make moderator';
+  String get makeModerator => 'Postavi moderatora';
 
   @override
-  String get makeAdmin => 'Make admin';
+  String get makeAdmin => 'Postavi administratora';
 
   @override
-  String get removeModeratorRights => 'Remove moderator rights';
+  String get removeModeratorRights => 'Ukloni moderatorska prava';
 
   @override
-  String get removeAdminRights => 'Remove admin rights';
+  String get removeAdminRights => 'Ukloni administratorska prava';
 
   @override
-  String get powerLevel => 'Power level';
+  String get powerLevel => 'Razina snage';
 
   @override
   String get setPowerLevelDescription =>
-      'Power levels define what a member is allowed to do in this room and usually range between 0 and 100.';
+      'Razine snage definiraju što član smije raditi u ovoj sobi i obično se kreću između 0 i 100.';
 
   @override
-  String get owner => 'Owner';
+  String get owner => 'Vlasnik';
 
   @override
-  String get mute => 'Mute';
+  String get mute => 'Isključi';
 
   @override
-  String get createNewChat => 'Create new chat';
+  String get createNewChat => 'Stvori novi chat';
 
   @override
-  String get reset => 'Reset';
+  String get reset => 'Resetiraj';
 
   @override
-  String get supportFluffyChat => 'Support FluffyChat';
+  String get supportFluffyChat => 'Podrži FluffyChat';
 
   @override
-  String get support => 'Support';
+  String get support => 'Podrška';
 
   @override
-  String get setLowPriority => 'Set low priority';
+  String get setLowPriority => 'Postavi niski prioritet';
 
   @override
-  String get unsetLowPriority => 'Unset low priority';
+  String get unsetLowPriority => 'Ukloni niski prioritet';
 
   @override
-  String get playSoundOnNotification => 'Play sound on notification';
+  String get playSoundOnNotification => 'Reproduciraj zvuk pri obavijesti';
 
   @override
-  String get addTag => 'Add tag';
+  String get addTag => 'Dodaj oznaku';
 
   @override
-  String get removeTag => 'Remove tag';
+  String get removeTag => 'Ukloni oznaku';
 
   @override
-  String get tagName => 'Tag name';
+  String get tagName => 'Ime oznake';
 
   @override
-  String get createNewTag => 'Create new tag';
+  String get createNewTag => 'Stvori novu oznaku';
 
   @override
-  String get hideRoomsInSpaces => 'Hide rooms that are in a space';
+  String get hideRoomsInSpaces => 'Sakrij sobe koje se nalaze u prostoru';
 
   @override
   String get possibleByYou =>
-      'This release was only possible thanks to your support. FluffyChat remains free, open-source, and entirely community-driven.';
+      'Ovo je izdanje bilo je moguće samo zahvaljujući tvojoj podršci. FluffyChat ostaje besplatan, otvorenog koda i u potpunosti vođen zajednicom.';
 
   @override
-  String get showThumbnailsInTimeline => 'Show thumbnails of images and videos';
+  String get showThumbnailsInTimeline => 'Prikaži minijature slika i videa';
 
   @override
-  String get appSubtitle => 'Secure [matrix] Communication';
+  String get appSubtitle => 'Sigurna [matrix] komunikacija';
 
   @override
   String get appDescription =>
-      'Communicate encrypted over the decentralized [matrix] network in an easy and accessible way for everyone.';
+      'Komuniciraj šifrirano preko decentralizirane [matrix] mreže na jednostavan i dostupan način za sve.';
 
   @override
-  String get interactiveVerification => 'Interactive verification';
+  String get interactiveVerification => 'Interaktivna verifikacija';
 
   @override
   String get interactiveVerificationDescription =>
-      'If you are next to each other or communicate via a secure channel then you can verify all devices at once by comparing a security number or emojis.';
+      'Ako ste jedan do drugoga ili ako komunicirate putem sigurnog kanala, možete istovremeno potvrditi sve uređaje usporedbom sigurnosnog broja ili emojija.';
 
   @override
   String countUnverifiedDevices(int count) {
-    return '$count unverified devices in the chat.';
+    return 'Broj neprovjerenih uređaja u chatu: $count.';
   }
 
   @override
-  String get encryptedMessage => 'Encrypted message';
+  String get encryptedMessage => 'Šifrirana poruka';
 
   @override
-  String get unencryptedMessage => 'Unencrypted message';
+  String get unencryptedMessage => 'Nešifrirana poruka';
 
   @override
   String get messageCanOnlyBeReadByUser =>
-      'Your message is end to end encrypted and can only be read by this user:';
+      'Tvoja je poruka šifrirana end-to-end metodom i mogu je pročitati samo ovaj korisnik:';
 
   @override
   String get messageCanOnlyBeReadByUsers =>
-      'Your message is end to end encrypted and can only be read by these users:';
+      'Tvoja je poruka šifrirana end-to-end metodom i mogu je pročitati samo ovi korisnici:';
 
   @override
   String publicKey(String key) {
-    return 'Public key: $key';
+    return 'Javni ključ: $key';
   }
 
   @override
-  String get deviceIdentityKey => 'Device identity key';
+  String get deviceIdentityKey => 'Ključ identiteta uređaja';
 
   @override
   String get restoreBootstrapEmptyDevicesDescription =>
-      'Please enter your passphrase or recovery key to verify this device and get access to your encrypted message backup.';
+      'Unesi svoju lozinku ili ključ za oporavak za potvrđivanje ovog uređaja i za dobivanje pristupa sigurnosnoj kopiji šifrirane poruke.';
 
   @override
   String get restoreBootstrapDevicesDescription =>
-      'Please pick one of your other devices, to verify this session:';
+      'Odaberi jedan od tvojih drugih uređaja za potvrđivanje ove sesije:';
 
   @override
-  String get resetAccount => 'Reset account';
+  String get resetAccount => 'Resetiraj račun';
 
   @override
-  String get restoreCryptoIdentity => 'Restore Crypto Identity';
+  String get restoreCryptoIdentity => 'Obnovi kripto identitet';
 
   @override
-  String get resetCryptoIdentity => 'Reset Crypto Identity';
+  String get resetCryptoIdentity => 'Resetiraj kripto identitet';
 
   @override
-  String get setUpCryptoIdentity => 'Set Up Crypto Identity';
+  String get setUpCryptoIdentity => 'Postavi kripto identitet';
 
   @override
   String get waitingForKeys =>
-      'Waiting for keys... Please keep the other device active.';
+      'Čekanje na ključeve … Ostavi drugi uređaj aktivnim.';
 
   @override
-  String get noKeysTransmitted => 'No keys transmitted. Please try again.';
+  String get noKeysTransmitted =>
+      'Nijedan ključ nije prenesen. Pokušaj ponovo.';
 
   @override
-  String get unlock => 'Unlock';
+  String get unlock => 'Otključaj';
 
   @override
-  String get openFile => 'Open file';
+  String get openFile => 'Otvori datoteku';
 
   @override
   String get resetAccountWarning =>
-      'When you reset your account you will lose the access to your old messages forever. All your current devices need to be verified again. Please only perform this action when you have no other devices left to verify your session and you have lost your recovery key and passphrase!';
+      'Kada resetiraš svoj račun, zauvijek ćeš izgubiti pristup starim porukama. Svi tvoji trenutačni uređaji se moraju ponovo potvrditi. Izvrši ovu radnju samo ako nemaš drugih uređaja za potvrđivanje sesije i kada izgubiš ključ za oporavak i lozinku!';
 
   @override
   String get newPassphraseDescription =>
-      'FluffyChat uses end to end encryption. To not lose your messages, please choose a strong passphrase to secure your crypto identity and your encrypted message backup.';
+      'FluffyChat koristi end-to-end šifriranje. Kako se tvoje poruke ne bi izgubile, odaberi snažnu lozinku za zaštitu svog kripto identiteta i sigurnosne kopije šifriranih poruka.';
 
   @override
-  String get newPassphrase => 'New passphrase';
+  String get newPassphrase => 'Nova lozinka';
 
   @override
-  String get repeatPassphrase => 'Repeat passphrase';
+  String get repeatPassphrase => 'Ponovi lozinku';
 
   @override
-  String get passphrasesMatch => 'Passphrases match';
+  String get passphrasesMatch => 'Lozinke se podudaraju';
 
   @override
-  String get passphraseLengthRequirement => 'At least 12 characters long.';
+  String get passphraseLengthRequirement => 'Barem 12 znakova.';
 
   @override
   String get passphraseUpperAndLowerCaseRequirement =>
-      'Contains uppercase and lowercase characters.';
+      'Sadrži velika i mala slova.';
 
   @override
   String get passphraseSpecialCharactersRequirement =>
-      'Contains special characters.';
+      'Sadrži posebne znakove.';
 
   @override
-  String get passphraseNumberRequirement => 'Contains one numbers.';
+  String get passphraseNumberRequirement => 'Sadrži jedan broj.';
 
   @override
   String get storeRecoveryKeyDescription =>
-      'Please note down your recovery key to be able to restore your encrypted messages and your crypto identity on.';
+      'Zabilježi svoj ključ za obnavljanje za vraćanje šifrirane poruke i svog kripto identiteta.';
 
   @override
-  String get saveAsFile => 'Save as file';
+  String get saveAsFile => 'Spremi kao datoteku';
 
   @override
-  String get youAreReadyToStart => 'You are ready to start!';
+  String get youAreReadyToStart => 'Možeš započeti!';
 
   @override
-  String get noUserKeyFound => 'No user key found';
+  String get noUserKeyFound => 'Nije pronađen korisnički ključ';
 
   @override
   String knownSince(String date) {
-    return 'Known since: $date';
+    return 'Poznato od: $date';
   }
 
   @override
-  String get unsignedDevice => 'Unsigned device';
+  String get unsignedDevice => 'Nepotpisani uređaj';
 
   @override
-  String get signedDevice => 'Signed device';
+  String get signedDevice => 'Potpisani uređaj';
 
   @override
   String get noCurve25519KeyFound => 'No curve25519 key found';
 
   @override
-  String get messageNotDecryptable => 'Message not decryptable';
+  String get messageNotDecryptable => 'Poruka se ne može dešifrirati';
 
   @override
-  String get today => 'Today';
+  String get today => 'Danas';
 
   @override
-  String get sending => 'Sending';
+  String get sending => 'Slanje';
 
   @override
-  String get generatingThumbnail => 'Generating thumbnail';
+  String get generatingThumbnail => 'Generiranje minijatura';
 
   @override
-  String get encrypting => 'Encrypting';
+  String get encrypting => 'Šifriranje';
 
   @override
-  String get uploading => 'Uploading';
+  String get uploading => 'Prijenos';
 
   @override
-  String get edited => '(edited)';
+  String get edited => '(uređeno)';
 
   @override
-  String get couldNotBeSent => 'Could not be sent';
+  String get couldNotBeSent => 'Nije se moglo poslati';
 
   @override
-  String get yesterday => 'Yesterday';
+  String get yesterday => 'Jučer';
 
   @override
-  String get resetRecoveryKey => 'Reset recovery key';
+  String get resetRecoveryKey => 'Resetiraj ključ za oporavak';
 
   @override
   String get pleaseEnter6Digits =>
-      'Please enter 6 digits to enable the app lock.';
+      'Unesi 6 znamenki za aktiviranje zaključavanja aplikacije.';
 
   @override
-  String get disableAppLock => 'Disable app lock';
+  String get disableAppLock => 'Deaktiviraj zaključavanje aplikacije';
 
   @override
   String get disableAppLockAreYouSure =>
-      'Are you sure you want to disable the app lock?';
+      'Stvarno želiš deaktivirati zaključavanje aplikacije?';
 
   @override
-  String get enableBiometrics => 'Enable biometric authentication';
+  String get enableBiometrics => 'Aktiviraj biometrijsku autentifikaciju';
 
   @override
-  String get disableBiometrics => 'Disable biometric authentication';
+  String get disableBiometrics => 'Deaktiviraj biometrijsku autentifikaciju';
 
   @override
   String get biometricsDescription =>
-      'With biometric authentication you can unlock the app with your face or your fingerprint. The capabilities depend on your device.';
+      'S biometrijskom autentifikacijom možeš otključati aplikaciju s tvojim licem ili otiskom prsta. Mogućnosti ovise o tvom uređaju.';
 
   @override
-  String get useAppLock => 'Use app lock';
+  String get useAppLock => 'Koristi zaključavanje aplikacije';
 
   @override
-  String get unlockWithBiometrics => 'Unlock with biometric authentication';
+  String get unlockWithBiometrics =>
+      'Otključaj pomoću biometrijske autentifikacije';
 
   @override
-  String get resetPin => 'Reset pin';
+  String get resetPin => 'Resetiraj pin';
 
   @override
   String forwardCountMessages(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count messages',
-      one: 'one message',
+      other: '$count poruka',
+      few: '$count poruke',
+      one: 'jednu poruku',
     );
-    return 'Forward $_temp0?';
+    return 'Proslijediti $_temp0?';
   }
 
   @override
-  String get loadingMessages => 'Loading messages...';
+  String get loadingMessages => 'Učitavanje poruka …';
 
   @override
   String get buildDoesNotSupportFirebase =>
-      'This build does not support firebase cloud messaging.';
+      'Ova verzija ne podržava razmjenu poruka s firebase oblakom.';
 
   @override
   String get unableToRegisterDeviceForFirebase =>
-      'Unable to register device for firebase cloud messaging.';
+      'Nije moguće registrirati uređaj za razmjenu poruka s firebase oblakom.';
 
   @override
   String get unifiedPushDistributors => 'Unified Push distributors:';
 
   @override
-  String get doubleTapToReact => 'Double-tap to react';
+  String get doubleTapToReact => 'Dvostruki dodir za reakciju';
 
   @override
   String get doubleTapToReactDescription =>
-      'Double-tap a message to react instead of selecting text';
+      'Dvaput dodirni poruku za reakciju umjesto za biranje teksta';
 
   @override
-  String get doubleTapReaction => 'Double-tap reaction';
+  String get doubleTapReaction => 'Reakcija dvostrukim dodirom';
 
   @override
-  String get shareCrashReports => 'Share crash reports';
+  String get shareCrashReports => 'Dijeli zvještaje o prekidu rada aplikacije';
 
   @override
   String get shareCrashReportsDescription =>
-      'Automatically share crash reports with the developers?';
+      'Automatski dijeliti izvještaje o prekidima rada aplikacije s programerima?';
 
   @override
   String countActiveCallMembers(int count) {
-    return '$count active call members';
+    return 'Broj aktivnih članova poziva: $count';
   }
 
   @override
-  String get enterCall => 'Enter call';
+  String get enterCall => 'Pridruži se pozivu';
 
   @override
   String get videoCallsBetaWarning =>
-      'Video calls are a beta feature. There might be bugs or unexpected behavior. We would be happy to hear about your feedback.';
+      'Videopozivi se nalaze u beta fazi. Moguće su greške ili neočekivano ponašanje. Pošalji nam povratne informacije.';
 
   @override
-  String get noDevicesFound => 'No devices found';
+  String get noDevicesFound => 'Nije pronađen nijedan uređaj';
 
   @override
-  String get incomingCall => 'Incoming call';
+  String get incomingCall => 'Dolazni poziv';
 
   @override
-  String get videoCall => 'Video call';
+  String get videoCall => 'Video poziv';
 
   @override
-  String get voiceCall => 'Voice call';
+  String get voiceCall => 'Glasovni poziv';
 
   @override
-  String get missedCall => 'Missed call';
+  String get missedCall => 'Propušteni poziv';
 
   @override
-  String get callBack => 'Call back';
+  String get callBack => 'Povratni poziv';
 
   @override
-  String get hangUp => 'Hang up';
+  String get hangUp => 'Prekini vezu';
 
   @override
-  String get waitingForParticipant => 'Waiting for participant...';
+  String get waitingForParticipant => 'Čekanje na sudionike …';
 
   @override
-  String get decline => 'Decline';
+  String get decline => 'Odbij';
 
   @override
-  String get startCall => 'Start call';
+  String get startCall => 'Započni poziv';
 
   @override
-  String get selectCamera => 'Select camera';
+  String get selectCamera => 'Odaberi kameru';
 
   @override
-  String get selectMicrophone => 'Select microphone';
+  String get selectMicrophone => 'Odaberi mikrofon';
 
   @override
-  String get selectSpeaker => 'Select speaker';
+  String get selectSpeaker => 'Odaberi zvučnik';
 
   @override
-  String get toggleMicrophone => 'Toggle microphone';
+  String get toggleMicrophone => 'Uključi/Isključi mikrofon';
 
   @override
-  String get toggleCamera => 'Toggle camera';
+  String get toggleCamera => 'Uključi/Isključi kameru';
 
   @override
-  String get startScreensharing => 'Start screensharing';
+  String get startScreensharing => 'Započni dijeljenje ekrana';
 
   @override
-  String get stopScreensharing => 'Stop screensharing';
+  String get stopScreensharing => 'Prekini dijeljenje ekrana';
 
   @override
-  String get raiseHand => 'Raise hand';
+  String get raiseHand => 'Digni ruku';
 
   @override
   String get stopRaiseHand => 'Stop raise hand';
 
   @override
-  String get preferSpeaker => 'Prefer speaker';
+  String get preferSpeaker => 'Preferiraj zvučnik';
 
   @override
   String unexpectedErrorOccurded(String msg) {
-    return 'Unfortunately, an unexpected error has occurred: $msg';
+    return 'Nažalost se dogodila neočekivana greška: $msg';
   }
 
   @override
   String incomingCallFrom(String user) {
-    return 'Incoming call from $user';
+    return 'Dolazni poziv od $user';
   }
 
   @override
   String serverRespondedWithError(String error) {
-    return 'The server has replied with an error message: $error';
+    return 'Server je odgovorio s porukom o grešci: $error';
   }
 
   @override
-  String get sharedLocation => 'Shared location';
+  String get sharedLocation => 'Dijeljena lokacija';
 
   @override
-  String get pasteImage => 'Paste image';
+  String get pasteImage => 'Umetni sliku';
 
   @override
-  String get noImageInClipboard => 'No image in clipboard';
+  String get noImageInClipboard => 'U međuspremniku nema slike';
 
   @override
-  String get doYouAlsoWantToBlock => 'Do you also want to block this user?';
+  String get doYouAlsoWantToBlock => 'Želiž li i ti blokirati ovog korisnika?';
 
   @override
-  String get declineAndBlock => 'Decline and block';
+  String get declineAndBlock => 'Odbij i blokiraj';
 
   @override
   String senderHasInvitedYouToTheChat(String sender, String nameOrAlias) {
-    return '$sender has invited you to the chat \'$nameOrAlias\'.';
+    return '$sender te je pozvao/la u chat \'$nameOrAlias\'.';
   }
 
   @override
   String senderHasInvitedYouToTheSpace(String sender, String nameOrAlias) {
-    return '$sender has invited you to the space \'$nameOrAlias\'.';
+    return '$sender te je pozvao/la u prostor \'$nameOrAlias\'.';
   }
 
   @override
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Dodaj';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Stvorit će se u prostoru $space.';
+  }
+
+  @override
+  String get newGroup => 'Nova grupa';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

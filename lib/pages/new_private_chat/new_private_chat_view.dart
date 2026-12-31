@@ -16,7 +16,6 @@ import 'package:fluffychat/widgets/layouts/max_width_body.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:matrix/matrix.dart';
 
 // METAL: no imports of pretty_qr_code and widgets/qr_code_viewer.dart (only
 // the QR code used them).
@@ -162,6 +161,19 @@ class NewPrivateChatView extends StatelessWidget {
                             title: Text(L10n.of(context).createGroup),
                             onTap: () => context.go('/rooms/newgroup'),
                           ),
+                          // METAL: members cannot create spaces.
+                          if (AppConfig.canCreateNewSpace)
+                            ListTile(
+                              leading: CircleAvatar(
+                                backgroundColor:
+                                    theme.colorScheme.primaryContainer,
+                                foregroundColor:
+                                    theme.colorScheme.onPrimaryContainer,
+                                child: const Icon(Icons.workspaces_outlined),
+                              ),
+                              title: Text(L10n.of(context).createNewSpace),
+                              onTap: () => context.go('/rooms/newspace'),
+                            ),
                           // METAL: no QR scanner and no QR code of the
                           // member's own id.
                           /*
@@ -169,9 +181,9 @@ class NewPrivateChatView extends StatelessWidget {
                             ListTile(
                               leading: CircleAvatar(
                                 backgroundColor:
-                                    theme.colorScheme.primaryContainer,
+                                    theme.colorScheme.primaryFixedDim,
                                 foregroundColor:
-                                    theme.colorScheme.onPrimaryContainer,
+                                    theme.colorScheme.onPrimaryFixed,
                                 child: const Icon(
                                   Icons.qr_code_scanner_outlined,
                                 ),
@@ -283,8 +295,7 @@ class NewPrivateChatView extends StatelessWidget {
                               final contact = result[i];
                               final displayname =
                                   contact.displayName ??
-                                  contact.userId.localpart ??
-                                  contact.userId;
+                                  contact.userId.localpart;
                               return ListTile(
                                 leading: Avatar(
                                   name: displayname,

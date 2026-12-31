@@ -104,7 +104,7 @@ class _MessageContentState extends State<MessageContent> {
             var fit = widget.event.messageType == MessageTypes.Sticker
                 ? BoxFit.contain
                 : BoxFit.cover;
-            if (w != null && h != null) {
+            if (w != null && h != null && w > 0 && h > 0) {
               fit = BoxFit.contain;
               if (w > h) {
                 width = maxSize;
@@ -215,7 +215,8 @@ class _MessageContentState extends State<MessageContent> {
             var html =
                 AppSettings.renderHtml.value && widget.event.isRichMessage
                 ? widget.event.formattedText
-                : widget.event.body
+                : widget.event
+                      .calcUnlocalizedBody(hideReply: true)
                       .replaceAll('<', '&lt;')
                       .replaceAll('>', '&gt;');
             if (widget.event.messageType == MessageTypes.Emote) {

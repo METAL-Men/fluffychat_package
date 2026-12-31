@@ -10,10 +10,16 @@ import 'package:integration_test/integration_test.dart';
 
 import 'flows/auth_flows.dart';
 import 'flows/basic_messaging.dart';
+import 'flows/chat_details.dart';
 import 'flows/chat_flows.dart';
+import 'flows/chat_list_actions.dart';
+import 'flows/direct_chat.dart';
 import 'flows/login_and_chat_backup.dart';
+import 'flows/message_actions.dart';
 import 'flows/metal_flows.dart'; // METAL: L3 flows
 import 'flows/multi_account.dart';
+import 'flows/settings_flows.dart';
+import 'flows/spaces.dart';
 import 'utils/app_matrix.dart'; // METAL: disposeAppClients
 
 void main() {
@@ -45,10 +51,23 @@ void main() {
       _thenDisposeClients(loginAndChatBackup),
     );
     testWidgets('Basic Messaging', _thenDisposeClients(basicMessaging));
+    testWidgets('Message actions', _thenDisposeClients(messageActions));
+    testWidgets('Chat list actions', _thenDisposeClients(chatListActions));
+    testWidgets('Chat details', _thenDisposeClients(chatDetails));
+    // METAL: this flow expects redacted messages to show until it hides them;
+    // METAL hides them by default.
+    if (!AppSettings.hideRedactedEvents.defaultValue) {
+      testWidgets('Settings', _thenDisposeClients(settings));
+    }
+    // METAL: members cannot create spaces.
+    if (AppConfig.canCreateNewSpace) {
+      testWidgets('Spaces', _thenDisposeClients(spaces));
+    }
     // METAL: AppConfig.canAddAccounts is false, which hides "Add account",
-    // so the upstream multi-account flow cannot run in this fork.
+    // so the upstream flows with two accounts cannot run in this fork.
     if (AppConfig.canAddAccounts) {
       testWidgets('Multi-Account', _thenDisposeClients(multiAccount));
+      testWidgets('Direct chat', _thenDisposeClients(directChat));
     }
     testWidgets('Archive chats', _thenDisposeClients(archiveChats));
     // METAL: flows against the local Synapse (test map CHAT-15 .. CHAT-18).

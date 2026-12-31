@@ -27,7 +27,7 @@ Future<TextField> _pumpInputBar(WidgetTester tester, Client client) async {
     [client],
     child: Scaffold(
       body: InputBar(
-        room: client.getRoomById(fakeRoomId)!,
+        room: client.getRoomById(RoomId(fakeRoomId))!,
         minLines: 1,
         maxLines: 8,
         autofocus: false,

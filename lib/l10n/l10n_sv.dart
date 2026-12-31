@@ -515,9 +515,6 @@ class L10nSv extends L10n {
   String get devices => 'Enheter';
 
   @override
-  String get directChats => 'Direkt chatt';
-
-  @override
   String get displaynameHasBeenChanged => 'Visningsnamn har ändrats';
 
   @override
@@ -626,9 +623,6 @@ class L10nSv extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => 'Chattbeskrivningen ändrades';
-
-  @override
-  String get groupIsPublic => 'Gruppen är publik';
 
   @override
   String get groups => 'Grupper';
@@ -1133,9 +1127,6 @@ class L10nSv extends L10n {
   String get sourceCode => 'Källkod';
 
   @override
-  String get spaceIsPublic => 'Utrymme är publikt';
-
-  @override
   String get spaceName => 'Utrymmes namn';
 
   @override
@@ -1183,9 +1174,6 @@ class L10nSv extends L10n {
 
   @override
   String get unblockDevice => 'Avblockera enhet';
-
-  @override
-  String get unknownDevice => 'Okänd enhet';
 
   @override
   String get unknownEncryptionAlgorithm => 'Okänd krypteringsalgoritm';
@@ -1580,13 +1568,6 @@ class L10nSv extends L10n {
   String get groupName => 'Gruppnamn';
 
   @override
-  String get createGroupAndInviteUsers =>
-      'Skapa en grupp och bjud in användare';
-
-  @override
-  String get groupCanBeFoundViaSearch => 'Gruppen kan hittas genom sökning';
-
-  @override
   String get wrongRecoveryKey =>
       'Tyvärr verkar detta inte vara den korrekta återställningsnyckeln.';
 
@@ -1636,9 +1617,6 @@ class L10nSv extends L10n {
 
   @override
   String get publicSpaces => 'Offentliga utrymmen';
-
-  @override
-  String get addChatOrSubSpace => 'Lägg till chatt eller underutrymme';
 
   @override
   String get thisDevice => 'Denna enhet:';
@@ -1759,11 +1737,6 @@ class L10nSv extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'Just nu är $count användare blockade.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'Gå till utrymme:$space';
   }
 
   @override
@@ -2239,6 +2212,16 @@ class L10nSv extends L10n {
   String get pollHasBeenEnded => 'Omröstningen har avslutats';
 
   @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2354,9 +2337,6 @@ class L10nSv extends L10n {
 
   @override
   String get theProcessWasCanceled => 'Processen blev avbruten.';
-
-  @override
-  String get join => 'Gå med';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2788,4 +2768,21 @@ class L10nSv extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

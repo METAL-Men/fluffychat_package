@@ -118,7 +118,8 @@ class ImageViewerController extends State<ImageViewer> {
     }
 
     // For image events, ensure we have the right structure expected by Matrix
-    final contentToForward = Map<String, dynamic>.from(eventContent);
+    final contentToForward = Map<String, dynamic>.from(eventContent)
+      ..remove('m.relates_to');
 
     // Ensure message type is correctly set
     if (!contentToForward.containsKey('msgtype')) {
@@ -151,7 +152,7 @@ class ImageViewerController extends State<ImageViewer> {
     // If a room ID was selected, send the event to it directly
     if (selectedRoomId == null || !outerContext.mounted) return;
     try {
-      final room = matrixWidget.client.getRoomById(selectedRoomId);
+      final room = matrixWidget.client.getRoomById(RoomId(selectedRoomId));
       if (room != null) {
         await room.sendEvent(contentToForward);
         if (!outerContext.mounted) return;

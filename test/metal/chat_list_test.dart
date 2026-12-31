@@ -239,6 +239,7 @@ void main() {
       ]) {
         // The SDK itself only makes messages the last event; an older cache
         // or a different SDK setting can leave a state event there.
+        // ignore: invalid_use_of_internal_member
         room.lastEvent = Event.fromJson(hidden, room);
         expect(
           MetalUtils.getListOfEventsToHide(),
@@ -281,7 +282,7 @@ void main() {
         ],
       );
       final aliasName = client
-          .getRoomByAlias(fakeRoomAlias)!
+          .getRoomByAlias(RoomAlias(fakeRoomAlias))!
           .getLocalizedDisplayname();
 
       await _pumpRow(tester, client, room);

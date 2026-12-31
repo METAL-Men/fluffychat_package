@@ -283,7 +283,10 @@ void main() {
         'dialog instead of an empty chat', (tester) async {
       final client = await pumpLoggedInClient(tester);
       await syncInvitedRoom(tester, client, _roomId, name: 'Forge Group');
-      expect(client.getRoomById(_roomId)!.membership, Membership.invite);
+      expect(
+        client.getRoomById(RoomId(_roomId))!.membership,
+        Membership.invite,
+      );
       _listRoom();
 
       final router = await _openLink(tester, client, _roomLink);
@@ -450,7 +453,7 @@ void main() {
       // Since matrix 16 the client no longer knows a room it has left
       // (getRoomById is null), so after joining the dialog waits for the room
       // to arrive in a sync.
-      expect(client.getRoomById(_roomId), isNull);
+      expect(client.getRoomById(RoomId(_roomId)), isNull);
       await tester.tap(_dialogButtonFinder());
       await pumpWithRequests(tester, rounds: 3);
       expect(_joinRequests(), 1);

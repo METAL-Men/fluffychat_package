@@ -30,12 +30,13 @@ Room roomWith(
   String? alias,
   List<String>? altAliases,
 }) {
-  final room = Room(id: id, client: client);
+  final room = Room(id: RoomId(id), client: client);
   if (alias != null || altAliases != null) {
+    // ignore: invalid_use_of_internal_member
     room.setState(
       StrippedStateEvent(
         type: EventTypes.RoomCanonicalAlias,
-        senderId: fakeUserId,
+        senderId: const UserId(fakeUserId),
         stateKey: '',
         content: {'alias': ?alias, 'alt_aliases': ?altAliases},
       ),
@@ -288,12 +289,18 @@ void main() {
         SearchUserDirectoryResponse(
           limited: true,
           results: [
-            Profile(userId: '@plain1:metal.men', displayName: 'Plain One'),
-            Profile(userId: '@pic1:metal.men', avatarUrl: avatar),
-            Profile(userId: '@plain1:metal.men', displayName: 'Plain One'),
-            Profile(userId: '@plain2:metal.men'),
-            Profile(userId: '@pic2:metal.men', avatarUrl: avatar),
-            Profile(userId: '@pic1:metal.men', avatarUrl: avatar),
+            Profile(
+              userId: const UserId('@plain1:metal.men'),
+              displayName: 'Plain One',
+            ),
+            Profile(userId: const UserId('@pic1:metal.men'), avatarUrl: avatar),
+            Profile(
+              userId: const UserId('@plain1:metal.men'),
+              displayName: 'Plain One',
+            ),
+            Profile(userId: const UserId('@plain2:metal.men')),
+            Profile(userId: const UserId('@pic2:metal.men'), avatarUrl: avatar),
+            Profile(userId: const UserId('@pic1:metal.men'), avatarUrl: avatar),
           ],
         ),
       )!;
@@ -313,8 +320,8 @@ void main() {
         SearchUserDirectoryResponse(
           limited: false,
           results: [
-            Profile(userId: '@bob:metal.men'),
-            Profile(userId: '@bob:metal.men', avatarUrl: avatar),
+            Profile(userId: const UserId('@bob:metal.men')),
+            Profile(userId: const UserId('@bob:metal.men'), avatarUrl: avatar),
           ],
         ),
       )!;
@@ -383,7 +390,7 @@ void main() {
           },
         }),
       );
-      room = client.getRoomById(roomId)!;
+      room = client.getRoomById(RoomId(roomId))!;
       // An open chat has its full state loaded; only then does the SDK keep
       // member events from a sync in memory.
       await room.postLoad();
@@ -412,7 +419,9 @@ void main() {
             'type': 'user',
             'mxid': '@jdoe:metal.men',
             'mention': room
-                .unsafeGetUserFromMemoryOrFallback('@jdoe:metal.men')
+                .unsafeGetUserFromMemoryOrFallback(
+                  const UserId('@jdoe:metal.men'),
+                )
                 .mention,
             'displayname': 'John Smith',
             'avatar_url': null,

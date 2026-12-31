@@ -515,9 +515,6 @@ class L10nGl extends L10n {
   String get devices => 'Dispositivos';
 
   @override
-  String get directChats => 'Conversas Directas';
-
-  @override
   String get displaynameHasBeenChanged => 'O nome público mudou';
 
   @override
@@ -627,9 +624,6 @@ class L10nGl extends L10n {
   @override
   String get chatDescriptionHasBeenChanged =>
       'Cambiou a descrición da conversa';
-
-  @override
-  String get groupIsPublic => 'O grupo é público';
 
   @override
   String get groups => 'Grupos';
@@ -1137,9 +1131,6 @@ class L10nGl extends L10n {
   String get sourceCode => 'Código fonte';
 
   @override
-  String get spaceIsPublic => 'O Espazo é público';
-
-  @override
   String get spaceName => 'Nome do Espazo';
 
   @override
@@ -1189,9 +1180,6 @@ class L10nGl extends L10n {
   String get unblockDevice => 'Desbloquear dispositivo';
 
   @override
-  String get unknownDevice => 'Dispositivo descoñecido';
-
-  @override
   String get unknownEncryptionAlgorithm => 'Algoritmo de cifraxe descoñecido';
 
   @override
@@ -1203,7 +1191,7 @@ class L10nGl extends L10n {
   String get unmuteChat => 'Reactivar notificacións';
 
   @override
-  String get unpin => 'Desafixar';
+  String get unpin => 'Desprender';
 
   @override
   String userAndOthersAreTyping(String username, int count) {
@@ -1336,7 +1324,8 @@ class L10nGl extends L10n {
   String get pinMessage => 'Fixar na sala';
 
   @override
-  String get confirmEventUnpin => 'Tes a certeza de querer desafixar o evento?';
+  String get confirmEventUnpin =>
+      'Tes a certeza de querer desprender definitivamente o evento?';
 
   @override
   String get emojis => 'Emojis';
@@ -1582,12 +1571,6 @@ class L10nGl extends L10n {
   String get groupName => 'Nome do grupo';
 
   @override
-  String get createGroupAndInviteUsers => 'Crear un grupo e convidar usuarias';
-
-  @override
-  String get groupCanBeFoundViaSearch => 'O grupo pódese atopar ao buscar';
-
-  @override
   String get wrongRecoveryKey =>
       'Desculpa... non semella ser o xeito correcto de recuperar a chave.';
 
@@ -1636,9 +1619,6 @@ class L10nGl extends L10n {
 
   @override
   String get publicSpaces => 'Espazos públicos';
-
-  @override
-  String get addChatOrSubSpace => 'Engadir charla ou sub espazo';
 
   @override
   String get thisDevice => 'Este dispositivo:';
@@ -1759,11 +1739,6 @@ class L10nGl extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'Agora mesmo hai $count usuarias bloqueadas.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'Ir ao espazo: $space';
   }
 
   @override
@@ -2242,6 +2217,16 @@ class L10nGl extends L10n {
   String get pollHasBeenEnded => 'Rematou a enquisa';
 
   @override
+  String startedAPoll(String username) {
+    return '$username creou unha enquisa';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username votou nunha enquisa';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2358,9 +2343,6 @@ class L10nGl extends L10n {
 
   @override
   String get theProcessWasCanceled => 'Desbotouse o proceso.';
-
-  @override
-  String get join => 'Unirse';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2792,4 +2774,21 @@ class L10nGl extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Engadir';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Vaise crear no espazo $space.';
+  }
+
+  @override
+  String get newGroup => 'Novo grupo';
+
+  @override
+  String get spoiler => 'Espóiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

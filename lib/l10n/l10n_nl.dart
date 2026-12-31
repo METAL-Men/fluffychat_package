@@ -522,9 +522,6 @@ class L10nNl extends L10n {
   String get devices => 'Apparaten';
 
   @override
-  String get directChats => 'Directe chats';
-
-  @override
   String get displaynameHasBeenChanged => 'De naam is gewijzigd';
 
   @override
@@ -633,9 +630,6 @@ class L10nNl extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => 'Onderwerp gewijzigd';
-
-  @override
-  String get groupIsPublic => 'Groep is publiek';
 
   @override
   String get groups => 'Groepen';
@@ -1140,9 +1134,6 @@ class L10nNl extends L10n {
   String get sourceCode => 'Broncode';
 
   @override
-  String get spaceIsPublic => 'Space is publiek';
-
-  @override
   String get spaceName => 'Spacenaam';
 
   @override
@@ -1190,9 +1181,6 @@ class L10nNl extends L10n {
 
   @override
   String get unblockDevice => 'Deblokkeer apparaat';
-
-  @override
-  String get unknownDevice => 'Onbekend apparaat';
 
   @override
   String get unknownEncryptionAlgorithm => 'Onbekend versleutelingsalgoritme';
@@ -1584,12 +1572,6 @@ class L10nNl extends L10n {
   String get groupName => 'Groepsnaam';
 
   @override
-  String get createGroupAndInviteUsers => 'Maak groep en nodig personen uit';
-
-  @override
-  String get groupCanBeFoundViaSearch => 'Groep kan gevonden worden via zoeken';
-
-  @override
   String get wrongRecoveryKey =>
       'Helaas... dit lijkt niet de correcte herstelsleutel.';
 
@@ -1638,9 +1620,6 @@ class L10nNl extends L10n {
 
   @override
   String get publicSpaces => 'Publieke spaces';
-
-  @override
-  String get addChatOrSubSpace => 'Voeg chat of subspace toe';
 
   @override
   String get thisDevice => 'Dit apparaat:';
@@ -1762,11 +1741,6 @@ class L10nNl extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'Momenteel zijn er $count personen geblokkeerd.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'Ga naar space: $space';
   }
 
   @override
@@ -2243,6 +2217,16 @@ class L10nNl extends L10n {
   String get pollHasBeenEnded => 'Peiling is geëindigd';
 
   @override
+  String startedAPoll(String username) {
+    return '$username is een poll begonnen';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username heeft gestemd in een poll';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2358,9 +2342,6 @@ class L10nNl extends L10n {
 
   @override
   String get theProcessWasCanceled => 'Het proces is geannuleerd.';
-
-  @override
-  String get join => 'Deelnemen';
 
   @override
   String get searchOrEnterHomeserverAddress => 'Zoek of voer serveradres in';
@@ -2766,29 +2747,46 @@ class L10nNl extends L10n {
   String get sharedLocation => 'Gedeelde locatie';
 
   @override
-  String get pasteImage => 'Paste image';
+  String get pasteImage => 'Afbeelding plakken';
 
   @override
-  String get noImageInClipboard => 'No image in clipboard';
+  String get noImageInClipboard => 'Geen afbeelding op het klembord';
 
   @override
-  String get doYouAlsoWantToBlock => 'Do you also want to block this user?';
+  String get doYouAlsoWantToBlock => 'Wil je deze persoon ook blokkeren?';
 
   @override
-  String get declineAndBlock => 'Decline and block';
+  String get declineAndBlock => 'Afwijzen en blokkeren';
 
   @override
   String senderHasInvitedYouToTheChat(String sender, String nameOrAlias) {
-    return '$sender has invited you to the chat \'$nameOrAlias\'.';
+    return '$sender heeft je uitgenodigd voor de chat \'$nameOrAlias\'.';
   }
 
   @override
   String senderHasInvitedYouToTheSpace(String sender, String nameOrAlias) {
-    return '$sender has invited you to the space \'$nameOrAlias\'.';
+    return '$sender heeft je uitgenodigd voor de space \'$nameOrAlias\'.';
   }
 
   @override
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Toevoegen';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Zal worden gemaakt in de space $space.';
+  }
+
+  @override
+  String get newGroup => 'Nieuwe groep';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

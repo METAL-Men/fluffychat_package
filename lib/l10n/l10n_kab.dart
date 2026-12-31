@@ -516,9 +516,6 @@ class L10nKab extends L10n {
   String get devices => 'Ibenkan';
 
   @override
-  String get directChats => 'Idiwenniyen Usriden';
-
-  @override
   String get displaynameHasBeenChanged => 'Isem n uskan yettusnifel';
 
   @override
@@ -628,9 +625,6 @@ class L10nKab extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => 'Aglam n udiwenni yettwabeddel';
-
-  @override
-  String get groupIsPublic => 'Agraw d azayez';
 
   @override
   String get groups => 'Igrawen';
@@ -1136,9 +1130,6 @@ class L10nKab extends L10n {
   String get sourceCode => 'Tangalt taɣbalutt';
 
   @override
-  String get spaceIsPublic => 'Tallunt d tazayezt';
-
-  @override
   String get spaceName => 'Isem n tallunt';
 
   @override
@@ -1186,9 +1177,6 @@ class L10nKab extends L10n {
 
   @override
   String get unblockDevice => 'Kkes asewḥel n yibenk';
-
-  @override
-  String get unknownDevice => 'Ibenk arussin';
 
   @override
   String get unknownEncryptionAlgorithm => 'Alguritm n uwgelhen d arussin';
@@ -1577,12 +1565,6 @@ class L10nKab extends L10n {
   String get groupName => 'Isem n ugraw';
 
   @override
-  String get createGroupAndInviteUsers => 'Create a group and invite users';
-
-  @override
-  String get groupCanBeFoundViaSearch => 'Group can be found via search';
-
-  @override
   String get wrongRecoveryKey =>
       'Sorry... this does not seem to be the correct recovery key.';
 
@@ -1632,9 +1614,6 @@ class L10nKab extends L10n {
 
   @override
   String get publicSpaces => 'Public spaces';
-
-  @override
-  String get addChatOrSubSpace => 'Add chat or sub space';
 
   @override
   String get thisDevice => 'Ibenk-a:';
@@ -1755,11 +1734,6 @@ class L10nKab extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'Right now there are $count users blocked.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'Go to space: $space';
   }
 
   @override
@@ -2234,6 +2208,16 @@ class L10nKab extends L10n {
   String get pollHasBeenEnded => 'Tafrent tfukk';
 
   @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2350,9 +2334,6 @@ class L10nKab extends L10n {
 
   @override
   String get theProcessWasCanceled => 'Tettwasefsex ukala-nni.';
-
-  @override
-  String get join => 'Ttekki';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2782,4 +2763,21 @@ class L10nKab extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

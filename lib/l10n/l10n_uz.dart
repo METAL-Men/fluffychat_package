@@ -520,9 +520,6 @@ class L10nUz extends L10n {
   String get devices => 'Qurilmalar';
 
   @override
-  String get directChats => 'Shaxsiy suhbatlar';
-
-  @override
   String get displaynameHasBeenChanged => 'Displey nomi o‘zgartirildi';
 
   @override
@@ -631,9 +628,6 @@ class L10nUz extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => 'Suhbat tavsifi oʻzgartirildi';
-
-  @override
-  String get groupIsPublic => 'Guruh ommaviy';
 
   @override
   String get groups => 'Guruhlar';
@@ -1138,9 +1132,6 @@ class L10nUz extends L10n {
   String get sourceCode => 'Manba kodi';
 
   @override
-  String get spaceIsPublic => 'Guruh ochiq';
-
-  @override
   String get spaceName => 'Guruh nomi';
 
   @override
@@ -1188,9 +1179,6 @@ class L10nUz extends L10n {
 
   @override
   String get unblockDevice => 'Qurilmani blokdan chiqarish';
-
-  @override
-  String get unknownDevice => 'Notanish qurilma';
 
   @override
   String get unknownEncryptionAlgorithm => 'Noma’lum shifrlash algoritmi';
@@ -1583,14 +1571,6 @@ class L10nUz extends L10n {
   String get groupName => 'Guruh nomi';
 
   @override
-  String get createGroupAndInviteUsers =>
-      'Guruh yaratish va foydalanuvchilarni taklif qilish';
-
-  @override
-  String get groupCanBeFoundViaSearch =>
-      'Guruh qidiruv orqali topilishi mumkin';
-
-  @override
   String get wrongRecoveryKey =>
       'Kechirasiz... bu toʻgʻri tiklash kaliti emasga oʻxshaydi.';
 
@@ -1642,9 +1622,6 @@ class L10nUz extends L10n {
 
   @override
   String get publicSpaces => 'Ommaviy maydonlar';
-
-  @override
-  String get addChatOrSubSpace => 'Suhbat yoki sub-maydon qoʻshing';
 
   @override
   String get thisDevice => 'Ushbu qurilma:';
@@ -1766,11 +1743,6 @@ class L10nUz extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'Hozirda $count ta foydalanuvchi bloklangan.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'Maydonga o‘tish: $space';
   }
 
   @override
@@ -2253,6 +2225,16 @@ class L10nUz extends L10n {
   String get pollHasBeenEnded => 'So‘rovnoma yakunlandi';
 
   @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2370,9 +2352,6 @@ class L10nUz extends L10n {
 
   @override
   String get theProcessWasCanceled => 'The process was canceled.';
-
-  @override
-  String get join => 'Join';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2802,4 +2781,21 @@ class L10nUz extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

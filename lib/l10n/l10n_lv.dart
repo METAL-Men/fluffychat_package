@@ -524,9 +524,6 @@ class L10nLv extends L10n {
   String get devices => 'Ierīces';
 
   @override
-  String get directChats => 'Tiešās tērzēšanas';
-
-  @override
   String get displaynameHasBeenChanged => 'Attēlojamais vārds tika nomainīts';
 
   @override
@@ -636,9 +633,6 @@ class L10nLv extends L10n {
   @override
   String get chatDescriptionHasBeenChanged =>
       'Tērzēšanas apraksts ir mainījies';
-
-  @override
-  String get groupIsPublic => 'Kopa ir publiska';
 
   @override
   String get groups => 'Kopas';
@@ -1144,9 +1138,6 @@ class L10nLv extends L10n {
   String get sourceCode => 'Pirmkods';
 
   @override
-  String get spaceIsPublic => 'Vieta ir publiska';
-
-  @override
   String get spaceName => 'Vietas nosaukums';
 
   @override
@@ -1194,9 +1185,6 @@ class L10nLv extends L10n {
 
   @override
   String get unblockDevice => 'Atslēgt ierīci';
-
-  @override
-  String get unknownDevice => 'Nezināma ierīce';
 
   @override
   String get unknownEncryptionAlgorithm => 'Nezināms šifrēšanas algoritms';
@@ -1588,13 +1576,6 @@ class L10nLv extends L10n {
   String get groupName => 'Kopas nosaukums';
 
   @override
-  String get createGroupAndInviteUsers =>
-      'Izveidot kopu un uzaicināt lietotājus';
-
-  @override
-  String get groupCanBeFoundViaSearch => 'Kopu var atrast meklēšanā';
-
-  @override
   String get wrongRecoveryKey =>
       'Atvaino... Nešķiet, ka šī būtu pareiza atkopes atslēga.';
 
@@ -1645,9 +1626,6 @@ class L10nLv extends L10n {
 
   @override
   String get publicSpaces => 'Publiskas vietas';
-
-  @override
-  String get addChatOrSubSpace => 'Pievienot tērzēšanu vai apakškopienu';
 
   @override
   String get thisDevice => 'Šī ierīce:';
@@ -1778,11 +1756,6 @@ class L10nLv extends L10n {
   }
 
   @override
-  String goToSpace(Object space) {
-    return 'Doties uz vietu: $space';
-  }
-
-  @override
   String get markAsUnread => 'Atzīmēt kā nelasītu';
 
   @override
@@ -1838,11 +1811,11 @@ class L10nLv extends L10n {
 
   @override
   String updateAvailable(String version) {
-    return 'Update $version available';
+    return 'Pieejams atjauninājums $version';
   }
 
   @override
-  String get download => 'Download';
+  String get download => 'Lejupielādēt';
 
   @override
   String get sendCanceled => 'Sūtīšana atcelta';
@@ -2256,6 +2229,16 @@ class L10nLv extends L10n {
   String get pollHasBeenEnded => 'Aptauja ir noslēgusies';
 
   @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2374,9 +2357,6 @@ class L10nLv extends L10n {
 
   @override
   String get theProcessWasCanceled => 'Darbība tika atcelta.';
-
-  @override
-  String get join => 'Pievienoties';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2794,19 +2774,19 @@ class L10nLv extends L10n {
   }
 
   @override
-  String get sharedLocation => 'Shared location';
+  String get sharedLocation => 'Kopīgota atrašanās vieta';
 
   @override
-  String get pasteImage => 'Paste image';
+  String get pasteImage => 'Ielīmēt attēlu';
 
   @override
-  String get noImageInClipboard => 'No image in clipboard';
+  String get noImageInClipboard => 'Starpliktuvē nav attēlu';
 
   @override
-  String get doYouAlsoWantToBlock => 'Do you also want to block this user?';
+  String get doYouAlsoWantToBlock => 'Vai vēlies arī liegt šo lietotāju?';
 
   @override
-  String get declineAndBlock => 'Decline and block';
+  String get declineAndBlock => 'Noraidīt un liegt';
 
   @override
   String senderHasInvitedYouToTheChat(String sender, String nameOrAlias) {
@@ -2822,4 +2802,21 @@ class L10nLv extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

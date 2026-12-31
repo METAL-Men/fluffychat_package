@@ -1,1 +1,1 @@
-Bugfixes and stability improvements.
+Updated translations and bugfixes.

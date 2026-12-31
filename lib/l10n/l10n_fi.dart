@@ -517,9 +517,6 @@ class L10nFi extends L10n {
   String get devices => 'Laitteet';
 
   @override
-  String get directChats => 'Suorat keskustelut';
-
-  @override
   String get displaynameHasBeenChanged => 'Näyttönimi on vaihdettu';
 
   @override
@@ -628,9 +625,6 @@ class L10nFi extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => 'Keskustelun kuvaus muutettu';
-
-  @override
-  String get groupIsPublic => 'Ryhmä on julkinen';
 
   @override
   String get groups => 'Ryhmät';
@@ -1136,9 +1130,6 @@ class L10nFi extends L10n {
   String get sourceCode => 'Lähdekoodi';
 
   @override
-  String get spaceIsPublic => 'Tila on julkinen';
-
-  @override
   String get spaceName => 'Tilan nimi';
 
   @override
@@ -1186,9 +1177,6 @@ class L10nFi extends L10n {
 
   @override
   String get unblockDevice => 'Poista laitteen esto';
-
-  @override
-  String get unknownDevice => 'Tuntematon laite';
 
   @override
   String get unknownEncryptionAlgorithm => 'Tuntematon salausalgoritmi';
@@ -1579,12 +1567,6 @@ class L10nFi extends L10n {
   String get groupName => 'Ryhmän nimi';
 
   @override
-  String get createGroupAndInviteUsers => 'Luo ryhmä ja kutsu käyttäjiä';
-
-  @override
-  String get groupCanBeFoundViaSearch => 'Ryhmä löytyy haun kautta';
-
-  @override
   String get wrongRecoveryKey =>
       'Pahoittelut... tämä ei vaikuta olevan oikea palautusavain.';
 
@@ -1633,9 +1615,6 @@ class L10nFi extends L10n {
 
   @override
   String get publicSpaces => 'Julkiset tilat';
-
-  @override
-  String get addChatOrSubSpace => 'Lisää pikakeskustelu tai alitila';
 
   @override
   String get thisDevice => 'Tämä laite:';
@@ -1757,11 +1736,6 @@ class L10nFi extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'Tällä hetkellä $count käyttäjää on estetty.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'Siirry tilaan: $space';
   }
 
   @override
@@ -2241,6 +2215,16 @@ class L10nFi extends L10n {
   String get pollHasBeenEnded => 'Kysely on päättynyt';
 
   @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2356,9 +2340,6 @@ class L10nFi extends L10n {
 
   @override
   String get theProcessWasCanceled => 'The process was canceled.';
-
-  @override
-  String get join => 'Join';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2788,4 +2769,21 @@ class L10nFi extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }

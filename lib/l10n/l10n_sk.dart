@@ -515,9 +515,6 @@ class L10nSk extends L10n {
   String get devices => 'Zariadenia';
 
   @override
-  String get directChats => 'Direct Chats';
-
-  @override
   String get displaynameHasBeenChanged => 'Prezývka bola zmenená';
 
   @override
@@ -626,9 +623,6 @@ class L10nSk extends L10n {
 
   @override
   String get chatDescriptionHasBeenChanged => 'Chat description changed';
-
-  @override
-  String get groupIsPublic => 'Skupina je verejná';
 
   @override
   String get groups => 'Groups';
@@ -1133,9 +1127,6 @@ class L10nSk extends L10n {
   String get sourceCode => 'Zdrojový kód';
 
   @override
-  String get spaceIsPublic => 'Space is public';
-
-  @override
   String get spaceName => 'Space name';
 
   @override
@@ -1183,9 +1174,6 @@ class L10nSk extends L10n {
 
   @override
   String get unblockDevice => 'Odblokovať zariadenie';
-
-  @override
-  String get unknownDevice => 'Neznáme zariadenie';
 
   @override
   String get unknownEncryptionAlgorithm => 'Neznámy šifrovací algoritmus';
@@ -1330,7 +1318,7 @@ class L10nSk extends L10n {
 
   @override
   String get confirmEventUnpin =>
-      'Are you sure to permanently unpin the event?';
+      'Are you sure you want to permanently unpin the event?';
 
   @override
   String get emojis => 'Emojis';
@@ -1575,12 +1563,6 @@ class L10nSk extends L10n {
   String get groupName => 'Group name';
 
   @override
-  String get createGroupAndInviteUsers => 'Create a group and invite users';
-
-  @override
-  String get groupCanBeFoundViaSearch => 'Group can be found via search';
-
-  @override
   String get wrongRecoveryKey =>
       'Sorry... this does not seem to be the correct recovery key.';
 
@@ -1629,9 +1611,6 @@ class L10nSk extends L10n {
 
   @override
   String get publicSpaces => 'Public spaces';
-
-  @override
-  String get addChatOrSubSpace => 'Add chat or sub space';
 
   @override
   String get thisDevice => 'This device:';
@@ -1752,11 +1731,6 @@ class L10nSk extends L10n {
   @override
   String thereAreCountUsersBlocked(num count) {
     return 'Right now there are $count users blocked.';
-  }
-
-  @override
-  String goToSpace(Object space) {
-    return 'Go to space: $space';
   }
 
   @override
@@ -2232,6 +2206,16 @@ class L10nSk extends L10n {
   String get pollHasBeenEnded => 'Poll has been ended';
 
   @override
+  String startedAPoll(String username) {
+    return '$username started a poll';
+  }
+
+  @override
+  String votedInAPoll(String username) {
+    return '$username voted in a poll';
+  }
+
+  @override
   String countVotes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2347,9 +2331,6 @@ class L10nSk extends L10n {
 
   @override
   String get theProcessWasCanceled => 'The process was canceled.';
-
-  @override
-  String get join => 'Join';
 
   @override
   String get searchOrEnterHomeserverAddress =>
@@ -2779,4 +2760,21 @@ class L10nSk extends L10n {
   String senderMessage(String sender, String message) {
     return '$sender: $message';
   }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String willBeCreatedInSpace(String space) {
+    return 'Will be created in space $space.';
+  }
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get spoiler => 'Spoiler';
+
+  @override
+  String get groupNameHint => 'Cupcake fan club';
 }
