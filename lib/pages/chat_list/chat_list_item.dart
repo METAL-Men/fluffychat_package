@@ -75,25 +75,6 @@ class ChatListItem extends StatelessWidget {
     return processedText;
   }
 
-  /// Upstream's hover menu button, used in two places by METAL's row.
-  Widget _menuButton(
-    void Function(BuildContext context, [Offset? globalPosition]) onLongPress,
-  ) => Builder(
-    builder: (context) => IconButton(
-      iconSize: 20,
-      padding: EdgeInsets.zero,
-      hoverColor: Colors.transparent,
-      splashColor: Colors.transparent,
-      mouseCursor: MouseCursor.defer,
-      constraints: const BoxConstraints(),
-      style: IconButton.styleFrom(
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      ),
-      icon: Icon(Icons.adaptive.more_outlined),
-      onPressed: () => onLongPress(context),
-    ),
-  );
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -290,7 +271,7 @@ class ChatListItem extends StatelessWidget {
                       ),
                     // METAL: without a preview line the menu button sits here.
                     if (hidePreview && hovered && onLongPress != null)
-                      _menuButton(onLongPress),
+                      _MenuButton(onLongPress),
                   ],
                 ),
                 // METAL: hidden event types have no preview line. The Row is
@@ -468,7 +449,7 @@ class ChatListItem extends StatelessWidget {
                           const SizedBox(width: 8),
                           UnreadBubble(room: room),
                           if (hovered && onLongPress != null)
-                            _menuButton(onLongPress),
+                            _MenuButton(onLongPress),
                         ],
                       ),
                 onTap: onTap,
@@ -485,4 +466,27 @@ class ChatListItem extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Upstream's hover menu button, used in two places by METAL's row.
+class _MenuButton extends StatelessWidget {
+  final void Function(BuildContext context, [Offset? globalPosition])
+  onLongPress;
+
+  const _MenuButton(this.onLongPress);
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+    iconSize: 20,
+    padding: EdgeInsets.zero,
+    hoverColor: Colors.transparent,
+    splashColor: Colors.transparent,
+    mouseCursor: MouseCursor.defer,
+    constraints: const BoxConstraints(),
+    style: IconButton.styleFrom(
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    ),
+    icon: Icon(Icons.adaptive.more_outlined),
+    onPressed: () => onLongPress(context),
+  );
 }
