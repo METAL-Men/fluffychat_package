@@ -81,6 +81,19 @@ extension on FluffyChatTester {
 
     // Moderator rights:
     await tapOn(name);
+    // METAL: without the membership line nothing has loaded Bob yet, so he is
+    // behind "Load 1 more participants" until the member list was opened.
+    if (_hidesMemberEvents) {
+      final more = find.textContaining('more participants');
+      await scrollUntilVisible(
+        find.textContaining(RegExp('^$user2Name\$|more participants')),
+      );
+      if (await isVisible(more)) {
+        await tapOn(more);
+        await waitFor(user2Name);
+        await goBack();
+      }
+    }
     await scrollUntilVisible(user2Name);
     await tapOn(user2Name);
     await tapOn('Make moderator');

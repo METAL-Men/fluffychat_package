@@ -225,6 +225,12 @@ extension on FluffyChatTester {
     }
   }
 
+  /// The membership of [userId] as synced to the database. A room that is only
+  /// partly loaded keeps new members out of `room.getState`, and nothing on
+  /// METAL's chat page loads them because it hides the membership lines.
+  Future<Membership?> _storedMembership(Room room, String userId) async =>
+      (await room.client.database.getUser(UserId(userId), room))?.membership;
+
   /// Shows the chat list. The app router is static, so a flow that ended in a
   /// chat would otherwise leave the next flow (and the final logout) there.
   Future<void> _goToChatList() async {
@@ -338,11 +344,7 @@ extension on FluffyChatTester {
 
     // User 1's client records the invite for user 2.
     await _eventually<bool>(
-      () async =>
-          room
-                  .getState(EventTypes.RoomMember, user2Id)
-                  ?.content['membership'] ==
-              Membership.invite.name
+      () async => await _storedMembership(room, user2Id) == Membership.invite
           ? true
           : null,
       'invite for user 2 in the room state of user 1',
@@ -363,11 +365,7 @@ extension on FluffyChatTester {
 
     // User 1's client sees user 2 as joined.
     await _eventually<bool>(
-      () async =>
-          room
-                  .getState(EventTypes.RoomMember, user2Id)
-                  ?.content['membership'] ==
-              Membership.join.name
+      () async => await _storedMembership(room, user2Id) == Membership.join
           ? true
           : null,
       'user 2 joined in the room state of user 1',
@@ -521,8 +519,9 @@ extension on FluffyChatTester {
       );
       await tester.pumpAndSettle();
       await waitFor('Send image');
-      // Compression would re-encode the PNG; keep the bytes for the check.
-      await tapOn(find.byType(Switch));
+      // Compression (the first switch, the second is "Spoiler") would re-encode
+      // the PNG; keep the bytes for the check.
+      await tapOn(find.byType(Switch), index: 0);
       await tapOn('Send');
 
       final Event sent;
@@ -845,8 +844,9 @@ extension on FluffyChatTester {
       await tester.pumpAndSettle();
       await waitFor('Send image');
 
-      // Compression would re-encode the PNG; keep the bytes for the check.
-      await tapOn(find.byType(Switch));
+      // Compression (the first switch, the second is "Spoiler") would re-encode
+      // the PNG; keep the bytes for the check.
+      await tapOn(find.byType(Switch), index: 0);
       await tapOn('Send');
 
       // The fresh room holds this one image only, so it is found by type,
